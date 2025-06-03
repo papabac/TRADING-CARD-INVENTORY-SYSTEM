@@ -1,1 +1,13 @@
 Planning MCO1
+
+Card 
+- add a card to COLLECTION
+- input details of card
+
+DETAILS card:
+- card name (unique, if same, increase or decrease card count)
+- rarity - common, uncommon, rare or legendary (variants only for rare and legendary) (common and uncommon are normal variant always)
+- variant - normal, extended art, full art or alt art
+- value - base value 
+
+if you cannot represent your data with simple data types (string, int, float) - thats an object
