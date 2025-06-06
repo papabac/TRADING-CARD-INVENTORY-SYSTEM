@@ -11,3 +11,24 @@ DETAILS card:
 - value - base value 
 
 if you cannot represent your data with simple data types (string, int, float) - thats an object
+
+HOW TO GIT USING CLI:
+Pushing:
+1. Go to file directory (CCPROG3-MCO1)
+2. git add .
+3. git commit -m "[insert commit message]"
+4. git push origin master
+Pulling:
+1. Go to file directory (CCPROG3-MCO1)
+2. git pull origin master
+
+CONVENTIONS:
+getters & setters:
+- use "this" keyword for variables
+constructors:
+- use setters
+- ex: this.setName(name);
+naming of variables/methods:
+- first word lowercase, next words capitalize first letter
+naming of classes:
+- one word, capitalize first letter
