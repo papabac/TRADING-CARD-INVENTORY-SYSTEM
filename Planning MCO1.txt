@@ -10,7 +10,7 @@ DETAILS card:
 - variant - normal, extended art, full art or alt art
 - value - base value 
 
-if you cannot represent your data with simple data types (string, int, float) - thats an object
+if you cannot rep	resent your data with simple data types (string, int, float) - thats an object
 
 HOW TO GIT USING CLI:
 Pushing:
@@ -32,3 +32,9 @@ naming of variables/methods:
 - first word lowercase, next words capitalize first letter
 naming of classes:
 - one word, capitalize first letter
+
+
+QS 
+
+1. In trade, if not accept trade, is the card in the collection count 0 or removed entirely 
+2. 
