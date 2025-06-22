@@ -1,4 +1,56 @@
 package com.inventory;
 
 public class Binder {
+    private String name;
+    private Card[] cards;
+    private int numTotalCards;
+    private Trader trader;
+
+    public Binder(String name) {
+        this.name = name;
+        this.cards = new Card[20];
+        this.numTotalCards = 0;
+        this.trader = null;
+    }
+
+    public int searchCard(String name) {
+        for(int i = 0; i < this.numTotalCards; i++) {
+            //if(cards[i].getName().equals(name))
+                return i;
+        }
+        return -1;
+    }
+
+    public void addCard(Card card) {
+        if(this.numTotalCards < 20){
+            this.cards[numTotalCards] = card;
+            numTotalCards++;
+        }
+    }
+
+    public void removeCard(String name, CardCollection collection) {
+        int cardIndex = this.searchCard(name);
+
+        //insert addCard to collection
+    }
+
+    public void makeTrade(Card incomingCard, Card outgoingCard) {
+        this.trader = new Trader(incomingCard, outgoingCard);
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Card[] getCards() {
+        return cards;
+    }
+
+    public int getNumTotalCards() {
+        return numTotalCards;
+    }
+
+    public Trader getTrader() {
+        return trader;
+    }
 }
