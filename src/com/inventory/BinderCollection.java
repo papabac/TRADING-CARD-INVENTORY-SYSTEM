@@ -20,8 +20,8 @@ public class BinderCollection {
         return -1;
     }
 
-    public void addBinder(Binder binder) {
-        this.binders.add(binder);
+    public void createBinder(String name) {
+        this.binders.add(new Binder(name));
         numBinders++;
     }
 
