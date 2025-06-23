@@ -2,6 +2,7 @@ import com.inventory.*;
 
 public class Main {
     public static void main(String[] args) {
+        Input input = new Input();
         CardCollection cardCollection = new CardCollection();
         BinderCollection binderCollection = new BinderCollection();
         DeckCollection deckCollection = new DeckCollection();
@@ -10,5 +11,6 @@ public class Main {
         System.out.println("pushed");
 
 
+        input.closeScanner();
     }
 }
