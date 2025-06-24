@@ -8,6 +8,21 @@ public class Sorter {
         cards.sort(Comparator.comparing(Card::getName));
     }
 
+    public void sortCards(Card[] cards, int numCards) {
+        for(int i = 0; i < numCards - 1; i++) {
+            int minIndex = i;
+            for(int j = i + 1; j < numCards; j++) {
+                if(cards[j].getName().compareToIgnoreCase(cards[minIndex].getName()) < 0)
+                    minIndex = j;
+            }
+            if (minIndex != i) {
+                Card temp = cards[i];
+                cards[i] = cards[minIndex];
+                cards[minIndex] = temp;
+            }
+        }
+    }
+
     public void sortBinders(){
 
     }
