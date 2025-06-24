@@ -33,6 +33,7 @@ public class BinderCollection {
             cardIndexCol = collection.searchCard(deletedBinder.getCards()[i].getName());
             collection.getCards().get(cardIndexCol).increaseCount(1);
         }
+        this.numBinders--;
     }
 
     public ArrayList<Binder> getBinders() {

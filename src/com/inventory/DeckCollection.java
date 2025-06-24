@@ -9,7 +9,7 @@ public class DeckCollection {
         this.numDecks = 0;
     }
 
-    public int searchBinder(String name) {
+    public int searchDeck(String name) {
         String lowercaseName = name.toLowerCase();
 
         for(int i = 0; i < numDecks; i++)
@@ -24,9 +24,16 @@ public class DeckCollection {
         numDecks++;
     }
 
-    //public void deleteDeck(String name, CardCollection collection) {
+    public void deleteDeck(int deckIndex, CardCollection collection) {
+        int cardIndexCol;
+        Deck deletedDeck = this.decks.remove(deckIndex);
 
-    //}
+        for(int i = 0; i < deletedDeck.getNumTotalCards(); i++) {
+            cardIndexCol = collection.searchCard(deletedDeck.getCards()[i].getName());
+            collection.getCards().get(cardIndexCol).increaseCount(1);
+        }
+        this.numDecks--;
+    }
 
 
     public ArrayList<Deck> getDecks() {
