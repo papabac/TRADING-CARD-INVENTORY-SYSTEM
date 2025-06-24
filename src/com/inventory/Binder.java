@@ -17,7 +17,7 @@ public class Binder {
         String lowercaseName = name.toLowerCase();
 
         for(int i = 0; i < this.numTotalCards; i++) {
-            //if(cards[i].getName().toLowerCase().equals(lowercaseName))
+            if(cards[i].getName().toLowerCase().equals(lowercaseName))
                 return i;
         }
         return -1;
@@ -30,10 +30,13 @@ public class Binder {
         }
     }
 
-    public void removeCard(String name, CardCollection collection) {
-        int cardIndex = this.searchCard(name);
+    public void removeCard(int cardIndexBin, CardCollection collection) {
+        int cardIndexCol = collection.searchCard(this.cards[cardIndexBin].getName());
+        collection.getCards().get(cardIndexCol).increaseCount(1);
 
-        //insert addCard to collection
+        for(int i = cardIndexBin; i < this.numTotalCards - 1; i++)
+            this.cards[i] = this.cards[i+1];
+        this.numTotalCards--;
     }
 
     public void makeTrade(Card incomingCard, Card outgoingCard) {

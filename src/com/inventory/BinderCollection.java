@@ -25,9 +25,15 @@ public class BinderCollection {
         numBinders++;
     }
 
-    //public void deleteBinder(String name, CardCollection collection) {
+    public void deleteBinder(int binderIndex, CardCollection collection) {
+        int cardIndexCol;
+        Binder deletedBinder = this.binders.remove(binderIndex);
 
-    //}
+        for(int i = 0; i < deletedBinder.getNumTotalCards(); i++) {
+            cardIndexCol = collection.searchCard(deletedBinder.getCards()[i].getName());
+            collection.getCards().get(cardIndexCol).increaseCount(1);
+        }
+    }
 
     public ArrayList<Binder> getBinders() {
         return binders;
