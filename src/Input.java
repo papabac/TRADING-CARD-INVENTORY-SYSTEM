@@ -1,4 +1,4 @@
-import com.inventory.Card;
+import com.inventory.*;
 import java.util.Scanner;
 
 public class Input {
