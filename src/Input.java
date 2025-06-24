@@ -30,7 +30,7 @@ public class Input {
     }
 
 
-    /*
+
     public Card inputCard() {
         Card card;
         int rarityInt, variantInt;
@@ -70,7 +70,6 @@ public class Input {
 
         return card;
     }
-    */
 
     public String inputName() {
         System.out.println("Input name: ");

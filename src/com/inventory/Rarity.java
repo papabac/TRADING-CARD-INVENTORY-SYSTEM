@@ -5,11 +5,9 @@ public class Rarity {
     private int intRep;
 
     public Rarity(int intRep){
-
         this.intRep = intRep;
 
         switch(intRep){
-
             case 1:
                 this.stringRep = "COMMON";
                 break;
@@ -28,10 +26,7 @@ public class Rarity {
 
             default:
                 break;
-
-
         }
-
     }
 
     public String getStringRep() {

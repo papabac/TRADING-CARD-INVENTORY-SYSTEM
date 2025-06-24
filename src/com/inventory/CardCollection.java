@@ -6,7 +6,6 @@ public class CardCollection {
     public int numIndivCards;
 
     public CardCollection(){
-
         this.cards = new ArrayList<>();
         this.numIndivCards = 0;
     }
@@ -22,10 +21,8 @@ public class CardCollection {
     }
 
     public void addCard(Card card){
-
         this.cards.add(card);
         this.numIndivCards++;
-
     }
 
     public void removeCard(String name){
@@ -34,12 +31,9 @@ public class CardCollection {
         if (this.cards.get(index).getCount() != 0){
             this.cards.get(index).decreaseCount(1);
         }
-
         else {
             this.cards.remove(index);
-
         }
-
     }
 
     public ArrayList<Card> getCards() {

@@ -9,31 +9,21 @@ public class Card {
     private int count;
 
     public Card(String name, int rarity, int variant, double origValue){
-
+        this.name = name;
+        this.origValue = origValue;
         this.rarity = new Rarity(rarity);
         this.variant = new Variant(variant);
 
-        if (this.rarity.getIntRep() == 1 || this.rarity.getIntRep() == 2){
+        if (this.rarity.getIntRep() <= 2) {
+            this.incValue = this.origValue;
+        }
+        else {
             this.incValue = this.variant.getValueInc() * this.origValue + this.origValue;
         }
-
-        else if(this.rarity.getIntRep() == 3){
-            this.incValue = this.variant.getValueInc() * this.origValue + this.origValue;
-        }
-
-        else if(this.rarity.getIntRep() == 4){
-            this.incValue = this.variant.getValueInc() * this.origValue + this.origValue;
-        }
-
-        this.name = name;
-        this.origValue = origValue;
-
     }
 
     public void increaseCount(int count){
-
         this.count = this.count + count;
-
     }
 
     public void decreaseCount(int count){

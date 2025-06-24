@@ -1,13 +1,11 @@
 package com.inventory;
 
 public class Variant {
-
     private String stringRep;
     private int intRep;
     private double valueInc;
 
     public Variant(int intRep){
-
         this.intRep = intRep;
 
         switch(intRep){
@@ -35,9 +33,6 @@ public class Variant {
             default:
                 break;
         }
-
-
-
     }
 
     public String getStringRep() {
