@@ -10,10 +10,8 @@ public class DeckCollection {
     }
 
     public int searchDeck(String name) {
-        String lowercaseName = name.toLowerCase();
-
         for(int i = 0; i < numDecks; i++)
-            if(this.decks.get(i).getName().toLowerCase().equals(lowercaseName)) {
+            if(this.decks.get(i).getName().equalsIgnoreCase(name)) {
                 return i;
             }
         return -1;
@@ -34,7 +32,6 @@ public class DeckCollection {
         }
         this.numDecks--;
     }
-
 
     public ArrayList<Deck> getDecks() {
         return decks;

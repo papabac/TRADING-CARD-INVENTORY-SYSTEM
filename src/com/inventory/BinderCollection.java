@@ -11,10 +11,8 @@ public class BinderCollection {
     }
 
     public int searchBinder(String name) {
-        String lowercaseName = name.toLowerCase();
-
         for(int i = 0; i < numBinders; i++)
-            if(this.binders.get(i).getName().toLowerCase().equals(lowercaseName)) {
+            if(this.binders.get(i).getName().equalsIgnoreCase(name)) {
                 return i;
             }
         return -1;

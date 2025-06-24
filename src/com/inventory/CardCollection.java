@@ -11,10 +11,8 @@ public class CardCollection {
     }
 
     public int searchCard(String name) {
-        String lowercaseName = name.toLowerCase();
-
         for(int i = 0; i < numIndivCards; i++)
-            if(this.cards.get(i).getName().toLowerCase().equals(lowercaseName)) {
+            if(this.cards.get(i).getName().equalsIgnoreCase(name)) {
                 return i;
             }
         return -1;

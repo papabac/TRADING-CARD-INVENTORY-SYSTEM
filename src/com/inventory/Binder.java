@@ -14,10 +14,8 @@ public class Binder {
     }
 
     public int searchCard(String name) {
-        String lowercaseName = name.toLowerCase();
-
         for(int i = 0; i < this.numTotalCards; i++) {
-            if(cards[i].getName().toLowerCase().equals(lowercaseName))
+            if(cards[i].getName().equalsIgnoreCase(name))
                 return i;
         }
         return -1;
