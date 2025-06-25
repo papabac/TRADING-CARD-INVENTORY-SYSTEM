@@ -11,8 +11,8 @@ public class Input {
     public int inputOption(int numOptions) {
         int option;
 
-        System.out.println("Enter option: ");
         do {
+            System.out.println("Enter option: ");
             try{
                 option = Integer.parseInt(sc.nextLine());
                 if(option < 0 || option > numOptions) {
@@ -29,14 +29,23 @@ public class Input {
         return option;
     }
 
+    public String inputYorN() {
+        String choice;
+        do {
+            System.out.println("[Y]es or [N]o: ");
+            choice = sc.nextLine();
+            if(!choice.equalsIgnoreCase("Y") && !choice.equalsIgnoreCase("N"))
+                System.out.println("Invalid Input. Please try again!");
+        } while(!choice.equalsIgnoreCase("Y") && !choice.equalsIgnoreCase("N"));
 
+        return choice;
+    }
 
-    public Card inputCard() {
+    public Card inputCard(String name) {
         Card card;
         int rarityInt, variantInt;
         double value;
 
-        String name = this.inputName();
         System.out.println("Card Rarity: ");
         System.out.println("  [1] Common");
         System.out.println("  [2] Uncommon");
@@ -52,9 +61,9 @@ public class Input {
             variantInt = this.inputOption(4);
         }
         else variantInt = 1;
-        System.out.println("Input Card Value: ");
 
         do {
+            System.out.println("Input Card Value: ");
             try{
                 value = Double.parseDouble(sc.nextLine());
                 if(value < 0)

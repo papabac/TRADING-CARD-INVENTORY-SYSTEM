@@ -16,19 +16,42 @@ public class Main {
             if(mainMenuOption > 0){
                 switch (mainMenu.getOptions().get(mainMenuOption - 1)) {
                     case "Add Card":
-                        System.out.println("add card executed");
+                        System.out.println("+-------------------------------------+");
+                        System.out.println("|               Add Card              |");
+                        System.out.println("+-------------------------------------+");
+                        String cardName = input.inputName();
+                        int cardIndex = cardCollection.searchCard(cardName);
+                        if(cardIndex == -1) {
+                            cardCollection.addCard(input.inputCard(cardName));
+                            Sorter.sortCards(cardCollection.getCards());
+                        }
+                        else {
+                            System.out.println("Warning: This card is already in the collection.");
+                            System.out.println("Would you like to increase its count instead?");
+                            String choice = input.inputYorN();
+                            if(choice.equalsIgnoreCase("Y"))
+                                cardCollection.getCards().get(cardIndex).increaseCount(1);
+                        }
                         if (mainMenu.getNumOptions() < 4)
                             mainMenu.addManageCardsOption();
 
                         break;
                     case "Manage Cards":
                         int manageCardsOption;
-                        System.out.println("Manage cards executed");
                         do {
                             mainMenu.displayManageCards();
                             manageCardsOption = input.inputOption(3);
+                            switch (manageCardsOption) {
+                                case 1:
 
+                                    break;
+                                case 2:
 
+                                    break;
+                                case 3:
+
+                                    break;
+                            }
                         } while (manageCardsOption != 0);
 
                         break;
