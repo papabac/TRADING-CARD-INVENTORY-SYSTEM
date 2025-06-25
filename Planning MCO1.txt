@@ -64,4 +64,27 @@ remove from collection
 add incoming to binder
 
 
+Manage Cards
+
+- view cards
+- increase card count
+- decrease card count
+
+Manage Binders
+
+- view binders
+- create binder 
+- delete binder 
+- add card to binder (select binder to add card, select card from collection to put into binder)
+
+Manage decks
+- view decks
+- create deck
+- delete deck
+- add card to a deck (select binder to add card, select card from collection to put into binder)
+
+
+
+
+
 
