@@ -1,8 +1,5 @@
 import com.inventory.*;
 
-import java.sql.SQLOutput;
-
-
 public class Main {
 
 
@@ -27,15 +24,20 @@ public class Main {
 
         System.out.println("Before Switch:\n");
         display.displayCollection(cardCollection);
+        display.displayCard(incoming);
+        display.displayCard(outgoing);
+
         display.displayBinder(binderCollection.getBinders().get(0));
 
-        Trader newTrade = new Trader(incoming, outgoing);
+        binderCollection.getBinders().get(0).makeTrade(incoming, outgoing);
 
-        newTrade.switchCards(cardCollection, binder);
+        binderCollection.getBinders().get(0).getTrader().switchCards(cardCollection, binderCollection.getBinders().get(0));
 
         System.out.println("After Switch:\n");
         display.displayCollection(cardCollection);
-        display.displayBinder(binder);
+        display.displayBinder(binderCollection.getBinders().get(0));
+        display.displayCard(incoming);
+        display.displayCard(outgoing);
 
         System.out.println();
 
