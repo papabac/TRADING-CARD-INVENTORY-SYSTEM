@@ -13,6 +13,7 @@ public class Card {
         this.origValue = origValue;
         this.rarity = new Rarity(rarity);
         this.variant = new Variant(variant);
+        this.count = 1;
 
         if (this.rarity.getIntRep() <= 2) {
             this.incValue = this.origValue;

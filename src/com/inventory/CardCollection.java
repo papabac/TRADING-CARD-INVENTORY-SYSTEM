@@ -2,8 +2,8 @@ package com.inventory;
 import java.util.ArrayList;
 
 public class CardCollection {
-    public ArrayList<Card> cards;
-    public int numIndivCards;
+    private ArrayList<Card> cards;
+    private int numIndivCards;
 
     public CardCollection(){
         this.cards = new ArrayList<>();
@@ -26,13 +26,15 @@ public class CardCollection {
     public void removeCard(String name){
         int index = searchCard(name);
 
-        if (this.cards.get(index).getCount() != 0){
+        if (this.cards.get(index).getCount() > 0){
             this.cards.get(index).decreaseCount(1);
         }
-        else {
+        /* else {
             this.cards.remove(index);
-        }
+            this.numIndivCards--;
+        } */
     }
+
 
     public ArrayList<Card> getCards() {
         return cards;

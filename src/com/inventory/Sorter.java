@@ -23,11 +23,13 @@ public class Sorter {
         }
     }
 
-    public void sortBinders(){
+    public void sortBinders(ArrayList<Binder> binders){
+        binders.sort(Comparator.comparing(Binder::getName));
 
     }
 
-    public void sortDecks(){
+    public void sortDecks(ArrayList<Deck> decks){
+        decks.sort(Comparator.comparing(Deck::getName));
 
     }
 

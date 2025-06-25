@@ -20,7 +20,7 @@ Pushing:
 4. git push origin master
 Pulling:
 1. Go to file directory (CCPROG3-MCO1)
-2. git pull origin master
+2. git pull origin master	
 
 CONVENTIONS:
 getters & setters:
@@ -38,3 +38,30 @@ QS
 
 1. In trade, if not accept trade, is the card in the collection count 0 or removed entirely 
 2. 
+
+
+
+Binder functions
+- search card, searches for index of card inside binder
+- add card and increment
+- remove card first searches for index and then removes from binder and adds back to the collection, then move to the left
+
+Card Collection functions
+
+- adds a card then increments amount of indiv
+- removes a card from collection, if theres more counts than 0, decrement, else remove whole card
+
+
+incoming card gets added to collection upon input
+
+outgoing card is already in both collection and binder
+
+switch:
+
+remove outgoing card from binder
+remove from collection
+
+add incoming to binder
+
+
+

@@ -10,7 +10,7 @@ public class Binder {
         this.name = name;
         this.cards = new Card[20];
         this.numTotalCards = 0;
-        this.trader = null;
+        //this.trader = null;
     }
 
     public int searchCard(String name) {
