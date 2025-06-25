@@ -34,4 +34,30 @@ public class MainMenu {
     public int getNumOptions() {
         return this.numOptions;
     }
+
+    public void displayManageCards(){
+        System.out.println("[1] View cards");
+        System.out.println("[2] Increase card count");
+        System.out.println("[3] Decrease card count");
+        System.out.println("[0] Back");
+
+
+    }
+    public void displayManageBinders(){
+        System.out.println("[1] View binders");
+        System.out.println("[2] Create binder");
+        System.out.println("[3] Delete binder");
+        System.out.println("[4] Add card to binder");
+        System.out.println("[0] Back");
+
+    }
+    public void displayManageDecks(){
+        System.out.println("[1] View decks");
+        System.out.println("[2] Create deck");
+        System.out.println("[3] Delete deck");
+        System.out.println("[4] Add card to deck");
+        System.out.println("[0] Back");
+
+
+    }
 }
