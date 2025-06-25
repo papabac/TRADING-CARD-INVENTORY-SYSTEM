@@ -1,11 +1,6 @@
 package com.inventory;
 
 public class Display {
-
-    public void displayMainMenu(){
-
-    }
-
     public void displayCollection(CardCollection collection){
         for(int i = 0; i < collection.getNumIndivCards(); i++){
             System.out.println("[" + (i+1) + "] " + collection.getCards().get(i).getName());
@@ -38,11 +33,9 @@ public class Display {
     }
 
     public void displayDeckNames(DeckCollection deckCol){
-
         for(int i = 0; i < deckCol.getNumDecks(); i++){
             System.out.println("[" + (i+1) + "] " + deckCol.getDecks().get(i).getName());
         }
-
     }
 
     public void displayDeck(Deck deck){
@@ -53,6 +46,4 @@ public class Display {
             counter++;
         }
     }
-
-
 }

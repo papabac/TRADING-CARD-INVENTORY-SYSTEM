@@ -18,27 +18,30 @@ public class MainMenu {
     }
 
     public void changeBinderOption() {
-        this.options.remove("Create Binder");
-        this.options.add(this.options.size() - 2, "Manage Binders");
+        if(this.options.contains("Create Binder")) {
+            this.options.remove("Create Binder");
+            this.options.add(this.options.size() - 1, "Manage Binders");
+        } else if (this.options.contains("Manage Binders")) {
+            this.options.remove("Manage Binders");
+            this.options.add(this.options.size() - 1, "Create Binder");
+        }
     }
 
     public void changeDeckOption() {
-        this.options.removeLast();
-        this.options.add("Manage Decks");
-    }
-
-    public ArrayList<String> getOptions() {
-        return this.options;
-    }
-
-    public int getNumOptions() {
-        return this.numOptions;
+        if(this.options.contains("Create Deck")) {
+            this.options.removeLast();
+            this.options.add("Manage Decks");
+        } else if(this.options.contains("Manage Decks")) {
+            this.options.removeLast();
+            this.options.add("Create Deck");
+        }
     }
 
     public void displayMainMenu(){
         for(int i = 0; i < this.numOptions; i++){
             System.out.println("[" + (i+1) + "] " + this.options.get(i));
         }
+        System.out.println("[0] Exit");
     }
 
     public void displayManageCards(){
@@ -61,5 +64,13 @@ public class MainMenu {
         System.out.println("[3] Delete deck");
         System.out.println("[4] Add card to deck");
         System.out.println("[0] Back");
+    }
+
+    public ArrayList<String> getOptions() {
+        return this.options;
+    }
+
+    public int getNumOptions() {
+        return this.numOptions;
     }
 }
