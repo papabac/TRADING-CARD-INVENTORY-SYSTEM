@@ -41,6 +41,11 @@ public class Input {
         return choice;
     }
 
+    public void proceed() {
+        System.out.println("Press [Enter] to proceed: ");
+        sc.nextLine();
+    }
+
     public Card inputCard(String name) {
         Card card;
         int rarityInt, variantInt;

@@ -3,7 +3,20 @@ package com.inventory;
 public class Display {
     public void displayCollection(CardCollection collection){
         for(int i = 0; i < collection.getNumIndivCards(); i++){
-            System.out.println("[" + (i+1) + "] " + collection.getCards().get(i).getName());
+            System.out.println("Card " + (i+1) + ": " + collection.getCards().get(i).getName());
+        }
+    }
+
+    public void displayAvailableCards(CardCollection collection) {
+        int availableCount = 0;
+        for(int i = 0; i < collection.getNumIndivCards(); i++){
+            if(collection.getCards().get(i).getCount() > 0){
+                System.out.println("Card " + (i+1) + ": " + collection.getCards().get(i).getName());
+                availableCount++;
+            }
+        }
+        if(availableCount == 0) {
+            System.out.println("No available Cards.");
         }
     }
 
@@ -23,12 +36,9 @@ public class Display {
     }
 
     public void displayBinder(Binder binder){
-        int counter = 1;
         Card[] binderCards = binder.getCards(); //so do we do this?
         for (int i = 0; i < binder.getNumTotalCards(); i++){
-            System.out.println("Card Name " + counter + ": " + binderCards[i].getName());
-            counter++;
-
+            System.out.println("Card " + (i+1) + ": " + binderCards[i].getName());
         }
     }
 

@@ -3,6 +3,8 @@ import com.inventory.*;
 public class Main {
     public static void main(String[] args) {
         int mainMenuOption;
+        int cardIndex;
+        String cardName;
         Input input = new Input();
         CardCollection cardCollection = new CardCollection();
         BinderCollection binderCollection = new BinderCollection();
@@ -19,8 +21,8 @@ public class Main {
                         System.out.println("+-------------------------------------+");
                         System.out.println("|               Add Card              |");
                         System.out.println("+-------------------------------------+");
-                        String cardName = input.inputName();
-                        int cardIndex = cardCollection.searchCard(cardName);
+                        cardName = input.inputName();
+                        cardIndex = cardCollection.searchCard(cardName);
                         if(cardIndex == -1) {
                             cardCollection.addCard(input.inputCard(cardName));
                             Sorter.sortCards(cardCollection.getCards());
@@ -43,7 +45,22 @@ public class Main {
                             manageCardsOption = input.inputOption(3);
                             switch (manageCardsOption) {
                                 case 1:
-
+                                    do {
+                                        System.out.println("+-------------------------------------+");
+                                        System.out.println("|               View Cards            |");
+                                        System.out.println("+-------------------------------------+");
+                                        display.displayAvailableCards(cardCollection);
+                                        System.out.println("Enter [0] to go back");
+                                        cardName = input.inputName();
+                                        cardIndex = cardCollection.searchCard(cardName);
+                                        if (!cardName.equals("0") && cardIndex != -1) {
+                                            display.displayCard(cardCollection.getCards().get(cardIndex));
+                                            input.proceed();
+                                        } else if (!cardName.equals("0")) {
+                                            System.out.println("This card is not available.");
+                                            input.proceed();
+                                        }
+                                    } while(!cardName.equals("0"));
                                     break;
                                 case 2:
 
