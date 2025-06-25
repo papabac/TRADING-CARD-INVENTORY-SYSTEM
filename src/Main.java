@@ -42,6 +42,7 @@ public class Main {
                         int manageBindersOption;
                         System.out.println("manage binders executed");
                         do {
+                            mainMenu.displayManageBinders();
                             manageBindersOption = input.inputOption(4);
 
                         } while (manageBindersOption != 0);
@@ -57,6 +58,7 @@ public class Main {
                         int manageDecksOption;
                         System.out.println("manage decks executed");
                         do {
+                            mainMenu.displayManageDecks();
                             manageDecksOption = input.inputOption(4);
 
                         } while (manageDecksOption != 0);
