@@ -35,13 +35,17 @@ public class MainMenu {
         return this.numOptions;
     }
 
+    public void displayMainMenu(){
+        for(int i = 0; i < this.numOptions; i++){
+            System.out.println("[" + (i+1) + "] " + this.options.get(i));
+        }
+    }
+
     public void displayManageCards(){
         System.out.println("[1] View cards");
         System.out.println("[2] Increase card count");
         System.out.println("[3] Decrease card count");
         System.out.println("[0] Back");
-
-
     }
     public void displayManageBinders(){
         System.out.println("[1] View binders");
@@ -57,7 +61,5 @@ public class MainMenu {
         System.out.println("[3] Delete deck");
         System.out.println("[4] Add card to deck");
         System.out.println("[0] Back");
-
-
     }
 }
