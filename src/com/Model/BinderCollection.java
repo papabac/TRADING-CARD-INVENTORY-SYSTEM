@@ -1,4 +1,4 @@
-package com.inventory;
+package com.Model;
 import java.util.ArrayList;
 
 public class BinderCollection {

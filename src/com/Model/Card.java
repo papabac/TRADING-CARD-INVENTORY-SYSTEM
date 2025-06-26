@@ -1,4 +1,4 @@
-package com.inventory;
+package com.Model;
 
 public class Card {
     private String name;

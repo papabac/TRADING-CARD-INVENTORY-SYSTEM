@@ -1,4 +1,6 @@
-import com.inventory.*;
+import com.Controller.*;
+import com.Model.*;
+import com.View.Display;
 
 public class Main {
     public static void main(String[] args) {

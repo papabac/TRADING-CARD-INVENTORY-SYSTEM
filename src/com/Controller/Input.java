@@ -1,4 +1,6 @@
-import com.inventory.*;
+package com.Controller;
+
+import com.Model.*;
 import java.util.Scanner;
 
 public class Input {
@@ -16,11 +18,11 @@ public class Input {
             try{
                 option = Integer.parseInt(sc.nextLine());
                 if(option < 0 || option > numOptions) {
-                    System.out.println("Invalid Input. Please try again!");
+                    System.out.println("Invalid input. Please try again!");
                 }
             }
             catch(Exception e) {
-                System.out.println("Invalid Input. Please try again!");
+                System.out.println("Invalid input. Please try again!");
                 option = -1;
             }
 
@@ -35,7 +37,7 @@ public class Input {
             System.out.println("[Y]es or [N]o: ");
             choice = sc.nextLine();
             if(!choice.equalsIgnoreCase("Y") && !choice.equalsIgnoreCase("N"))
-                System.out.println("Invalid Input. Please try again!");
+                System.out.println("Invalid input. Please try again!");
         } while(!choice.equalsIgnoreCase("Y") && !choice.equalsIgnoreCase("N"));
 
         return choice;
@@ -72,10 +74,10 @@ public class Input {
             try{
                 value = Double.parseDouble(sc.nextLine());
                 if(value < 0)
-                    System.out.println("Invalid Input. Please try again!");
+                    System.out.println("Invalid input. Please try again!");
             }
             catch(Exception e) {
-                System.out.println("Invalid Input. Please try again!");
+                System.out.println("Invalid input. Please try again!");
                 value = -1;
             }
         } while(value < 0);
@@ -99,7 +101,7 @@ public class Input {
                 count = Integer.parseInt(sc.nextLine());
             }
             catch(Exception e) {
-                System.out.println("Invalid Input. Please try again!");
+                System.out.println("Invalid input. Please try again!");
                 count = -1;
             }
 

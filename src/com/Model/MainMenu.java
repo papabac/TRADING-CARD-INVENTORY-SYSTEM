@@ -1,3 +1,5 @@
+package com.Model;
+
 import java.util.ArrayList;
 
 public class MainMenu {

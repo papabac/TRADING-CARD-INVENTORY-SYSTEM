@@ -1,4 +1,4 @@
-package com.inventory;
+package com.Model;
 
 public class Trader {
     private Card incomingCard;

@@ -1,4 +1,6 @@
-package com.inventory;
+package com.View;
+
+import com.Model.*;
 
 public class Display {
     public void displayCollection(CardCollection collection){
