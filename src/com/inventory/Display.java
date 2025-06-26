@@ -51,7 +51,7 @@ public class Display {
     public void displayDeck(Deck deck){
         int counter = 1;
         Card[] deckCards = deck.getCards(); //so do we do this?
-        for (int i = 0; i < deck.getCards().length; i++){
+        for (int i = 0; i < deck.getNumTotalCards(); i++){
             System.out.println("Card Name " + counter + ": " + deckCards[i].getName());
             counter++;
         }

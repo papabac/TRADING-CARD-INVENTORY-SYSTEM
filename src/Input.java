@@ -12,7 +12,7 @@ public class Input {
         int option;
 
         do {
-            System.out.println("Enter option: ");
+            System.out.print("Enter option: ");
             try{
                 option = Integer.parseInt(sc.nextLine());
                 if(option < 0 || option > numOptions) {
@@ -42,7 +42,7 @@ public class Input {
     }
 
     public void proceed() {
-        System.out.println("Press [Enter] to proceed: ");
+        System.out.print("Press [Enter] to proceed: ");
         sc.nextLine();
     }
 
@@ -68,7 +68,7 @@ public class Input {
         else variantInt = 1;
 
         do {
-            System.out.println("Input Card Value: ");
+            System.out.print("Input Card Value: ");
             try{
                 value = Double.parseDouble(sc.nextLine());
                 if(value < 0)
@@ -86,8 +86,26 @@ public class Input {
     }
 
     public String inputName() {
-        System.out.println("Input name: ");
+        System.out.print("Input name: ");
         return sc.nextLine();
+    }
+
+    public int inputCount() {
+        int count;
+
+        do {
+            System.out.print("Enter count: ");
+            try{
+                count = Integer.parseInt(sc.nextLine());
+            }
+            catch(Exception e) {
+                System.out.println("Invalid Input. Please try again!");
+                count = -1;
+            }
+
+        } while(count < 0);
+
+        return count;
     }
 
     public void closeScanner() {

@@ -6,6 +6,7 @@ public class DeckCollection {
     private int numDecks;
 
     public DeckCollection() {
+        this.decks = new ArrayList<Deck>();
         this.numDecks = 0;
     }
 

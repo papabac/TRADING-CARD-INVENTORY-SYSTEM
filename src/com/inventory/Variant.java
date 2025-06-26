@@ -17,17 +17,17 @@ public class Variant {
 
             case 2:
                 this.stringRep = "EXTENDED-ART";
-                this.valueInc = 0.05;
+                this.valueInc = 0.5;
                 break;
 
             case 3:
                 this.stringRep = "FULL-ART";
-                this.valueInc = 0.1;
+                this.valueInc = 1;
                 break;
 
             case 4:
                 this.stringRep = "ALT-ART";
-                this.valueInc = 0.2;
+                this.valueInc = 2;
                 break;
 
             default:

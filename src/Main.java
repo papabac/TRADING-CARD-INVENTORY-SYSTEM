@@ -4,7 +4,10 @@ public class Main {
     public static void main(String[] args) {
         int mainMenuOption;
         int cardIndex;
+        int cardCount;
         String cardName;
+        String binderName;
+        String deckName;
         Input input = new Input();
         CardCollection cardCollection = new CardCollection();
         BinderCollection binderCollection = new BinderCollection();
@@ -50,6 +53,7 @@ public class Main {
                                         System.out.println("|               View Cards            |");
                                         System.out.println("+-------------------------------------+");
                                         display.displayAvailableCards(cardCollection);
+                                        System.out.println("Type name of card to view full details");
                                         System.out.println("Enter [0] to go back");
                                         cardName = input.inputName();
                                         cardIndex = cardCollection.searchCard(cardName);
@@ -63,43 +67,180 @@ public class Main {
                                     } while(!cardName.equals("0"));
                                     break;
                                 case 2:
+                                    do {
+                                    System.out.println("+-------------------------------------+");
+                                    System.out.println("|          Increase Card Count        |");
+                                    System.out.println("+-------------------------------------+");
+                                    display.displayCollection(cardCollection);
+                                    System.out.println("Enter [0] to go back");
+                                    cardName = input.inputName();
+                                    cardIndex = cardCollection.searchCard(cardName);
+                                        if(cardIndex == -1 && !cardName.equals("0")) {
+                                            System.out.println("This card is not available.");
+                                            input.proceed();
+                                        }
+                                        else if (!cardName.equals("0")){
+                                            display.displayCard(cardCollection.getCards().get(cardIndex));
+                                            cardCount = input.inputCount();
+                                            cardCollection.getCards().get(cardIndex).increaseCount(cardCount);
+                                            System.out.println(cardCount + " card/s added");
+                                        }
 
-                                    break;
+                                    } while(!cardName.equals("0"));
+                                        break;
+
                                 case 3:
+                                    do {
+                                        System.out.println("+-------------------------------------+");
+                                        System.out.println("|          Decrease Card Count        |");
+                                        System.out.println("+-------------------------------------+");
+                                        display.displayAvailableCards(cardCollection);
+                                        System.out.println("Enter [0] to go back");
+                                        cardName = input.inputName();
+                                        cardIndex = cardCollection.searchCard(cardName);
+                                        if(cardIndex == -1 && !cardName.equals("0") && cardCollection.getCards().get(cardIndex).getCount() == 0) {
+                                            System.out.println("This card is not available.");
+                                            input.proceed();
+                                        }
+                                        else if (!cardName.equals("0")){
+                                            display.displayCard(cardCollection.getCards().get(cardIndex));
+                                            cardCount = input.inputCount();
 
+                                            if (cardCount <= cardCollection.getCards().get(cardIndex).getCount()){
+                                                cardCollection.getCards().get(cardIndex).decreaseCount(cardCount);
+                                                System.out.println(cardCount + " card/s removed");
+                                            }
+                                            else{
+                                                System.out.println("Invalid count decrement");
+                                                input.proceed();
+                                            }
+                                        }
+                                    } while(!cardName.equals("0"));
                                     break;
                             }
                         } while (manageCardsOption != 0);
-
                         break;
+
                     case "Create Binder":
                         System.out.println("create binder executed");
-                        //if(binderCollection.getNumBinders() > 0)
-                        mainMenu.changeBinderOption();
-
+                        binderName = input.inputName();
+                        binderCollection.createBinder(binderName);
+                        if(binderCollection.getNumBinders() > 0)
+                            mainMenu.changeBinderOption();
                         break;
+
                     case "Manage Binders":
                         int manageBindersOption;
-                        System.out.println("manage binders executed");
+
                         do {
                             mainMenu.displayManageBinders();
                             manageBindersOption = input.inputOption(4);
 
                         } while (manageBindersOption != 0);
 
-                        break;
-                    case "Create Deck":
-                        System.out.println("create deck executed");
-                        //if(deckCollection.getNumDecks() > 0)
-                        mainMenu.changeDeckOption();
 
                         break;
+
+                    case "Create Deck":
+                        deckName = input.inputName();
+                        deckCollection.createDeck(deckName);
+                        if(deckCollection.getNumDecks() > 0)
+                            mainMenu.changeDeckOption();
+                        break;
+
                     case "Manage Decks":
                         int manageDecksOption;
-                        System.out.println("manage decks executed");
+                        int deckIndex;
+
                         do {
                             mainMenu.displayManageDecks();
                             manageDecksOption = input.inputOption(4);
+
+                            switch(manageDecksOption){
+
+                                case 1:
+                                    do {
+                                        System.out.println("+-------------------------------------+");
+                                        System.out.println("|               View Decks            |");
+                                        System.out.println("+-------------------------------------+");
+                                        display.displayDeckNames(deckCollection);
+                                        System.out.println("Type name of deck to view full details");
+                                        System.out.println("Enter [0] to go back");
+                                        deckName = input.inputName();
+                                        deckIndex = deckCollection.searchDeck(deckName);
+                                        if (!deckName.equals("0") && deckIndex != -1) {
+                                            display.displayDeck(deckCollection.getDecks().get(deckIndex));
+                                            input.proceed();
+                                        } else if (!deckName.equals("0")) {
+                                            System.out.println("This deck is not available.");
+                                            input.proceed();
+                                        }
+                                    } while(!deckName.equals("0"));
+                                    break;
+
+                                case 2:
+                                        System.out.println("+-------------------------------------+");
+                                        System.out.println("|              Create Deck            |");
+                                        System.out.println("+-------------------------------------+");
+                                        System.out.println("Enter [0] to go back");
+                                        deckName = input.inputName();
+                                        deckIndex = deckCollection.searchDeck(deckName);
+                                        if (deckIndex == -1) {
+                                            deckCollection.createDeck(deckName);
+                                            System.out.println("Deck created.");
+                                        }
+                                        else {
+                                            System.out.println("This deck already exists.");
+                                            input.proceed();
+                                        }
+                                    break;
+
+                                case 3:
+                                    System.out.println("+-------------------------------------+");
+                                    System.out.println("|              Delete Deck            |");
+                                    System.out.println("+-------------------------------------+");
+                                    System.out.println("Enter [0] to go back");
+                                    deckName = input.inputName();
+                                    deckIndex = deckCollection.searchDeck(deckName);
+                                    if (deckIndex == -1) {
+                                        System.out.println("This deck does not exist.");
+                                        input.proceed();
+                                    }
+                                    else {
+                                        deckCollection.deleteDeck(deckIndex, cardCollection);
+                                        System.out.println("Deck deleted.");
+                                    }
+                                    break;
+
+                                case 4:
+
+                                    do {
+                                        System.out.println("+-------------------------------------+");
+                                        System.out.println("|           Add Card to Deck          |");
+                                        System.out.println("+-------------------------------------+");
+                                        System.out.println("Enter [0] to go back");
+                                        System.out.println("Select a deck");
+                                        display.displayDeckNames(deckCollection);
+                                        deckName = input.inputName();
+                                        deckIndex = deckCollection.searchDeck(deckName);
+                                            if (deckIndex == -1 && !deckName.equals("0")) {
+                                                System.out.println("This deck does not exist.");
+                                                input.proceed();
+                                            }
+                                            else if (!deckName.equals("0")){
+                                                System.out.println(deckName + " cards:");
+                                                display.displayDeck(deckCollection.getDecks().get(deckIndex));
+                                                System.out.println("Collection cards:");
+                                                display.displayAvailableCards(cardCollection);
+
+                                                deckCollection.getDecks().get(deckIndex).addCard();
+                                                System.out.println("Deck deleted.");
+                                            }
+
+                                    } while(!deckName.equals("0"));
+                                    break;
+
+                            }
 
                         } while (manageDecksOption != 0);
 
