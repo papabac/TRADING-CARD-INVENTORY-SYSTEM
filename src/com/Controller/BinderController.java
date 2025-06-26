@@ -73,6 +73,8 @@ public class BinderController {
         int binderNumber;
 
         System.out.println("+-------------Delete Binder-----------+");
+        System.out.println("             List of Binders");
+        display.displayBinderNames(binderCollection);
         System.out.println("Which binder would you like to delete?");
         System.out.println("Enter [0] to go back.");
         binderNumber = input.inputOption(binderCollection.getNumBinders());
@@ -139,7 +141,7 @@ public class BinderController {
                 if (!cardName.equals("0") && cardIndex != -1) {
                     cardCollection.transferToBinder(cardIndex, binder);
                     System.out.println(" \"" + cardName + "\" added to binder.");
-                    System.out.println(" New Binder Contents: ");
+                    System.out.println("New Binder Contents: ");
                     display.displayBinder(binder);
                     input.proceed();
                 } else if (!cardName.equals("0")) {

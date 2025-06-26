@@ -100,7 +100,7 @@ public class CollectionController {
                 System.out.println("How many cards would you like to add?");
                 cardCount = input.inputCount();
                 cardCollection.getCards().get(cardIndex).increaseCount(cardCount);
-                System.out.println(cardCount + cardCollection.getCards().get(cardIndex).getName() + " card/s added");
+                System.out.println(cardCount + " " + cardCollection.getCards().get(cardIndex).getName() + " card/s added");
             }
 
         } while(!cardName.equals("0"));
