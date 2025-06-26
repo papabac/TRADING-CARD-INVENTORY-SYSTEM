@@ -4,7 +4,6 @@ import java.util.ArrayList;
 public class CardCollection {
     private ArrayList<Card> cards;
     private int numUniqueCards;
-    private int numTotalCards;
 
     public CardCollection(){
         this.cards = new ArrayList<>();
@@ -21,16 +20,14 @@ public class CardCollection {
 
     public void addCard(Card card){
         this.cards.add(card);
-        this.numUniqueCards++;
-        this.numTotalCards += card.getCount();
+        this.numUniqueCards++;;
     }
 
     public void removeCard(String name){
         int index = searchCard(name);
 
         if (this.cards.get(index).getCount() > 0){
-            this.cards.get(index).decreaseCount(1);
-            this.numTotalCards--;
+            this.cards.get(index).decreaseCount(1);;
         }
         /* else {
             this.cards.remove(index);
@@ -43,7 +40,6 @@ public class CardCollection {
         cardToTransfer.setCount(1);
         binder.addCard(cardToTransfer);
         this.cards.get(cardIndexCol).decreaseCount(1);
-        this.numUniqueCards--;
     }
 
     public void transferToDeck(int cardIndexCol, Deck deck) {
@@ -51,7 +47,14 @@ public class CardCollection {
         cardToTransfer.setCount(1);
         deck.addCard(cardToTransfer);
         this.cards.get(cardIndexCol).decreaseCount(1);
-        this.numUniqueCards--;
+    }
+
+    public boolean hasAvailableCards() {
+        for(int i = 0; i < this.numUniqueCards; i++){
+            if(this.cards.get(i).getCount() > 0)
+                return true;
+        }
+        return false;
     }
 
     public ArrayList<Card> getCards() {
@@ -60,9 +63,5 @@ public class CardCollection {
 
     public int getNumUniqueCardsCards() {
         return this.numUniqueCards;
-    }
-
-    public int getNumTotalCards() {
-        return this.numTotalCards;
     }
 }

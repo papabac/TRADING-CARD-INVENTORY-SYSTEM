@@ -54,18 +54,24 @@ public class CollectionController {
 
         do {
             System.out.println("+-------------------------------------+");
-            System.out.println("|               View Cards            |");
+            System.out.println("|           Your Collection           |");
             System.out.println("+-------------------------------------+");
             display.displayAvailableCards(cardCollection);
-            System.out.println("Which card would you like to view?");
-            System.out.println("Enter [0] to go back");
-            cardName = input.inputName();
-            cardIndex = cardCollection.searchCard(cardName);
-            if (!cardName.equals("0") && cardIndex != -1) {
-                display.displayCard(cardCollection.getCards().get(cardIndex));
-                input.proceed();
-            } else if (!cardName.equals("0")) {
-                System.out.println("This card is not available.");
+            if(cardCollection.hasAvailableCards()) {
+                System.out.println("Which card would you like to view?");
+                System.out.println("Enter [0] to go back");
+                cardName = input.inputName();
+                cardIndex = cardCollection.searchCard(cardName);
+                if (!cardName.equals("0") && cardIndex != -1) {
+                    display.displayCard(cardCollection.getCards().get(cardIndex));
+                    input.proceed();
+                } else if (!cardName.equals("0")) {
+                    System.out.println("This card is not available.");
+                    input.proceed();
+                }
+            }
+            else {
+                cardName = "0";
                 input.proceed();
             }
         } while(!cardName.equals("0"));
@@ -114,7 +120,11 @@ public class CollectionController {
             System.out.println("Enter [0] to go back");
             cardName = input.inputName();
             cardIndex = cardCollection.searchCard(cardName);
-            if(cardIndex == -1 && !cardName.equals("0") && cardCollection.getCards().get(cardIndex).getCount() == 0) {
+            if(cardIndex == -1 && !cardName.equals("0")) {
+                System.out.println("This card is not available.");
+                input.proceed();
+            }
+            else if (cardCollection.getCards().get(cardIndex).getCount() == 0){
                 System.out.println("This card is not available.");
                 input.proceed();
             }

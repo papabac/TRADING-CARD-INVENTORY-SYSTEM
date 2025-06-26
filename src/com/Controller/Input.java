@@ -14,7 +14,7 @@ public class Input {
         int option;
 
         do {
-            System.out.print("Enter option: ");
+            System.out.print("Enter choice: ");
             try{
                 option = Integer.parseInt(sc.nextLine());
                 if(option < 0 || option > numOptions) {
@@ -108,6 +108,10 @@ public class Input {
         } while(count < 0);
 
         return count;
+    }
+
+    public String inputString() {
+        return sc.nextLine();
     }
 
     public void closeScanner() {
