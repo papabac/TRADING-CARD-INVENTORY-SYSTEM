@@ -114,9 +114,26 @@ public class BinderController {
     }
 
     public void addCardsToBinder(CardCollection cardCollection, Binder binder, Input input) {
-        System.out.println("+-------------------------------------+");
-        System.out.println("|          Add Cards to Binder        |");
-        System.out.println("+-------------------------------------+");
-        display.displayAvailableCards(cardCollection);
+        String cardName;
+        int cardIndex;
+
+        do {
+            System.out.println("+-------------------------------------+");
+            System.out.println("|          Add Cards to Binder        |");
+            System.out.println("+-------------------------------------+");
+            display.displayAvailableCards(cardCollection);
+            System.out.println("Which card would you like to add?");
+            System.out.println("Enter [0] to go back.");
+            cardName = input.inputName();
+            cardIndex = cardCollection.searchCard(cardName);
+            if (!cardName.equals("0") && cardIndex != -1) {
+                cardCollection.transferToBinder(cardIndex, binder);
+                System.out.println(" \"" + cardName + "\" added to binder.");
+                input.proceed();
+            } else if (!cardName.equals("0")) {
+                System.out.println(" This card is not available");
+                input.proceed();
+            }
+        } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
     }
 }
