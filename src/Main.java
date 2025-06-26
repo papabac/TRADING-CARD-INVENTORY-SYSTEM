@@ -233,11 +233,28 @@ public class Main {
                                                 System.out.println("Collection cards:");
                                                 display.displayAvailableCards(cardCollection);
 
-                                                deckCollection.getDecks().get(deckIndex).addCard();
-                                                System.out.println("Deck deleted.");
+                                                do{
+                                                    cardName = input.inputName();
+                                                    cardIndex = cardCollection.searchCard(cardName);
+                                                    if(cardIndex == -1) {
+                                                        System.out.println("This card does not exist. ");
+                                                    }
+                                                    else {
+                                                        deckCollection.getDecks().get(deckIndex).addCard(cardCollection.getCards().get(cardIndex));
+                                                        //remove to collection through functions in collection not manually
+                                                        //make controllers also
+                                                        //put add and removes upon viewing
+                                                        //options manipulation
+                                                        System.out.println("Card added to deck.");
+
+                                                    }
+
+                                                } while(cardIndex == -1);
+
                                             }
 
                                     } while(!deckName.equals("0"));
+
                                     break;
 
                             }
