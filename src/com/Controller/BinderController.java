@@ -23,11 +23,10 @@ public class BinderController {
                     this.createBinder(cardCollection, binderCollection, input);
                     break;
                 case 3: // delete binder
-
+                    this.deleteBinder(cardCollection, binderCollection, input);
                     break;
             }
-
-        } while (manageBindersOption != 0);
+        } while (manageBindersOption != 0 && binderCollection.getNumBinders() > 0);
     }
 
     public void viewBinder(CardCollection cardCollection, BinderCollection binderCollection, Input input) {
@@ -45,6 +44,43 @@ public class BinderController {
                 this.binderOptions(cardCollection, binderCollection.getBinders().get(binderNumber - 1), input);
             }
         } while(binderNumber != 0);
+    }
+
+    public void createBinder(CardCollection cardCollection, BinderCollection binderCollection, Input input) {
+        System.out.println("+-------------------------------------+");
+        System.out.println("|            Create Binder            |");
+        System.out.println("+-------------------------------------+");
+        boolean created = false;
+        String binderName;
+        do {
+            System.out.println("Enter [0] to go back");
+            binderName = input.inputName();
+            if (binderCollection.searchBinder(binderName) == -1 && !binderName.equals("0")) {
+                binderCollection.createBinder(binderName);
+                if(cardCollection.hasAvailableCards()){
+                    this.addCardsToBinder(cardCollection, binderCollection.getBinders().getLast(), input);
+                }
+                created = true;
+            }
+            else if (!binderName.equals("0")) {
+                System.out.println("Error: You already have a binder with this name.");
+                System.out.println("Please enter a different name");
+            }
+        } while(!created && !binderName.equals("0"));
+    }
+
+    public void deleteBinder(CardCollection cardCollection, BinderCollection binderCollection, Input input) {
+        int binderNumber;
+
+        System.out.println("+-------------Delete Binder-----------+");
+        System.out.println("Which binder would you like to delete?");
+        System.out.println("Enter [0] to go back.");
+        binderNumber = input.inputOption(binderCollection.getNumBinders());
+        if(binderNumber > 0) {
+            System.out.println("Binder " + binderNumber + " deleted");
+            System.out.println("Cards transferred back to your collection.");
+            binderCollection.deleteBinder(binderNumber - 1, cardCollection);
+        }
     }
 
     public void binderOptions(CardCollection cardCollection, Binder binder, Input input) {
@@ -86,29 +122,6 @@ public class BinderController {
                 input.proceed();
             }
         } while(!choice.equals("0"));
-    }
-
-    public void createBinder(CardCollection cardCollection, BinderCollection binderCollection, Input input) {
-        System.out.println("+-------------------------------------+");
-        System.out.println("|            Create Binder            |");
-        System.out.println("+-------------------------------------+");
-        boolean created = false;
-        String binderName;
-        do {
-            System.out.println("Enter [0] to go back");
-            binderName = input.inputName();
-            if (binderCollection.searchBinder(binderName) == -1 && !binderName.equals("0")) {
-                binderCollection.createBinder(binderName);
-                if(cardCollection.hasAvailableCards()){
-                    this.addCardsToBinder(cardCollection, binderCollection.getBinders().getLast(), input);
-                }
-                created = true;
-            }
-            else if (!binderName.equals("0")) {
-                System.out.println("Error: You already have a binder with this name.");
-                System.out.println("Please enter a different name");
-            }
-        } while(!created && !binderName.equals("0"));
     }
 
     public void addCardsToBinder(CardCollection cardCollection, Binder binder, Input input) {
