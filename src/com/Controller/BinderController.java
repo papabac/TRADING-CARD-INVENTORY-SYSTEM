@@ -88,7 +88,6 @@ public class BinderController {
     public void binderOptions(CardCollection cardCollection, Binder binder, Input input) {
         int cardIndex;
         String choice;
-        String cardName;
 
         do {
             System.out.println(" " + binder.getName() + " Binder Contents");

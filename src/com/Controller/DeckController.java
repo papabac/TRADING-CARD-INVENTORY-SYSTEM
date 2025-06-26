@@ -51,7 +51,6 @@ public class DeckController {
     public void deckOptions(CardCollection cardCollection, Deck deck, Input input) {
         int cardIndex;
         String choice;
-        String cardName;
 
         do {
             System.out.println(" " + deck.getName() + " Deck Contents");
@@ -141,21 +140,20 @@ public class DeckController {
                 cardIndex = cardCollection.searchCard(cardName);
 
                 if (!cardName.equals("0") && cardIndex != -1) {
-                    if (cardName.equals(deck.getName())){
+                    if (deck.searchCard(cardName) == -1){
                         System.out.println(" This card already exists in the deck, please try again");
                         input.proceed();
                     }
                     else{
                         cardCollection.transferToDeck(cardIndex, deck);
                         System.out.println(" \"" + cardName + "\" added to deck.");
-                        System.out.println(" New Deck Contents: ");
+                        System.out.println("New Deck Contents: ");
                         display.displayDeck(deck);
                         input.proceed();
                     }
                 }
-
                 else if (!cardName.equals("0")) {
-                    System.out.println(" This card is not available");
+                    System.out.println("This card is not available");
                     input.proceed();
                 }
             }
@@ -170,7 +168,6 @@ public class DeckController {
                 cardName = "0";
             }
         } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
-
     }
 
     public void removeCardsFromDeck(CardCollection cardCollection, Deck deck, Input input) {
@@ -204,7 +201,6 @@ public class DeckController {
                 cardName = "0";
             }
         } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
-
     }
 }
 
