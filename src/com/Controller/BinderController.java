@@ -73,8 +73,7 @@ public class BinderController {
                 } else if (choice.equals("2")) {
                     this.removeCardsFromBinder(cardCollection, binder, input);
                 } else if (choice.equals("3")) {
-                    System.out.println("+-------------------------------------+");
-
+                    this.tradeCard(cardCollection, binder, input);
                 } else if (cardIndex != -1) {
                     System.out.println("+-------------------------------------+");
                     display.displayCard(binder.getCards()[cardIndex]);
@@ -162,15 +161,15 @@ public class BinderController {
                 cardIndex = binder.searchCard(cardName);
                 if (!cardName.equals("0") && cardIndex != -1) {
                     binder.removeCard(cardIndex, cardCollection);
-                    System.out.println(" \"" + cardName + "\" removed from binder.");
+                    System.out.println("\"" + cardName + "\" removed from binder.");
                     input.proceed();
                     if(binder.getNumTotalCards() > 0) {
-                        System.out.println(" New Binder Contents:");
+                        System.out.println("New Binder Contents:");
                         display.displayBinder(binder);
                     }
                 }
                 else if (!cardName.equals("0")) {
-                    System.out.println(" This card is not in this binder.");
+                    System.out.println("This card is not in this binder.");
                     input.proceed();
                 }
             }
@@ -183,6 +182,70 @@ public class BinderController {
     }
 
     public void tradeCard(CardCollection cardCollection, Binder binder, Input input) {
+        String cardName;
+        String choice = "Y";
+        Card incomingCard;
+        int cardIndexBin;
+        int cardIndexCol;
 
+        System.out.println("+--------------Trade Card-------------+");
+        do {
+            System.out.println("Which card would you like to trade?");
+            System.out.println("Enter [0] to go back.");
+            cardName = input.inputName();
+            cardIndexBin = binder.searchCard(cardName);
+            if (cardIndexBin == -1 && !cardName.equals("0")) {
+                System.out.println("Invalid input. Please try again!");
+            }
+        } while(cardIndexBin == -1 && !cardName.equals("0"));
+        if(!cardName.equals("0")){
+            System.out.println("Input incoming card details: ");
+            cardName = input.inputName();
+            cardIndexCol = cardCollection.searchCard(cardName);
+            if(cardIndexCol == -1) {
+                incomingCard = input.inputCard(cardName);
+                cardCollection.addCard(incomingCard);
+            }
+            else {
+                incomingCard = cardCollection.getCards().get(cardIndexCol);
+                incomingCard.setCount(1);
+                System.out.println("Warning: This card is already in the collection.");
+                System.out.println("Would you like to increase its count instead?");
+                System.out.println("Note: Entering [N] will cancel the trade.");
+                choice = input.inputYorN();
+                if(choice.equalsIgnoreCase("Y")) {
+                    cardCollection.getCards().get(cardIndexCol).increaseCount(1);
+                }
+            }
+
+            if(choice.equalsIgnoreCase("Y")){
+                binder.makeTrade(incomingCard, binder.getCards()[cardIndexBin]);
+                if (binder.getTrader().compareValue()){
+                    System.out.println("Warning: The difference of the values of the");
+                    System.out.println("two cards is greater than $1.");
+                    System.out.println("Would you still like to proceed with the trade?");
+                    choice = input.inputYorN();
+                    if(choice.equalsIgnoreCase("Y")){
+                        binder.getTrader().switchCards(cardCollection, binder);
+                        System.out.println("Card successfully traded.");
+                        System.out.println("New Binder Contents: ");
+                        display.displayBinder(binder);
+                        input.proceed();
+                    }
+                    else {
+                        cardCollection.removeCard(incomingCard.getName());
+                        System.out.println("Trade canceled.");
+                        input.proceed();
+                    }
+                }
+                else {
+                    binder.getTrader().switchCards(cardCollection, binder);
+                    System.out.println("Card successfully traded.");
+                    System.out.println("New Binder Contents: ");
+                    display.displayBinder(binder);
+                    input.proceed();
+                }
+            }
+        }
     }
 }
