@@ -54,7 +54,7 @@ public class Main {
 
                     case "Manage Decks":
                         deckController.manageDecks(cardCollection, deckCollection, input);
-                        if(deckCollection.getNumDecks() > 0)
+                        if(deckCollection.getNumDecks() == 0)
                             mainMenu.changeDeckOption();
                         break;
                 }

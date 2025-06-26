@@ -131,7 +131,7 @@ public class DeckController {
 
         do {
             System.out.println("+----------Add Cards to Deck--------+");
-            if (cardCollection.hasAvailableCards() && deck.getNumTotalCards() < 20){
+            if (cardCollection.hasAvailableCards() && deck.getNumTotalCards() < 10){
                 display.displayAvailableCards(cardCollection);
                 System.out.println("Which card would you like to add?");
                 System.out.println("Enter [0] to go back.");
