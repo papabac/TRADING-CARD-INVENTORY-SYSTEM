@@ -10,7 +10,8 @@ public class Trader {
     }
 
     public boolean compareValue() { //true if difference is greater than or equal to value
-        return this.outgoingCard.getIncValue() - this.incomingCard.getIncValue() >= 1;
+        return this.outgoingCard.getIncValue() - this.incomingCard.getIncValue() >= 1 ||
+               this.outgoingCard.getIncValue() - this.incomingCard.getIncValue() <= -1;
     }
 
 
