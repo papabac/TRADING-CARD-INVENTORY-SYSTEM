@@ -7,7 +7,7 @@ public class CollectionController {
     private Display display;
 
     public CollectionController() {
-        this.manageCardsOption = 0;
+        this.manageCardsOption = -1;
         this.display = new Display();
     }
 
@@ -31,85 +31,103 @@ public class CollectionController {
     }
 
     public void manageCards(CardCollection cardCollection, Input input) {
-        String cardName;
-        int cardIndex;
-        int cardCount;
-
         do {
             display.displayManageCardsMenu();
             manageCardsOption = input.inputOption(3);
             switch (manageCardsOption) {
                 case 1:
-                    do {
-                        System.out.println("+-------------------------------------+");
-                        System.out.println("|               View Cards            |");
-                        System.out.println("+-------------------------------------+");
-                        display.displayAvailableCards(cardCollection);
-                        System.out.println("Type name of card to view full details");
-                        System.out.println("Enter [0] to go back");
-                        cardName = input.inputName();
-                        cardIndex = cardCollection.searchCard(cardName);
-                        if (!cardName.equals("0") && cardIndex != -1) {
-                            display.displayCard(cardCollection.getCards().get(cardIndex));
-                            input.proceed();
-                        } else if (!cardName.equals("0")) {
-                            System.out.println("This card is not available.");
-                            input.proceed();
-                        }
-                    } while(!cardName.equals("0"));
+                    this.viewCards(cardCollection, input);
                     break;
                 case 2:
-                    do {
-                        System.out.println("+-------------------------------------+");
-                        System.out.println("|          Increase Card Count        |");
-                        System.out.println("+-------------------------------------+");
-                        display.displayCollection(cardCollection);
-                        System.out.println("Enter [0] to go back");
-                        cardName = input.inputName();
-                        cardIndex = cardCollection.searchCard(cardName);
-                        if(cardIndex == -1 && !cardName.equals("0")) {
-                            System.out.println("This card is not available.");
-                            input.proceed();
-                        }
-                        else if (!cardName.equals("0")){
-                            display.displayCard(cardCollection.getCards().get(cardIndex));
-                            cardCount = input.inputCount();
-                            cardCollection.getCards().get(cardIndex).increaseCount(cardCount);
-                            System.out.println(cardCount + " card/s added");
-                        }
-
-                    } while(!cardName.equals("0"));
+                    this.increaseCardCount(cardCollection, input);
                     break;
-
                 case 3:
-                    do {
-                        System.out.println("+-------------------------------------+");
-                        System.out.println("|          Decrease Card Count        |");
-                        System.out.println("+-------------------------------------+");
-                        display.displayAvailableCards(cardCollection);
-                        System.out.println("Enter [0] to go back");
-                        cardName = input.inputName();
-                        cardIndex = cardCollection.searchCard(cardName);
-                        if(cardIndex == -1 && !cardName.equals("0") && cardCollection.getCards().get(cardIndex).getCount() == 0) {
-                            System.out.println("This card is not available.");
-                            input.proceed();
-                        }
-                        else if (!cardName.equals("0")){
-                            display.displayCard(cardCollection.getCards().get(cardIndex));
-                            cardCount = input.inputCount();
-
-                            if (cardCount <= cardCollection.getCards().get(cardIndex).getCount()){
-                                cardCollection.getCards().get(cardIndex).decreaseCount(cardCount);
-                                System.out.println(cardCount + " card/s removed");
-                            }
-                            else{
-                                System.out.println("Invalid count decrement");
-                                input.proceed();
-                            }
-                        }
-                    } while(!cardName.equals("0"));
+                    this.decreaseCardCount(cardCollection, input);
                     break;
             }
         } while (manageCardsOption != 0);
+    }
+
+    public void viewCards(CardCollection cardCollection, Input input) {
+        String cardName;
+        int cardIndex;
+
+        do {
+            System.out.println("+-------------------------------------+");
+            System.out.println("|               View Cards            |");
+            System.out.println("+-------------------------------------+");
+            display.displayAvailableCards(cardCollection);
+            System.out.println("Type name of card to view full details");
+            System.out.println("Enter [0] to go back");
+            cardName = input.inputName();
+            cardIndex = cardCollection.searchCard(cardName);
+            if (!cardName.equals("0") && cardIndex != -1) {
+                display.displayCard(cardCollection.getCards().get(cardIndex));
+                input.proceed();
+            } else if (!cardName.equals("0")) {
+                System.out.println("This card is not available.");
+                input.proceed();
+            }
+        } while(!cardName.equals("0"));
+    }
+
+    public void increaseCardCount(CardCollection cardCollection, Input input) {
+        String cardName;
+        int cardIndex;
+        int cardCount;
+
+        do {
+            System.out.println("+-------------------------------------+");
+            System.out.println("|          Increase Card Count        |");
+            System.out.println("+-------------------------------------+");
+            display.displayCollection(cardCollection);
+            System.out.println("Enter [0] to go back");
+            cardName = input.inputName();
+            cardIndex = cardCollection.searchCard(cardName);
+            if(cardIndex == -1 && !cardName.equals("0")) {
+                System.out.println("This card is not available.");
+                input.proceed();
+            }
+            else if (!cardName.equals("0")){
+                display.displayCard(cardCollection.getCards().get(cardIndex));
+                cardCount = input.inputCount();
+                cardCollection.getCards().get(cardIndex).increaseCount(cardCount);
+                System.out.println(cardCount + " card/s added");
+            }
+
+        } while(!cardName.equals("0"));
+    }
+
+    public void decreaseCardCount(CardCollection cardCollection, Input input) {
+        String cardName;
+        int cardIndex;
+        int cardCount;
+
+        do {
+            System.out.println("+-------------------------------------+");
+            System.out.println("|          Decrease Card Count        |");
+            System.out.println("+-------------------------------------+");
+            display.displayAvailableCards(cardCollection);
+            System.out.println("Enter [0] to go back");
+            cardName = input.inputName();
+            cardIndex = cardCollection.searchCard(cardName);
+            if(cardIndex == -1 && !cardName.equals("0") && cardCollection.getCards().get(cardIndex).getCount() == 0) {
+                System.out.println("This card is not available.");
+                input.proceed();
+            }
+            else if (!cardName.equals("0")){
+                display.displayCard(cardCollection.getCards().get(cardIndex));
+                cardCount = input.inputCount();
+
+                if (cardCount <= cardCollection.getCards().get(cardIndex).getCount()){
+                    cardCollection.getCards().get(cardIndex).decreaseCount(cardCount);
+                    System.out.println(cardCount + " card/s removed");
+                }
+                else{
+                    System.out.println("Invalid count decrement");
+                    input.proceed();
+                }
+            }
+        } while(!cardName.equals("0"));
     }
 }

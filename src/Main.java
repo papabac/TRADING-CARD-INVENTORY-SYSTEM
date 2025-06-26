@@ -17,6 +17,7 @@ public class Main {
         Display display = new Display();
         MainMenu mainMenu = new MainMenu();
         CollectionController collectionController = new CollectionController();
+        BinderController binderController = new BinderController();
 
         do {
             display.displayMainMenu(mainMenu);
@@ -29,28 +30,20 @@ public class Main {
                             mainMenu.addManageCardsOption();
                         break;
                     case "Manage Cards":
-                        int manageCardsOption;
-
+                        collectionController.manageCards(cardCollection, input);
                         break;
 
                     case "Create Binder":
-                        System.out.println("create binder executed");
-                        binderName = input.inputName();
-                        binderCollection.createBinder(binderName);
+                        binderController.createBinder(cardCollection, binderCollection, input);
                         if(binderCollection.getNumBinders() > 0)
                             mainMenu.changeBinderOption();
                         break;
 
                     case "Manage Binders":
-                        int manageBindersOption;
-
-                        do {
-                            display.displayManageBindersMenu();
-                            manageBindersOption = input.inputOption(4);
-
-                        } while (manageBindersOption != 0);
-
-
+                        binderController.manageBinders(cardCollection, binderCollection, input);
+                        if(binderCollection.getNumBinders() == 0) {
+                            mainMenu.changeBinderOption();
+                        }
                         break;
 
                     case "Create Deck":
