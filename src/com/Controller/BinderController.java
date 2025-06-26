@@ -56,36 +56,36 @@ public class BinderController {
         do {
             System.out.println(" " + binder.getName() + " Binder Contents");
             display.displayBinder(binder);
-            System.out.println("+-------------------------------------+");
-            System.out.println("                Options");
-            System.out.println(" [1] Add Card to Binder");
-            System.out.println(" [2] Remove Card from Binder");
-            System.out.println(" [3] Trade Card");
-            System.out.println(" [Card Name] View Card Details");
-            System.out.println(" [0] Back");
-            System.out.println("+-------------------------------------+");
-            System.out.print(" Enter choice: ");
-            choice = input.inputString();
-            cardIndex = binder.searchCard(choice);
-            if (choice.equals("1")) {
-                if(cardCollection.hasAvailableCards()) {
+            if(binder.getNumTotalCards() > 0){
+                System.out.println("+-------------------------------------+");
+                System.out.println("                Options");
+                System.out.println(" [1] Add Card to Binder");
+                System.out.println(" [2] Remove Card from Binder");
+                System.out.println(" [3] Trade Card");
+                System.out.println(" [Card Name] View Card Details");
+                System.out.println(" [0] Back");
+                System.out.println("+-------------------------------------+");
+                System.out.print(" Enter choice: ");
+                choice = input.inputString();
+                cardIndex = binder.searchCard(choice);
+                if (choice.equals("1")) {
                     this.addCardsToBinder(cardCollection, binder, input);
-                }
-                else {
-                    System.out.println("No available cards in collection");
-                }
-            } else if (choice.equals("2")) {
-                System.out.println("+-------------------------------------+");
+                } else if (choice.equals("2")) {
+                    this.removeCardsFromBinder(cardCollection, binder, input);
+                } else if (choice.equals("3")) {
+                    System.out.println("+-------------------------------------+");
 
-            } else if (choice.equals("3")) {
-                System.out.println("+-------------------------------------+");
-
-            } else if (cardIndex != -1) {
-                System.out.println("+-------------------------------------+");
-                display.displayCard(binder.getCards()[cardIndex]);
+                } else if (cardIndex != -1) {
+                    System.out.println("+-------------------------------------+");
+                    display.displayCard(binder.getCards()[cardIndex]);
+                    input.proceed();
+                } else if (!choice.equals("0")) {
+                    System.out.println("Invalid input. Please try again!");
+                }
+            }
+            else {
+                choice = "0";
                 input.proceed();
-            } else if (!choice.equals("0")){
-                System.out.println("Invalid input. Please try again!");
             }
         } while(!choice.equals("0"));
     }
@@ -102,7 +102,7 @@ public class BinderController {
             if (binderCollection.searchBinder(binderName) == -1 && !binderName.equals("0")) {
                 binderCollection.createBinder(binderName);
                 if(cardCollection.hasAvailableCards()){
-                    addCardsToBinder(cardCollection, binderCollection.getBinders().getLast(), input);
+                    this.addCardsToBinder(cardCollection, binderCollection.getBinders().getLast(), input);
                 }
                 created = true;
             }
@@ -118,22 +118,71 @@ public class BinderController {
         int cardIndex;
 
         do {
-            System.out.println("+-------------------------------------+");
-            System.out.println("|          Add Cards to Binder        |");
-            System.out.println("+-------------------------------------+");
-            display.displayAvailableCards(cardCollection);
-            System.out.println("Which card would you like to add?");
-            System.out.println("Enter [0] to go back.");
-            cardName = input.inputName();
-            cardIndex = cardCollection.searchCard(cardName);
-            if (!cardName.equals("0") && cardIndex != -1) {
-                cardCollection.transferToBinder(cardIndex, binder);
-                System.out.println(" \"" + cardName + "\" added to binder.");
+            System.out.println("+----------Add Cards to Binder--------+");
+            if (cardCollection.hasAvailableCards() && binder.getNumTotalCards() < 20){
+                display.displayAvailableCards(cardCollection);
+                System.out.println("Which card would you like to add?");
+                System.out.println("Enter [0] to go back.");
+                cardName = input.inputName();
+                cardIndex = cardCollection.searchCard(cardName);
+                if (!cardName.equals("0") && cardIndex != -1) {
+                    cardCollection.transferToBinder(cardIndex, binder);
+                    System.out.println(" \"" + cardName + "\" added to binder.");
+                    System.out.println(" New Binder Contents: ");
+                    display.displayBinder(binder);
+                    input.proceed();
+                } else if (!cardName.equals("0")) {
+                    System.out.println(" This card is not available");
+                    input.proceed();
+                }
+            }
+            else if (binder.getNumTotalCards() == 20){
+                System.out.println("This binder is already full.");
                 input.proceed();
-            } else if (!cardName.equals("0")) {
-                System.out.println(" This card is not available");
+                cardName = "0";
+            }
+            else {
+                System.out.println("No available cards in collection.");
                 input.proceed();
+                cardName = "0";
             }
         } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
+    }
+
+    public void removeCardsFromBinder(CardCollection cardCollection, Binder binder, Input input) {
+        String cardName;
+        int cardIndex;
+
+        do {
+            System.out.println("+-------Remove Cards from Binder------+");
+            if (binder.getNumTotalCards() > 0){
+                System.out.println("Which card would you like to remove?");
+                System.out.println("Enter [0] to go back.");
+                cardName = input.inputName();
+                cardIndex = binder.searchCard(cardName);
+                if (!cardName.equals("0") && cardIndex != -1) {
+                    binder.removeCard(cardIndex, cardCollection);
+                    System.out.println(" \"" + cardName + "\" removed from binder.");
+                    input.proceed();
+                    if(binder.getNumTotalCards() > 0) {
+                        System.out.println(" New Binder Contents:");
+                        display.displayBinder(binder);
+                    }
+                }
+                else if (!cardName.equals("0")) {
+                    System.out.println(" This card is not in this binder.");
+                    input.proceed();
+                }
+            }
+            else {
+                System.out.println("This binder is already empty.");
+                input.proceed();
+                cardName = "0";
+            }
+        } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
+    }
+
+    public void tradeCard(CardCollection cardCollection, Binder binder, Input input) {
+
     }
 }
