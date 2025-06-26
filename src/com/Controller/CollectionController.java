@@ -124,21 +124,23 @@ public class CollectionController {
                 System.out.println("This card is not available.");
                 input.proceed();
             }
-            else if (cardCollection.getCards().get(cardIndex).getCount() == 0){
-                System.out.println("This card is not available.");
-                input.proceed();
-            }
-            else if (!cardName.equals("0")){
-                display.displayCard(cardCollection.getCards().get(cardIndex));
-                System.out.println("How many cards would you like to remove?");
-                cardCount = input.inputCount();
-                if (cardCount <= cardCollection.getCards().get(cardIndex).getCount()){
-                    cardCollection.getCards().get(cardIndex).decreaseCount(cardCount);
-                    System.out.println(cardCount + cardCollection.getCards().get(cardIndex).getName() + " card/s removed");
-                }
-                else{
-                    System.out.println("Error: Number entered is greater than card count.");
+            if(cardIndex != -1 && !cardName.equals("0")) {
+                if (cardCollection.getCards().get(cardIndex).getCount() == 0) {
+                    System.out.println("This card is not available.");
                     input.proceed();
+                }
+                else {
+                    display.displayCard(cardCollection.getCards().get(cardIndex));
+                    System.out.println("How many cards would you like to remove?");
+                    cardCount = input.inputCount();
+                    if (cardCount <= cardCollection.getCards().get(cardIndex).getCount() && cardCount > 0){
+                        cardCollection.getCards().get(cardIndex).decreaseCount(cardCount);
+                        System.out.println(cardCount + cardCollection.getCards().get(cardIndex).getName() + " card/s removed");
+                    }
+                    else if (cardCount > 0){
+                        System.out.println("Error: Number entered is greater than card count.");
+                        input.proceed();
+                    }
                 }
             }
         } while(!cardName.equals("0"));
