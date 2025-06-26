@@ -111,19 +111,99 @@ public class DeckController {
     }
 
     public void deleteDeck(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
+        int deckNumber;
+
+        System.out.println("+-------------Delete Deck-----------+");
+        System.out.println("Which deck would you like to delete?");
+        System.out.println("Enter [0] to go back.");
+        deckNumber = input.inputOption(deckCollection.getNumDecks());
+        if(deckNumber > 0) {
+            System.out.println("Binder " + deckNumber + " deleted");
+            System.out.println("Cards transferred back to your collection.");
+            deckCollection.deleteDeck(deckNumber - 1, cardCollection);
+        }
 
     }
 
     public void addCardsToDeck(CardCollection cardCollection, Deck deck, Input input) {
+        String cardName;
+        int cardIndex;
+
+        do {
+            System.out.println("+----------Add Cards to Deck--------+");
+            if (cardCollection.hasAvailableCards() && deck.getNumTotalCards() < 20){
+                display.displayAvailableCards(cardCollection);
+                System.out.println("Which card would you like to add?");
+                System.out.println("Enter [0] to go back.");
+                cardName = input.inputName();
+                cardIndex = cardCollection.searchCard(cardName);
+
+                if (!cardName.equals("0") && cardIndex != -1) {
+                    if (cardName.equals(deck.getName())){
+                        System.out.println(" This card already exists in the deck, please try again");
+                        input.proceed();
+                    }
+                    else{
+                        cardCollection.transferToDeck(cardIndex, deck);
+                        System.out.println(" \"" + cardName + "\" added to deck.");
+                        System.out.println(" New Deck Contents: ");
+                        display.displayDeck(deck);
+                        input.proceed();
+                    }
+                }
+
+                else if (!cardName.equals("0")) {
+                    System.out.println(" This card is not available");
+                    input.proceed();
+                }
+            }
+            else if (deck.getNumTotalCards() == 10){
+                System.out.println("This deck is already full.");
+                input.proceed();
+                cardName = "0";
+            }
+            else {
+                System.out.println("No available cards in collection.");
+                input.proceed();
+                cardName = "0";
+            }
+        } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
 
     }
 
     public void removeCardsFromDeck(CardCollection cardCollection, Deck deck, Input input) {
+        String cardName;
+        int cardIndex;
+
+        do {
+            System.out.println("+-------Remove Cards from Deck------+");
+            if (deck.getNumTotalCards() > 0){
+                System.out.println("Which card would you like to remove?");
+                System.out.println("Enter [0] to go back.");
+                cardName = input.inputName();
+                cardIndex = deck.searchCard(cardName);
+                if (!cardName.equals("0") && cardIndex != -1) {
+                    deck.removeCard(cardIndex, cardCollection);
+                    System.out.println("\"" + cardName + "\" removed from deck.");
+                    input.proceed();
+                    if(deck.getNumTotalCards() > 0) {
+                        System.out.println("New Deck Contents:");
+                        display.displayDeck(deck);
+                    }
+                }
+                else if (!cardName.equals("0")) {
+                    System.out.println("This card is not in this deck.");
+                    input.proceed();
+                }
+            }
+            else {
+                System.out.println("This deck is already empty.");
+                input.proceed();
+                cardName = "0";
+            }
+        } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
 
     }
-
-
-
 }
 
 
