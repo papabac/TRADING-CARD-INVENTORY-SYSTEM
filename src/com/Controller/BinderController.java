@@ -32,6 +32,7 @@ public class BinderController {
     }
 
     public void viewBinder(CardCollection cardCollection, BinderCollection binderCollection, Input input) {
+        int binderIndex;
         int binderOption;
         do {
             System.out.println("+-------------------------------------+");
@@ -39,8 +40,14 @@ public class BinderController {
             System.out.println("+-------------------------------------+");
             System.out.println("            List of Binders");
             display.displayBinderNames(binderCollection);
+            System.out.println("Which binder would you like to view?");
+            System.out.println("Enter [0] to go back.");
+            binderIndex = input.inputOption(binderCollection.getNumBinders());
+            if(binderIndex > 0) {
+                display.displayBinder(binderCollection.getBinders().get(binderIndex));
 
-        }
+            }
+        } while(binderIndex != 0);
     }
 
     public void createBinder(CardCollection cardCollection, BinderCollection binderCollection, Input input) {

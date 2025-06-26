@@ -57,7 +57,7 @@ public class CollectionController {
             System.out.println("|               View Cards            |");
             System.out.println("+-------------------------------------+");
             display.displayAvailableCards(cardCollection);
-            System.out.println("Type name of card to view full details");
+            System.out.println("Which card would you like to view?");
             System.out.println("Enter [0] to go back");
             cardName = input.inputName();
             cardIndex = cardCollection.searchCard(cardName);
@@ -81,6 +81,7 @@ public class CollectionController {
             System.out.println("|          Increase Card Count        |");
             System.out.println("+-------------------------------------+");
             display.displayCollection(cardCollection);
+            System.out.println("Which card would you like to add to?");
             System.out.println("Enter [0] to go back");
             cardName = input.inputName();
             cardIndex = cardCollection.searchCard(cardName);
@@ -90,9 +91,10 @@ public class CollectionController {
             }
             else if (!cardName.equals("0")){
                 display.displayCard(cardCollection.getCards().get(cardIndex));
+                System.out.println("How many cards would you like to add?");
                 cardCount = input.inputCount();
                 cardCollection.getCards().get(cardIndex).increaseCount(cardCount);
-                System.out.println(cardCount + " card/s added");
+                System.out.println(cardCount + cardCollection.getCards().get(cardIndex).getName() + " card/s added");
             }
 
         } while(!cardName.equals("0"));
@@ -108,6 +110,7 @@ public class CollectionController {
             System.out.println("|          Decrease Card Count        |");
             System.out.println("+-------------------------------------+");
             display.displayAvailableCards(cardCollection);
+            System.out.println("Which card would you like to remove from?");
             System.out.println("Enter [0] to go back");
             cardName = input.inputName();
             cardIndex = cardCollection.searchCard(cardName);
@@ -117,14 +120,14 @@ public class CollectionController {
             }
             else if (!cardName.equals("0")){
                 display.displayCard(cardCollection.getCards().get(cardIndex));
+                System.out.println("How many cards would you like to remove?");
                 cardCount = input.inputCount();
-
                 if (cardCount <= cardCollection.getCards().get(cardIndex).getCount()){
                     cardCollection.getCards().get(cardIndex).decreaseCount(cardCount);
-                    System.out.println(cardCount + " card/s removed");
+                    System.out.println(cardCount + cardCollection.getCards().get(cardIndex).getName() + " card/s removed");
                 }
                 else{
-                    System.out.println("Invalid count decrement");
+                    System.out.println("Error: Number entered is greater than card count.");
                     input.proceed();
                 }
             }
