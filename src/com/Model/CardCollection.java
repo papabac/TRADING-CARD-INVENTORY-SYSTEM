@@ -35,6 +35,19 @@ public class CardCollection {
         } */
     }
 
+    public void transferToBinder(int cardIndexCol, Binder binder) {
+        Card cardToTransfer = this.cards.get(cardIndexCol);
+        cardToTransfer.setCount(1);
+        binder.addCard(cardToTransfer);
+        this.cards.get(cardIndexCol).decreaseCount(1);
+    }
+
+    public void transferToDeck(int cardIndexCol, Deck deck) {
+        Card cardToTransfer = this.cards.get(cardIndexCol);
+        cardToTransfer.setCount(1);
+        deck.addCard(cardToTransfer);
+        this.cards.get(cardIndexCol).decreaseCount(1);
+    }
 
     public ArrayList<Card> getCards() {
         return cards;
