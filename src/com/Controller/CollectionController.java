@@ -22,7 +22,7 @@ public class CollectionController {
             if (cardIndex == -1) {
                 Card card = input.inputCard(cardName);
                 if (card != null){
-                    cardCollection.addCard(input.inputCard(cardName));
+                    cardCollection.addCard(card);
                     Sorter.sortCards(cardCollection.getCards());
                 }
             }
