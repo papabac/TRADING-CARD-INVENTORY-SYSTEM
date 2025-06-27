@@ -83,7 +83,7 @@ public class DeckController {
         System.out.println("             List of Decks");
         display.displayDeckNames(deckCollection);
         System.out.println(".......................................");
-        System.out.println("Which deck would you like to delete?");
+        System.out.println("Enter Deck [#] to delete.");
         System.out.println("Enter [0] to go back.");
         deckNumber = input.inputOption(deckCollection.getNumDecks());
         System.out.println(".......................................");
@@ -100,9 +100,8 @@ public class DeckController {
         String choice;
 
         do {
-            System.out.println("\"" + deck.getName() + "\" Contents");
+            System.out.println("\"" + deck.getName() + "\" Deck Contents");
             display.displayDeck(deck);
-            System.out.println("+-------------------------------------+");
             System.out.println("                Options");
             System.out.println(" [1] Add Card to Deck");
             System.out.println(" [2] Remove Card from Deck");

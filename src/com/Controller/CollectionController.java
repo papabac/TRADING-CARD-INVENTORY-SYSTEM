@@ -149,7 +149,7 @@ public class CollectionController {
                     if (cardCount <= cardCollection.getCards().get(cardIndex).getCount() && cardCount > 0){
                         System.out.println(".......................................");
                         cardCollection.getCards().get(cardIndex).decreaseCount(cardCount);
-                        System.out.println(cardCount + cardCollection.getCards().get(cardIndex).getName() + " card/s removed");
+                        System.out.println(cardCount + " " + cardCollection.getCards().get(cardIndex).getName() + " card/s removed");
                     }
                     else if (cardCount > 0){
                         System.out.println(".......................................");
