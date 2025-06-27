@@ -15,18 +15,24 @@ public class CollectionController {
         System.out.println("+-------------------------------------+");
         System.out.println("|               Add Card              |");
         System.out.println("+-------------------------------------+");
+        System.out.println("Enter [0] on any field to cancel");
         String cardName = input.inputName();
-        int cardIndex = cardCollection.searchCard(cardName);
-        if(cardIndex == -1) {
-            cardCollection.addCard(input.inputCard(cardName));
-            Sorter.sortCards(cardCollection.getCards());
-        }
-        else {
-            System.out.println("Warning: This card is already in the collection.");
-            System.out.println("Would you like to increase its count instead?");
-            String choice = input.inputYorN();
-            if(choice.equalsIgnoreCase("Y"))
-                cardCollection.getCards().get(cardIndex).increaseCount(1);
+        if(!cardName.equals("0")){
+            int cardIndex = cardCollection.searchCard(cardName);
+            if (cardIndex == -1) {
+                Card card = input.inputCard(cardName);
+                if (card != null){
+                    cardCollection.addCard(input.inputCard(cardName));
+                    Sorter.sortCards(cardCollection.getCards());
+                }
+            }
+            else {
+                System.out.println("Warning: This card is already in the collection.");
+                System.out.println("Would you like to increase its count instead?");
+                String choice = input.inputYorN();
+                if (choice.equalsIgnoreCase("Y"))
+                    cardCollection.getCards().get(cardIndex).increaseCount(1);
+            }
         }
     }
 

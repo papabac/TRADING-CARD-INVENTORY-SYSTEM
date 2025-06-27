@@ -49,9 +49,9 @@ public class Input {
     }
 
     public Card inputCard(String name) {
-        Card card;
-        int rarityInt, variantInt;
-        double value;
+        Card card = null;
+        int rarityInt = 0, variantInt = 0;
+        double value = 0;
 
         System.out.println("Card Rarity: ");
         System.out.println("  [1] Common");
@@ -59,31 +59,27 @@ public class Input {
         System.out.println("  [3] Rare");
         System.out.println("  [4] Legendary");
         rarityInt = this.inputOption(4);
-        if(rarityInt > 2) {
-            System.out.println("Card Variant: ");
-            System.out.println("  [1] Normal");
-            System.out.println("  [2] Extended-art");
-            System.out.println("  [3] Full-art");
-            System.out.println("  [4] Alt-art");
-            variantInt = this.inputOption(4);
+        if(rarityInt > 0) {
+            if(rarityInt > 2) {
+                System.out.println("Card Variant: ");
+                System.out.println("  [1] Normal");
+                System.out.println("  [2] Extended-art");
+                System.out.println("  [3] Full-art");
+                System.out.println("  [4] Alt-art");
+                variantInt = this.inputOption(4);
+            }
+            else{
+                variantInt = 1;
+            }
         }
-        else variantInt = 1;
-
-        do {
+        if (rarityInt > 0 && variantInt > 0) {
             System.out.print("Input Card Value: ");
-            try{
-                value = Double.parseDouble(sc.nextLine());
-                if(value < 0)
-                    System.out.println("Invalid input. Please try again!");
-            }
-            catch(Exception e) {
-                System.out.println("Invalid input. Please try again!");
-                value = -1;
-            }
-        } while(value < 0);
+            value = this.inputDouble();
+        }
 
-        card = new Card(name, rarityInt, variantInt, value);
-
+        if(rarityInt > 0 && variantInt > 0 && value > 0) {
+            card = new Card(name, rarityInt, variantInt, value);
+        }
         return card;
     }
 
@@ -112,6 +108,23 @@ public class Input {
 
     public String inputString() {
         return sc.nextLine();
+    }
+
+    public Double inputDouble() {
+        double value;
+        do {
+            try{
+                value = Double.parseDouble(sc.nextLine());
+                if(value < 0)
+                    System.out.println("Invalid input. Please try again!");
+            }
+            catch(Exception e) {
+                System.out.println("Invalid input. Please try again!");
+                value = -1;
+            }
+        } while(value < 0);
+
+        return value;
     }
 
     public void closeScanner() {
