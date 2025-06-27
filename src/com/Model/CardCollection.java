@@ -53,6 +53,7 @@ public class CardCollection {
         if (this.cards.get(index).getCount() > 0){
             this.cards.get(index).decreaseCount(1);;
         }
+
     }
 
     /**
