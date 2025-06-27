@@ -37,7 +37,8 @@ public class BinderController {
             System.out.println("+-------------------------------------+");
             System.out.println("            List of Binders");
             display.displayBinderNames(binderCollection);
-            System.out.println("Which binder would you like to view?");
+            System.out.println(".......................................");
+            System.out.println("Enter Binder [#] to view contents.");
             System.out.println("Enter [0] to go back.");
             binderNumber = input.inputOption(binderCollection.getNumBinders());
             if(binderNumber > 0) {
@@ -64,8 +65,10 @@ public class BinderController {
                 Sorter.sortBinders(binderCollection.getBinders());
             }
             else if (!binderName.equals("0")) {
+                System.out.println(".......................................");
                 System.out.println("Error: You already have a binder with this name.");
                 System.out.println("Please enter a different name");
+                System.out.println(".......................................");
             }
         } while(!created && !binderName.equals("0"));
     }
@@ -76,9 +79,11 @@ public class BinderController {
         System.out.println("+-------------Delete Binder-----------+");
         System.out.println("             List of Binders");
         display.displayBinderNames(binderCollection);
+        System.out.println(".......................................");
         System.out.println("Which binder would you like to delete?");
         System.out.println("Enter [0] to go back.");
         binderNumber = input.inputOption(binderCollection.getNumBinders());
+        System.out.println(".......................................");
         if(binderNumber > 0) {
             System.out.println("Binder " + binderNumber + " deleted");
             System.out.println("Cards transferred back to your collection.");

@@ -39,13 +39,60 @@ public class DeckController {
             System.out.println("+-------------------------------------+");
             System.out.println("            List of Decks");
             display.displayDeckNames(deckCollection);
-            System.out.println("Which deck would you like to view?");
+            System.out.println(".......................................");
+            System.out.println("Enter Deck [#] to view contents.");
             System.out.println("Enter [0] to go back.");
             deckNumber = input.inputOption(deckCollection.getNumDecks());
             if (deckNumber > 0) {
                 this.deckOptions(cardCollection, deckCollection.getDecks().get(deckNumber - 1), input);
             }
         } while (deckNumber != 0);
+    }
+
+    public void createDeck(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
+        System.out.println("+-------------------------------------+");
+        System.out.println("|             Create Deck             |");
+        System.out.println("+-------------------------------------+");
+        boolean created = false;
+        String deckName;
+        do {
+            System.out.println("Enter [0] to go back");
+            deckName = input.inputName();
+            if (deckCollection.searchDeck(deckName) == -1 && !deckName.equals("0")) {
+                deckCollection.createDeck(deckName);
+                if(cardCollection.hasAvailableCards()){
+                    this.addCardsToDeck(cardCollection, deckCollection.getDecks().getLast(), input);
+                }
+                created = true;
+                Sorter.sortDecks(deckCollection.getDecks());
+            }
+            else if (!deckName.equals("0")) {
+                System.out.println(".......................................");
+                System.out.println("Error: You already have a deck with this name.");
+                System.out.println("Please enter a different name");
+                System.out.println(".......................................");
+            }
+        } while(!created && !deckName.equals("0"));
+
+    }
+
+    public void deleteDeck(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
+        int deckNumber;
+
+        System.out.println("+-------------Delete Deck-----------+");
+        System.out.println("             List of Decks");
+        display.displayDeckNames(deckCollection);
+        System.out.println(".......................................");
+        System.out.println("Which deck would you like to delete?");
+        System.out.println("Enter [0] to go back.");
+        deckNumber = input.inputOption(deckCollection.getNumDecks());
+        System.out.println(".......................................");
+        if(deckNumber > 0) {
+            System.out.println("Binder " + deckNumber + " deleted");
+            System.out.println("Cards transferred back to your collection.");
+            deckCollection.deleteDeck(deckNumber - 1, cardCollection);
+        }
+
     }
 
     public void deckOptions(CardCollection cardCollection, Deck deck, Input input) {
@@ -77,48 +124,6 @@ public class DeckController {
                 System.out.println("Invalid input. Please try again!");
             }
         } while(!choice.equals("0"));
-    }
-
-    public void createDeck(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
-        System.out.println("+-------------------------------------+");
-        System.out.println("|             Create Deck             |");
-        System.out.println("+-------------------------------------+");
-        boolean created = false;
-        String deckName;
-        do {
-            System.out.println("Enter [0] to go back");
-            deckName = input.inputName();
-            if (deckCollection.searchDeck(deckName) == -1 && !deckName.equals("0")) {
-                deckCollection.createDeck(deckName);
-                if(cardCollection.hasAvailableCards()){
-                    this.addCardsToDeck(cardCollection, deckCollection.getDecks().getLast(), input);
-                }
-                created = true;
-                Sorter.sortDecks(deckCollection.getDecks());
-            }
-            else if (!deckName.equals("0")) {
-                System.out.println("Error: You already have a deck with this name.");
-                System.out.println("Please enter a different name");
-            }
-        } while(!created && !deckName.equals("0"));
-
-    }
-
-    public void deleteDeck(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
-        int deckNumber;
-
-        System.out.println("+-------------Delete Deck-----------+");
-        System.out.println("             List of Decks");
-        display.displayDeckNames(deckCollection);
-        System.out.println("Which deck would you like to delete?");
-        System.out.println("Enter [0] to go back.");
-        deckNumber = input.inputOption(deckCollection.getNumDecks());
-        if(deckNumber > 0) {
-            System.out.println("Binder " + deckNumber + " deleted");
-            System.out.println("Cards transferred back to your collection.");
-            deckCollection.deleteDeck(deckNumber - 1, cardCollection);
-        }
-
     }
 
     public void addCardsToDeck(CardCollection cardCollection, Deck deck, Input input) {
