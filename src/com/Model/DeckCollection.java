@@ -48,9 +48,11 @@ public class DeckCollection {
      */
     public void deleteDeck(int deckIndex, CardCollection collection) {
         int cardIndexCol;
+        // remove deck
         Deck deletedDeck = this.decks.remove(deckIndex);
 
         for(int i = 0; i < deletedDeck.getNumTotalCards(); i++) {
+            // increment the cards in the collection by 1
             cardIndexCol = collection.searchCard(deletedDeck.getCards()[i].getName());
             collection.getCards().get(cardIndexCol).increaseCount(1);
         }
