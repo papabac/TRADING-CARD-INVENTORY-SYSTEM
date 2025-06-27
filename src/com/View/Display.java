@@ -93,6 +93,7 @@ public class Display {
     }
 
     public void displayBinder(Binder binder){
+        System.out.println("+-------------------------------------+");
         if(binder.getNumTotalCards() > 0){
             for (int i = 0; i < binder.getNumTotalCards(); i++) {
                 System.out.println(" Card " + (i + 1) + ": " + binder.getCards()[i].getName());
@@ -101,6 +102,7 @@ public class Display {
         else {
             System.out.println("This binder is empty.");
         }
+        System.out.println("+-------------------------------------+");
     }
 
     public void displayDeckNames(DeckCollection deckCol){
@@ -110,6 +112,7 @@ public class Display {
     }
 
     public void displayDeck(Deck deck){
+        System.out.println("+-------------------------------------+");
         if(deck.getNumTotalCards() > 0){
             for (int i = 0; i < deck.getNumTotalCards(); i++) {
                 System.out.println(" Card " + (i + 1) + ": " + deck.getCards()[i].getName());
@@ -118,5 +121,6 @@ public class Display {
         else {
             System.out.println("This deck is empty.");
         }
+        System.out.println("+-------------------------------------+");
     }
 }

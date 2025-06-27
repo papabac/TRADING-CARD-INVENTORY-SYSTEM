@@ -25,6 +25,9 @@ public class CollectionController {
                     cardCollection.addCard(card);
                     Sorter.sortCards(cardCollection.getCards());
                 }
+                else {
+                    System.out.println("Add card canceled.");
+                }
             }
             else {
                 System.out.println("Warning: This card is already in the collection.");
@@ -125,7 +128,7 @@ public class CollectionController {
             System.out.println("|          Decrease Card Count        |");
             System.out.println("+-------------------------------------+");
             display.displayAvailableCards(cardCollection);
-            System.out.println("Enter [card name] to remove from to.");
+            System.out.println("Enter [card name] to remove from.");
             System.out.println("Enter [0] to go back");
             cardName = input.inputName();
             cardIndex = cardCollection.searchCard(cardName);

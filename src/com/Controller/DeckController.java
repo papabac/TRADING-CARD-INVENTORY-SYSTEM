@@ -117,10 +117,10 @@ public class DeckController {
             } else if (choice.equals("2")) {
                 this.removeCardsFromDeck(cardCollection, deck, input);
             } else if (cardIndex != -1) {
-                System.out.println("+-------------------------------------+");
                 display.displayCard(deck.getCards()[cardIndex]);
                 input.proceed();
             } else if (!choice.equals("0")) {
+                System.out.println(".......................................");
                 System.out.println("Invalid input. Please try again!");
             }
         } while(!choice.equals("0"));
@@ -134,11 +134,11 @@ public class DeckController {
             System.out.println("+----------Add Cards to Deck--------+");
             if (cardCollection.hasAvailableCards() && deck.getNumTotalCards() < 10){
                 display.displayAvailableCards(cardCollection);
-                System.out.println("Which card would you like to add?");
+                System.out.println("Enter [card name] to add to deck.");
                 System.out.println("Enter [0] to go back.");
                 cardName = input.inputName();
                 cardIndex = cardCollection.searchCard(cardName);
-
+                System.out.println(".......................................");
                 if (!cardName.equals("0") && cardIndex != -1) {
                     if (deck.searchCard(cardName) != -1){
                         System.out.println(" This card already exists in the deck, please try again");
@@ -177,7 +177,8 @@ public class DeckController {
         do {
             System.out.println("+-------Remove Cards from Deck------+");
             if (deck.getNumTotalCards() > 0){
-                System.out.println("Which card would you like to remove?");
+                display.displayDeck(deck);
+                System.out.println("Enter [card name] to remove.");
                 System.out.println("Enter [0] to go back.");
                 cardName = input.inputName();
                 cardIndex = deck.searchCard(cardName);
