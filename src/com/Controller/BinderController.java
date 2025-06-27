@@ -216,7 +216,9 @@ public class BinderController {
             cardIndexCol = cardCollection.searchCard(cardName);
             if(cardIndexCol == -1) {
                 incomingCard = input.inputCard(cardName);
-                cardCollection.addCard(incomingCard);
+                if (incomingCard != null){
+                    cardCollection.addCard(incomingCard);
+                }
             }
             else {
                 incomingCard = cardCollection.getCards().get(cardIndexCol);
@@ -229,7 +231,7 @@ public class BinderController {
                 }
             }
 
-            if(choice.equalsIgnoreCase("Y")){
+            if(choice.equalsIgnoreCase("Y") && incomingCard != null){
                 binder.makeTrade(incomingCard, binder.getCards()[cardIndexBin]);
                 if (binder.getTrader().compareValue()){
                     System.out.println("Warning: The difference of the values of the");

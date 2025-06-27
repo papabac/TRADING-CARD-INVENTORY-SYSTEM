@@ -26,7 +26,7 @@ public class Main {
                 switch (mainMenu.getOptions().get(mainMenuOption - 1)) {
                     case "Add Card":
                         collectionController.addCard(cardCollection, input);
-                        if (mainMenu.getNumOptions() < 4)
+                        if (mainMenu.getNumOptions() < 4 && cardCollection.getNumUniqueCardsCards() > 0)
                             mainMenu.addManageCardsOption();
                         break;
                     case "Manage Cards":
