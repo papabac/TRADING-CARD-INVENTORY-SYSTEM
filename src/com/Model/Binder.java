@@ -4,6 +4,7 @@ package com.Model;
  * A Binder that can hold a maximum of 20 cards.
  * Cards may repeat, and user may trade cards
  * within these binders.
+ * @author JR Santiago
  */
 public class Binder {
     private String name;

@@ -3,6 +3,7 @@ package com.Model;
 /**
  * A Deck that can hold a maximum of 10 cards.
  * Cards may repeat not repeat.
+ * @author JR Santiago
  */
 public class Deck {
     private String name;

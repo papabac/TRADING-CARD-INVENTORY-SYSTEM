@@ -12,8 +12,8 @@ public class CardCollection {
     private int numUniqueCards;
 
     /**
-     * Creates a card collection and initializes
-     * number of unique cards to 0.
+     * Creates a card collection and initializes the
+     * Card array list and number of unique cards to 0.
      */
     public CardCollection(){
         this.cards = new ArrayList<>();
@@ -88,7 +88,7 @@ public class CardCollection {
     /**
      * Checks if there is at least one card in the collection
      * who's count is greater than 0.
-     * @return True if there is an available card, and false if none
+     * @return true if there is an available card, and false if none
      */
     public boolean hasAvailableCards() {
         for(int i = 0; i < this.numUniqueCards; i++){
