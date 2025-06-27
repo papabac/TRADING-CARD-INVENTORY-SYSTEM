@@ -28,7 +28,7 @@ public class DeckController {
                     break;
             }
 
-        } while (manageDeckOption != 0);
+        } while (manageDeckOption != 0 && deckCollection.getNumDecks() > 0);
     }
 
     public void viewDeck(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
@@ -140,7 +140,7 @@ public class DeckController {
                 System.out.println(".......................................");
                 if (!cardName.equals("0") && cardIndex != -1) {
                     if (deck.searchCard(cardName) != -1){
-                        System.out.println(" This card already exists in the deck, please try again");
+                        System.out.println("This card already exists in the deck, please try again");
                         input.proceed();
                     }
                     else{
