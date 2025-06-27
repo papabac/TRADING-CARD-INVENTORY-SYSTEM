@@ -2,6 +2,13 @@ package com.Controller;
 import com.Model.*;
 import com.View.Display;
 
+/**
+ * Controls all binder related actions in the system
+ * such as creating binders, deleting binders, adding cards
+ * to binders, and removing cards from binders.
+ * @author Adrian Bacolod
+ * @author JR Santiago
+ */
 public class BinderController {
     private int manageBindersOption;
     private Display display;
