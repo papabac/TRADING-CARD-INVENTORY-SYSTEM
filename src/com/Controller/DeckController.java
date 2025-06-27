@@ -140,7 +140,7 @@ public class DeckController {
                 cardIndex = cardCollection.searchCard(cardName);
 
                 if (!cardName.equals("0") && cardIndex != -1) {
-                    if (deck.searchCard(cardName) == -1){
+                    if (deck.searchCard(cardName) != -1){
                         System.out.println(" This card already exists in the deck, please try again");
                         input.proceed();
                     }
