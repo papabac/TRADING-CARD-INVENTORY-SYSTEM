@@ -4,6 +4,7 @@ import com.View.Display;
 
 /**
  * Controls all collection related actions in the system
+ * such as adding cards, increasing count, and decreasing count.
  * @author Adrian Bacolod
  * @author JR Santiago
  */
@@ -19,6 +20,11 @@ public class CollectionController {
         this.display = new Display();
     }
 
+    /**
+     * Allows user to add a card to the collection
+     * @param cardCollection the collection where the card will be added
+     * @param input the input object which will take input from the user
+     */
     public void addCard(CardCollection cardCollection, Input input) {
         System.out.println("+-------------------------------------+");
         System.out.println("|               Add Card              |");
@@ -33,20 +39,30 @@ public class CollectionController {
                     cardCollection.addCard(card);
                     Sorter.sortCards(cardCollection.getCards());
                 }
-                else {
+                else { // when user cancels input
                     System.out.println("Add card canceled.");
                 }
             }
-            else {
+            else { // when the inputted name is already in the collection
                 System.out.println("Warning: This card is already in the collection.");
                 System.out.println("Would you like to increase its count instead?");
                 String choice = input.inputYorN();
-                if (choice.equalsIgnoreCase("Y"))
+                if (choice.equalsIgnoreCase("Y")) {
                     cardCollection.getCards().get(cardIndex).increaseCount(1);
+                    System.out.println(".......................................");
+                    System.out.println("1 \"" + cardCollection.getCards().get(cardIndex).getName() + "\" card added.");
+                    input.proceed();
+                    System.out.println(".......................................");
+                }
             }
         }
     }
 
+    /**
+     * Displays the manage cards menu and prompts the user to select an option.
+     * @param cardCollection the collection where changes may be made
+     * @param input the input object which will take input from the user
+     */
     public void manageCards(CardCollection cardCollection, Input input) {
         do {
             display.displayManageCardsMenu();
@@ -65,6 +81,12 @@ public class CollectionController {
         } while (manageCardsOption != 0);
     }
 
+    /**
+     * Allows the user to view available cards in
+     * the collection and to view their details.
+     * @param cardCollection the collection containing the cards
+     * @param input the input object which will take input from the user
+     */
     public void viewCards(CardCollection cardCollection, Input input) {
         String cardName;
         int cardIndex;
@@ -82,18 +104,25 @@ public class CollectionController {
                 if (!cardName.equals("0") && cardIndex != -1) {
                     display.displayCard(cardCollection.getCards().get(cardIndex));
                     input.proceed();
-                } else if (!cardName.equals("0")) {
+                } else if (!cardName.equals("0")) { // when card is not found
+                    System.out.println(".......................................");
                     System.out.println("This card is not available.");
                     input.proceed();
                 }
             }
-            else {
+            else { // when no cards are available
                 cardName = "0";
                 input.proceed();
             }
         } while(!cardName.equals("0"));
     }
 
+    /**
+     * Asks the user which card they would like to add
+     * to, then how many cards they would like to add.
+     * @param cardCollection the collection where changes will be made
+     * @param input the input object which will take input from the user
+     */
     public void increaseCardCount(CardCollection cardCollection, Input input) {
         String cardName;
         int cardIndex;
@@ -126,6 +155,12 @@ public class CollectionController {
         } while(!cardName.equals("0"));
     }
 
+    /**
+     * Asks the user which card they would like to remove
+     * from, then how many cards they would like to remove.
+     * @param cardCollection the collection where changes will be made
+     * @param input the input object which will take input from the user
+     */
     public void decreaseCardCount(CardCollection cardCollection, Input input) {
         String cardName;
         int cardIndex;
@@ -146,6 +181,7 @@ public class CollectionController {
                 input.proceed();
             }
             if(cardIndex != -1 && !cardName.equals("0")) {
+                // card is count 0 in the collection
                 if (cardCollection.getCards().get(cardIndex).getCount() == 0) {
                     System.out.println("This card is not available.");
                     input.proceed();
