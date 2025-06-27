@@ -2,10 +2,18 @@ package com.Controller;
 import com.Model.*;
 import com.View.Display;
 
+/**
+ * Controls all collection related actions in the system
+ * @author Adrian Bacolod
+ * @author JR Santiago
+ */
 public class CollectionController {
     private int manageCardsOption;
     private Display display;
 
+    /**
+     * Creates a Collection Controller object.
+     */
     public CollectionController() {
         this.manageCardsOption = -1;
         this.display = new Display();
