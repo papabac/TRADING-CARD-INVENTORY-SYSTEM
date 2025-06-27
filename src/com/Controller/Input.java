@@ -14,7 +14,7 @@ public class Input {
         int option;
 
         do {
-            System.out.print("Enter choice: ");
+            System.out.print("Input choice: ");
             try{
                 option = Integer.parseInt(sc.nextLine());
                 if(option < 0 || option > numOptions) {

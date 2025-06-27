@@ -64,8 +64,8 @@ public class CollectionController {
             System.out.println("+-------------------------------------+");
             display.displayAvailableCards(cardCollection);
             if(cardCollection.hasAvailableCards()) {
-                System.out.println("Which card would you like to view?");
-                System.out.println("Enter [0] to go back");
+                System.out.println("Enter [card name] to view details. ");
+                System.out.println("Enter [0] to go back.");
                 cardName = input.inputName();
                 cardIndex = cardCollection.searchCard(cardName);
                 if (!cardName.equals("0") && cardIndex != -1) {
@@ -93,8 +93,8 @@ public class CollectionController {
             System.out.println("|          Increase Card Count        |");
             System.out.println("+-------------------------------------+");
             display.displayCollection(cardCollection);
-            System.out.println("Which card would you like to add to?");
-            System.out.println("Enter [0] to go back");
+            System.out.println("Enter [card name] to add to.");
+            System.out.println("Enter [0] to go back.");
             cardName = input.inputName();
             cardIndex = cardCollection.searchCard(cardName);
             if(cardIndex == -1 && !cardName.equals("0")) {

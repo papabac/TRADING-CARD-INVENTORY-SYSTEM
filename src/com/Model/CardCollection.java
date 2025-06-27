@@ -1,6 +1,5 @@
 package com.Model;
 import java.util.ArrayList;
-import java.util.Objects;
 
 public class CardCollection {
     private ArrayList<Card> cards;
@@ -68,7 +67,7 @@ public class CardCollection {
         return this.cards;
     }
 
-    public int getNumUniqueCardsCards() {
+    public int getNumUniqueCards() {
         return this.numUniqueCards;
     }
 }

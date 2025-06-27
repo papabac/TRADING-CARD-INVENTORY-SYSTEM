@@ -50,7 +50,7 @@ public class Display {
     }
 
     public void displayCollection(CardCollection collection){
-        for(int i = 0; i < collection.getNumUniqueCardsCards(); i++){
+        for(int i = 0; i < collection.getNumUniqueCards(); i++){
             System.out.println("Card " + (i+1) + ": " + collection.getCards().get(i).getName());
         }
     }
@@ -58,7 +58,7 @@ public class Display {
     public void displayAvailableCards(CardCollection collection) {
         if(collection.hasAvailableCards()) {
             int j = 1;
-            for (int i = 0; i < collection.getNumUniqueCardsCards(); i++) {
+            for (int i = 0; i < collection.getNumUniqueCards(); i++) {
                 if (collection.getCards().get(i).getCount() > 0) {
                     System.out.println("Card " + j + ": " + collection.getCards().get(i).getName());
                     j++;
