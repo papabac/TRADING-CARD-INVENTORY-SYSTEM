@@ -1,5 +1,6 @@
 package com.Model;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class CardCollection {
     private ArrayList<Card> cards;
@@ -36,14 +37,19 @@ public class CardCollection {
     }
 
     public void transferToBinder(int cardIndexCol, Binder binder) {
-        Card cardToTransfer = this.cards.get(cardIndexCol);
-        cardToTransfer.setCount(1);
+        Card cardToTransfer = new Card(this.cards.get(cardIndexCol).getName(),
+                                       this.cards.get(cardIndexCol).getRarity().getIntRep(),
+                                       this.cards.get(cardIndexCol).getVariant().getIntRep(),
+                                       this.cards.get(cardIndexCol).getOrigValue());
         binder.addCard(cardToTransfer);
         this.cards.get(cardIndexCol).decreaseCount(1);
     }
 
     public void transferToDeck(int cardIndexCol, Deck deck) {
-        Card cardToTransfer = this.cards.get(cardIndexCol);
+        Card cardToTransfer = new Card(this.cards.get(cardIndexCol).getName(),
+                                       this.cards.get(cardIndexCol).getRarity().getIntRep(),
+                                       this.cards.get(cardIndexCol).getVariant().getIntRep(),
+                                       this.cards.get(cardIndexCol).getOrigValue());
         cardToTransfer.setCount(1);
         deck.addCard(cardToTransfer);
         this.cards.get(cardIndexCol).decreaseCount(1);
