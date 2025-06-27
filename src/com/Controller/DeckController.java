@@ -55,32 +55,26 @@ public class DeckController {
         do {
             System.out.println(" " + deck.getName() + " Deck Contents");
             display.displayDeck(deck);
-            if(deck.getNumTotalCards() >= 0){
+            System.out.println("+-------------------------------------+");
+            System.out.println("                Options");
+            System.out.println(" [1] Add Card to Deck");
+            System.out.println(" [2] Remove Card from Deck");
+            System.out.println(" [Card Name] View Card Details");
+            System.out.println(" [0] Back");
+            System.out.println("+-------------------------------------+");
+            System.out.print(" Enter choice: ");
+            choice = input.inputString();
+            cardIndex = deck.searchCard(choice);
+            if (choice.equals("1")) {
+                this.addCardsToDeck(cardCollection, deck, input);
+            } else if (choice.equals("2")) {
+                this.removeCardsFromDeck(cardCollection, deck, input);
+            } else if (cardIndex != -1) {
                 System.out.println("+-------------------------------------+");
-                System.out.println("                Options");
-                System.out.println(" [1] Add Card to Deck");
-                System.out.println(" [2] Remove Card from Deck");
-                System.out.println(" [Card Name] View Card Details");
-                System.out.println(" [0] Back");
-                System.out.println("+-------------------------------------+");
-                System.out.print(" Enter choice: ");
-                choice = input.inputString();
-                cardIndex = deck.searchCard(choice);
-                if (choice.equals("1")) {
-                    this.addCardsToDeck(cardCollection, deck, input);
-                } else if (choice.equals("2")) {
-                    this.removeCardsFromDeck(cardCollection, deck, input);
-                } else if (cardIndex != -1) {
-                    System.out.println("+-------------------------------------+");
-                    display.displayCard(deck.getCards()[cardIndex]);
-                    input.proceed();
-                } else if (!choice.equals("0")) {
-                    System.out.println("Invalid input. Please try again!");
-                }
-            }
-            else {
-                choice = "0";
+                display.displayCard(deck.getCards()[cardIndex]);
                 input.proceed();
+            } else if (!choice.equals("0")) {
+                System.out.println("Invalid input. Please try again!");
             }
         } while(!choice.equals("0"));
     }
@@ -197,6 +191,8 @@ public class DeckController {
                 }
             }
             else {
+                System.out.println("This deck is empty.");
+                input.proceed();
                 cardName = "0";
             }
         } while(deck.getNumTotalCards() > 0 && !cardName.equals("0"));

@@ -93,35 +93,29 @@ public class BinderController {
         do {
             System.out.println(" " + binder.getName() + " Binder Contents");
             display.displayBinder(binder);
-            if(binder.getNumTotalCards() >= 0){
+            System.out.println("+-------------------------------------+");
+            System.out.println("                Options");
+            System.out.println(" [1] Add Card to Binder");
+            System.out.println(" [2] Remove Card from Binder");
+            System.out.println(" [3] Trade Card");
+            System.out.println(" [Card Name] View Card Details");
+            System.out.println(" [0] Back");
+            System.out.println("+-------------------------------------+");
+            System.out.print(" Enter choice: ");
+            choice = input.inputString();
+            cardIndex = binder.searchCard(choice);
+            if (choice.equals("1")) {
+                this.addCardsToBinder(cardCollection, binder, input);
+            } else if (choice.equals("2")) {
+                this.removeCardsFromBinder(cardCollection, binder, input);
+            } else if (choice.equals("3")) {
+                this.tradeCard(cardCollection, binder, input);
+            } else if (cardIndex != -1) {
                 System.out.println("+-------------------------------------+");
-                System.out.println("                Options");
-                System.out.println(" [1] Add Card to Binder");
-                System.out.println(" [2] Remove Card from Binder");
-                System.out.println(" [3] Trade Card");
-                System.out.println(" [Card Name] View Card Details");
-                System.out.println(" [0] Back");
-                System.out.println("+-------------------------------------+");
-                System.out.print(" Enter choice: ");
-                choice = input.inputString();
-                cardIndex = binder.searchCard(choice);
-                if (choice.equals("1")) {
-                    this.addCardsToBinder(cardCollection, binder, input);
-                } else if (choice.equals("2")) {
-                    this.removeCardsFromBinder(cardCollection, binder, input);
-                } else if (choice.equals("3")) {
-                    this.tradeCard(cardCollection, binder, input);
-                } else if (cardIndex != -1) {
-                    System.out.println("+-------------------------------------+");
-                    display.displayCard(binder.getCards()[cardIndex]);
-                    input.proceed();
-                } else if (!choice.equals("0")) {
-                    System.out.println("Invalid input. Please try again!");
-                }
-            }
-            else {
-                choice = "0";
+                display.displayCard(binder.getCards()[cardIndex]);
                 input.proceed();
+            } else if (!choice.equals("0")) {
+                System.out.println("Invalid input. Please try again!");
             }
         } while(!choice.equals("0"));
     }
@@ -188,6 +182,8 @@ public class BinderController {
                 }
             }
             else {
+                System.out.println("This binder is empty.");
+                input.proceed();
                 cardName = "0";
             }
         } while(binder.getNumTotalCards() > 0 && !cardName.equals("0"));
