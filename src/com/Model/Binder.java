@@ -25,6 +25,7 @@ public class Binder {
         if(this.numTotalCards < 20){
             this.cards[numTotalCards] = card;
             numTotalCards++;
+            Sorter.sortCards(this.cards, this.numTotalCards);
         }
     }
 

@@ -14,6 +14,7 @@ public class Deck {
     public void addCard(Card card) {
         this.cards[numTotalCards] = card;
         this.numTotalCards++;
+        Sorter.sortCards(this.cards, this.numTotalCards);
     }
 
     public int searchCard(String name) {

@@ -21,7 +21,8 @@ public class CardCollection {
 
     public void addCard(Card card){
         this.cards.add(card);
-        this.numUniqueCards++;;
+        this.numUniqueCards++;
+        Sorter.sortCards(this.cards);
     }
 
     public void removeCard(String name){
