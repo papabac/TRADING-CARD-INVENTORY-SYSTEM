@@ -93,7 +93,7 @@ public class BinderController {
         do {
             System.out.println(" " + binder.getName() + " Binder Contents");
             display.displayBinder(binder);
-            if(binder.getNumTotalCards() > 0){
+            if(binder.getNumTotalCards() >= 0){
                 System.out.println("+-------------------------------------+");
                 System.out.println("                Options");
                 System.out.println(" [1] Add Card to Binder");
