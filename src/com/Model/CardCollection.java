@@ -87,7 +87,7 @@ public class CardCollection {
 
     /**
      * Checks if there is at least one card in the collection
-     * who's count is greater than 0.
+     * whose count is greater than 0.
      * @return true if there is an available card, and false if none
      */
     public boolean hasAvailableCards() {

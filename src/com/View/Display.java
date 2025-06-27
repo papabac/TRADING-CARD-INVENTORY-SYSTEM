@@ -1,9 +1,17 @@
 package com.View;
-
 import com.Controller.MainMenu;
 import com.Model.*;
 
+/**
+ * Displays menus and card, binder, and deck information
+ * @author Adrian Bacolod
+ * @author JR Santiago
+ */
 public class Display {
+    /**
+     * Displays the main menu.
+     * @param mainMenu the object containing the main menu options
+     */
     public void displayMainMenu(MainMenu mainMenu){
         System.out.println("*=====================================*");
         System.out.println("|              MAIN MENU              |");
@@ -16,6 +24,9 @@ public class Display {
         System.out.println("*=====================================*");
     }
 
+    /**
+     * Displays manage cards menu.
+     */
     public void displayManageCardsMenu(){
         System.out.println("*-------------------------------------*");
         System.out.println("|             MANAGE CARDS            |");
@@ -27,6 +38,9 @@ public class Display {
         System.out.println("*-------------------------------------*");
     }
 
+    /**
+     * Displays manage binders menu.
+     */
     public void displayManageBindersMenu(){
         System.out.println("*-------------------------------------*");
         System.out.println("|            MANAGE BINDERS           |");
@@ -38,7 +52,10 @@ public class Display {
         System.out.println("*-------------------------------------*");
     }
 
-    public void displayManageDecksMenu(){
+    /**
+     * Displays manage decks menu.
+     */
+    public void displayManageDecksMenu() {
         System.out.println("*-------------------------------------*");
         System.out.println("|             MANAGE DECKS            |");
         System.out.println("*-------------------------------------*");
@@ -49,7 +66,11 @@ public class Display {
         System.out.println("*-------------------------------------*");
     }
 
-    public void displayCollection(CardCollection collection){
+    /**
+     * Displays all names of cards in the collection.
+     * @param collection the collection of cards
+     */
+    public void displayCollection(CardCollection collection) {
         System.out.println("+-------------------------------------+");
         for(int i = 0; i < collection.getNumUniqueCards(); i++){
             System.out.println("Card " + (i+1) + ": " + collection.getCards().get(i).getName());
@@ -57,6 +78,10 @@ public class Display {
         System.out.println("+-------------------------------------+");
     }
 
+    /**
+     * Displays the names of cards whose count is at least 1.
+     * @param collection the collection of cards
+     */
     public void displayAvailableCards(CardCollection collection) {
         System.out.println("+-------------------------------------+");
         if(collection.hasAvailableCards()) {
@@ -74,7 +99,11 @@ public class Display {
         System.out.println("+-------------------------------------+");
     }
 
-    public void displayCard(Card card){
+    /**
+     * Displays all details of a card.
+     * @param card the card to be displayed
+     */
+    public void displayCard(Card card) {
         System.out.println("+-------------------------------------+");
         System.out.println("             CARD DETAILS");
         System.out.println(" Card Name: " + card.getName());
@@ -86,13 +115,21 @@ public class Display {
         System.out.println("+-------------------------------------+");
     }
 
-    public void displayBinderNames(BinderCollection binderCol){
+    /**
+     * Displays the names of the binders created.
+     * @param binderCol the collection of binders
+     */
+    public void displayBinderNames(BinderCollection binderCol) {
         for(int i = 0; i < binderCol.getNumBinders(); i++){
             System.out.println(" [" + (i+1) + "] " + binderCol.getBinders().get(i).getName());
         }
     }
 
-    public void displayBinder(Binder binder){
+    /**
+     * Displays the names of the cards in a binder.
+     * @param binder the binder to be displayed
+     */
+    public void displayBinder(Binder binder) {
         System.out.println("+-------------------------------------+");
         if(binder.getNumTotalCards() > 0){
             for (int i = 0; i < binder.getNumTotalCards(); i++) {
@@ -105,13 +142,21 @@ public class Display {
         System.out.println("+-------------------------------------+");
     }
 
-    public void displayDeckNames(DeckCollection deckCol){
+    /**
+     * Displays the names of the decks created.
+     * @param deckCol the collection of decks
+     */
+    public void displayDeckNames(DeckCollection deckCol) {
         for(int i = 0; i < deckCol.getNumDecks(); i++){
             System.out.println(" [" + (i+1) + "] " + deckCol.getDecks().get(i).getName());
         }
     }
 
-    public void displayDeck(Deck deck){
+    /**
+     * Displays the names of the cards in a deck.
+     * @param deck the deck to be displayed
+     */
+    public void displayDeck(Deck deck) {
         System.out.println("+-------------------------------------+");
         if(deck.getNumTotalCards() > 0){
             for (int i = 0; i < deck.getNumTotalCards(); i++) {
@@ -124,6 +169,10 @@ public class Display {
         System.out.println("+-------------------------------------+");
     }
 
+    /**
+     * Displays the results of a trade.
+     * @param trader the trader object holding the information
+     */
     public void displayTradeResults(Trader trader) {
         System.out.println("+=====================================+");
         System.out.println("             TRADE RESULTS");

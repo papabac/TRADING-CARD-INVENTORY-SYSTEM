@@ -4,6 +4,8 @@ package com.Model;
  * Represents a trader that stores in the incoming and outgoing card,
  * checks if the value difference is greater than $1, and
  * facilitates the transferring of cards
+ * @author Adrian Bacolod
+ * @author JR Santiago
  */
 public class Trader {
     private Card incomingCard;
