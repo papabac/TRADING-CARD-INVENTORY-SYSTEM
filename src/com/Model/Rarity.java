@@ -20,20 +20,14 @@ public class Rarity {
             case 1:
                 this.stringRep = "COMMON";
                 break;
-
             case 2:
                 this.stringRep = "UNCOMMON";
                 break;
-
             case 3:
                 this.stringRep = "RARE";
                 break;
-
             case 4:
                 this.stringRep = "LEGENDARY";
-                break;
-
-            default:
                 break;
         }
     }

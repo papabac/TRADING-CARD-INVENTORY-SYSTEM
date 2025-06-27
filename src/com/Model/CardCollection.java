@@ -49,7 +49,6 @@ public class CardCollection {
      */
     public void removeCard(String name){
         int index = searchCard(name);
-
         if (this.cards.get(index).getCount() > 0){
             this.cards.get(index).decreaseCount(1);;
         }
@@ -61,6 +60,7 @@ public class CardCollection {
      * @param binder Binder where the card will be transferred to.
      */
     public void transferToBinder(int cardIndexCol, Binder binder) {
+        // create a new copy of the card
         Card cardToTransfer = new Card(this.cards.get(cardIndexCol).getName(),
                                        this.cards.get(cardIndexCol).getRarity().getIntRep(),
                                        this.cards.get(cardIndexCol).getVariant().getIntRep(),
@@ -75,6 +75,7 @@ public class CardCollection {
      * @param deck deck where the card will be transferred to
      */
     public void transferToDeck(int cardIndexCol, Deck deck) {
+        // create a new copy of the card
         Card cardToTransfer = new Card(this.cards.get(cardIndexCol).getName(),
                                        this.cards.get(cardIndexCol).getRarity().getIntRep(),
                                        this.cards.get(cardIndexCol).getVariant().getIntRep(),
