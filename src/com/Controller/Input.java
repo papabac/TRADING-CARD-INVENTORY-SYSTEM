@@ -95,6 +95,9 @@ public class Input {
             System.out.print("Enter count: ");
             try{
                 count = Integer.parseInt(sc.nextLine());
+                if(count < 0) {
+                    System.out.println("Invalid input. Please try again!");
+                }
             }
             catch(Exception e) {
                 System.out.println("Invalid input. Please try again!");

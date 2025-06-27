@@ -77,12 +77,12 @@ public class Display {
     public void displayCard(Card card){
         System.out.println("+-------------------------------------+");
         System.out.println("             CARD DETAILS");
-        System.out.println("Card Name: " + card.getName());
-        System.out.println("Rarity: " + card.getRarity().getStringRep());
-        System.out.println("Variant: " + card.getVariant().getStringRep());
-        System.out.println("Original Value: " + card.getOrigValue());
-        System.out.println("Real Value: " + card.getIncValue());
-        System.out.println("Count: " + card.getCount());
+        System.out.println(" Card Name: " + card.getName());
+        System.out.println(" Rarity: " + card.getRarity().getStringRep());
+        System.out.println(" Variant: " + card.getVariant().getStringRep());
+        System.out.println(" Original Value: $" + card.getOrigValue());
+        System.out.println(" Real Value: $" + card.getIncValue());
+        System.out.println(" Count: " + card.getCount());
         System.out.println("+-------------------------------------+");
     }
 
@@ -122,5 +122,16 @@ public class Display {
             System.out.println("This deck is empty.");
         }
         System.out.println("+-------------------------------------+");
+    }
+
+    public void displayTradeResults(Trader trader) {
+        System.out.println("+=====================================+");
+        System.out.println("             TRADE RESULTS");
+        System.out.println(" INCOMING CARD: ");
+        displayCard(trader.getIncomingCard());
+        System.out.println(" OUTGOING CARD: ");
+        displayCard(trader.getOutgoingCard());
+        System.out.println(" VALUE DIFFERENCE: $" + trader.getValueDifference());
+        System.out.println("+=====================================+");
     }
 }

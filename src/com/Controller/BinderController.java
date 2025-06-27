@@ -231,11 +231,17 @@ public class BinderController {
                         cardCollection.addCard(incomingCard);
                     }
                     else {
+                        System.out.println(".......................................");
                         System.out.println("Trade canceled.");
                         input.proceed();
                     }
-                } else {
-                    incomingCard = cardCollection.getCards().get(cardIndexCol);
+                }
+                else {
+                    incomingCard = new Card(cardCollection.getCards().get(cardIndexCol).getName(),
+                                            cardCollection.getCards().get(cardIndexCol).getRarity().getIntRep(),
+                                            cardCollection.getCards().get(cardIndexCol).getVariant().getIntRep(),
+                                            cardCollection.getCards().get(cardIndexCol).getOrigValue());
+                    System.out.println(".......................................");
                     System.out.println("Warning: This card is already in the collection.");
                     System.out.println("Would you like to increase its count instead?");
                     System.out.println("Note: Entering [N] will cancel the trade.");
@@ -243,31 +249,37 @@ public class BinderController {
                     if (choice.equalsIgnoreCase("Y")) {
                         cardCollection.getCards().get(cardIndexCol).increaseCount(1);
                     }
+                    else {
+                        System.out.println("Trade canceled.");
+                        input.proceed();
+                    }
                 }
 
                 if (choice.equalsIgnoreCase("Y") && incomingCard != null) {
                     binder.makeTrade(incomingCard, binder.getCards()[cardIndexBin]);
                     if (binder.getTrader().compareValue()) {
+                        System.out.println(".......................................");
                         System.out.println("Warning: The difference of the values of the");
                         System.out.println("two cards is greater than $1.");
+                        System.out.println("INCOMING CARD VALUE: " + binder.getTrader().getIncomingCard().getIncValue());
+                        System.out.println("OUTGOING CARD VALUE: " + binder.getTrader().getOutgoingCard().getIncValue());
+                        System.out.println("VALUE DIFFERENCE: $" + binder.getTrader().getValueDifference());
                         System.out.println("Would you still like to proceed with the trade?");
                         choice = input.inputYorN();
+                        System.out.println(".......................................");
                         if (choice.equalsIgnoreCase("Y")) {
                             binder.getTrader().switchCards(cardCollection, binder);
                             System.out.println("Card successfully traded.");
-                            System.out.println("New Binder Contents: ");
-                            display.displayBinder(binder);
-                            input.proceed();
+                            display.displayTradeResults(binder.getTrader());
                         } else {
                             cardCollection.removeCard(incomingCard.getName());
                             System.out.println("Trade canceled.");
-                            input.proceed();
                         }
+                        input.proceed();
                     } else {
                         binder.getTrader().switchCards(cardCollection, binder);
                         System.out.println("Card successfully traded.");
-                        System.out.println("New Binder Contents: ");
-                        display.displayBinder(binder);
+                        display.displayTradeResults(binder.getTrader());
                         input.proceed();
                     }
                 }

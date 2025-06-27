@@ -3,15 +3,16 @@ package com.Model;
 public class Trader {
     private Card incomingCard;
     private Card outgoingCard;
+    private double valueDifference;
 
     public Trader (Card incomingCard, Card outgoingCardCard) {
         this.incomingCard = incomingCard;
         this.outgoingCard = outgoingCardCard;
+        this.valueDifference = Math.abs(incomingCard.getIncValue() - outgoingCardCard.getIncValue());
     }
 
     public boolean compareValue() { //true if difference is greater than or equal to value
-        return this.outgoingCard.getIncValue() - this.incomingCard.getIncValue() >= 1 ||
-               this.outgoingCard.getIncValue() - this.incomingCard.getIncValue() <= -1;
+        return this.valueDifference >= 1;
     }
 
 
@@ -31,5 +32,9 @@ public class Trader {
 
     public Card getOutgoingCard() {
         return outgoingCard;
+    }
+
+    public double getValueDifference() {
+        return valueDifference;
     }
 }
