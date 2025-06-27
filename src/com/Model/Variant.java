@@ -1,10 +1,20 @@
 package com.Model;
 
+/**
+ * Represents the variant of a card and indicates
+ * the multiplier for the increased value of the card
+ * @author Adrian Bacolod
+ */
 public class Variant {
     private String stringRep;
     private int intRep;
     private double valueInc;
 
+    /**
+     * Creates variant object and assigns
+     * stringRep and valueInc based on the given intRep.
+     * @param intRep integer representation of the rarity
+     */
     public Variant(int intRep){
         this.intRep = intRep;
 
@@ -35,14 +45,26 @@ public class Variant {
         }
     }
 
+    /**
+     * Gets the String representation of the variant.
+     * @return String representation of the variant
+     */
     public String getStringRep() {
         return stringRep;
     }
 
+    /**
+     * Gets the Integer representation of the variant.
+     * @return Integer representation of the variant
+     */
     public int getIntRep() {
         return intRep;
     }
 
+    /**
+     * Gets the value multiplier of the variant.
+     * @return value multiplier of the variant
+     */
     public double getValueInc() {
         return valueInc;
     }

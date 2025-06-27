@@ -1,9 +1,18 @@
 package com.Model;
 
+/**
+ * Represents the rarity of a card
+ * @author Adrian Bacolod
+ */
 public class Rarity {
     private String stringRep;
     private int intRep;
 
+    /**
+     * Creates rarity object and assigns
+     * stringRep based on the given intRep.
+     * @param intRep integer representation of the rarity
+     */
     public Rarity(int intRep){
         this.intRep = intRep;
 
@@ -29,10 +38,18 @@ public class Rarity {
         }
     }
 
+    /**
+     * Gets the String representation of the rarity.
+     * @return String representation of the rarity
+     */
     public String getStringRep() {
         return stringRep;
     }
 
+    /**
+     * Gets the Integer representation of the rarity.
+     * @return Integer representation of the rarity
+     */
     public int getIntRep() {
         return intRep;
     }
