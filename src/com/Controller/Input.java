@@ -34,7 +34,7 @@ public class Input {
     public String inputYorN() {
         String choice;
         do {
-            System.out.println("[Y]es or [N]o: ");
+            System.out.print("[Y]es or [N]o: ");
             choice = sc.nextLine();
             if(!choice.equalsIgnoreCase("Y") && !choice.equalsIgnoreCase("N"))
                 System.out.println("Invalid input. Please try again!");

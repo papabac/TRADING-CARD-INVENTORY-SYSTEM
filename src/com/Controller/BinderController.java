@@ -188,11 +188,9 @@ public class BinderController {
                 }
             }
             else {
-                System.out.println("This binder is already empty.");
-                input.proceed();
                 cardName = "0";
             }
-        } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
+        } while(binder.getNumTotalCards() > 0 && !cardName.equals("0"));
     }
 
     public void tradeCard(CardCollection cardCollection, Binder binder, Input input) {
@@ -222,7 +220,6 @@ public class BinderController {
             }
             else {
                 incomingCard = cardCollection.getCards().get(cardIndexCol);
-                incomingCard.setCount(1);
                 System.out.println("Warning: This card is already in the collection.");
                 System.out.println("Would you like to increase its count instead?");
                 System.out.println("Note: Entering [N] will cancel the trade.");

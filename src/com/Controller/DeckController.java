@@ -55,7 +55,7 @@ public class DeckController {
         do {
             System.out.println(" " + deck.getName() + " Deck Contents");
             display.displayDeck(deck);
-            if(deck.getNumTotalCards() >= 0){
+            if(deck.getNumTotalCards() > 0){
                 System.out.println("+-------------------------------------+");
                 System.out.println("                Options");
                 System.out.println(" [1] Add Card to Deck");
@@ -197,15 +197,8 @@ public class DeckController {
                 }
             }
             else {
-                System.out.println("This deck is already empty.");
-                input.proceed();
                 cardName = "0";
             }
-        } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
+        } while(deck.getNumTotalCards() > 0 && !cardName.equals("0"));
     }
 }
-
-
-
-
-
