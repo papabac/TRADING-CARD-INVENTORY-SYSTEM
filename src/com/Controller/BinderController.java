@@ -4,7 +4,7 @@ import com.View.Display;
 
 /**
  * Controls all binder related actions in the system
- * such as creating binders, deleting binders, adding cards
+ * such as creating binder, deleting binders, adding cards
  * to binders, and removing cards from binders.
  * @author Adrian Bacolod
  * @author JR Santiago
