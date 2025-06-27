@@ -22,7 +22,7 @@ public class CardCollection {
 
     /**
      * Searches for a card given a name.
-     * @param name name to search
+     * @param name name of card to search
      * @return Index of card if found, or -1 if not found
      */
     public int searchCard(String name) {
