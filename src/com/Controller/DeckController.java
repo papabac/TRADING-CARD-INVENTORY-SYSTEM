@@ -100,6 +100,7 @@ public class DeckController {
                     this.addCardsToDeck(cardCollection, deckCollection.getDecks().getLast(), input);
                 }
                 created = true;
+                Sorter.sortDecks(deckCollection.getDecks());
             }
             else if (!deckName.equals("0")) {
                 System.out.println("Error: You already have a deck with this name.");

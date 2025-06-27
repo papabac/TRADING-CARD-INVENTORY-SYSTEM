@@ -61,6 +61,7 @@ public class BinderController {
                     this.addCardsToBinder(cardCollection, binderCollection.getBinders().getLast(), input);
                 }
                 created = true;
+                Sorter.sortBinders(binderCollection.getBinders());
             }
             else if (!binderName.equals("0")) {
                 System.out.println("Error: You already have a binder with this name.");
