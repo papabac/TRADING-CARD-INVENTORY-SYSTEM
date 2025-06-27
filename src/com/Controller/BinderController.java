@@ -96,7 +96,7 @@ public class BinderController {
         String choice;
 
         do {
-            System.out.println(" " + binder.getName() + " Binder Contents");
+            System.out.println("\"" + binder.getName() + "\" Contents");
             display.displayBinder(binder);
             System.out.println("+-------------------------------------+");
             System.out.println("                Options");
@@ -160,6 +160,7 @@ public class BinderController {
                 input.proceed();
                 cardName = "0";
             }
+            System.out.println(".......................................");
         } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
     }
 
@@ -175,6 +176,7 @@ public class BinderController {
                 System.out.println("Enter [0] to go back.");
                 cardName = input.inputName();
                 cardIndex = binder.searchCard(cardName);
+                System.out.println(".......................................");
                 if (!cardName.equals("0") && cardIndex != -1) {
                     binder.removeCard(cardIndex, cardCollection);
                     System.out.println("\"" + cardName + "\" removed from binder.");
@@ -182,6 +184,7 @@ public class BinderController {
                     if(binder.getNumTotalCards() > 0) {
                         System.out.println("New Binder Contents:");
                         display.displayBinder(binder);
+                        input.proceed();
                     }
                 }
                 else if (!cardName.equals("0")) {
@@ -194,6 +197,7 @@ public class BinderController {
                 input.proceed();
                 cardName = "0";
             }
+            System.out.println(".......................................");
         } while(binder.getNumTotalCards() > 0 && !cardName.equals("0"));
     }
 
@@ -211,6 +215,7 @@ public class BinderController {
             System.out.println("Enter [0] to go back.");
             cardName = input.inputName();
             cardIndexBin = binder.searchCard(cardName);
+            System.out.println(".......................................");
             if (cardIndexBin == -1 && !cardName.equals("0")) {
                 System.out.println("Invalid input. Please try again!");
             }

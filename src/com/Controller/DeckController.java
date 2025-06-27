@@ -100,7 +100,7 @@ public class DeckController {
         String choice;
 
         do {
-            System.out.println(" " + deck.getName() + " Deck Contents");
+            System.out.println("\"" + deck.getName() + "\" Contents");
             display.displayDeck(deck);
             System.out.println("+-------------------------------------+");
             System.out.println("                Options");
@@ -146,7 +146,7 @@ public class DeckController {
                     }
                     else{
                         cardCollection.transferToDeck(cardIndex, deck);
-                        System.out.println(" \"" + cardName + "\" added to deck.");
+                        System.out.println("\"" + cardName + "\" added to deck.");
                         System.out.println("New Deck Contents: ");
                         display.displayDeck(deck);
                         input.proceed();
@@ -167,6 +167,7 @@ public class DeckController {
                 input.proceed();
                 cardName = "0";
             }
+            System.out.println(".......................................");
         } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
     }
 
@@ -189,6 +190,7 @@ public class DeckController {
                     if(deck.getNumTotalCards() > 0) {
                         System.out.println("New Deck Contents:");
                         display.displayDeck(deck);
+                        input.proceed();
                     }
                 }
                 else if (!cardName.equals("0")) {
@@ -201,6 +203,7 @@ public class DeckController {
                 input.proceed();
                 cardName = "0";
             }
+            System.out.println(".......................................");
         } while(deck.getNumTotalCards() > 0 && !cardName.equals("0"));
     }
 }
