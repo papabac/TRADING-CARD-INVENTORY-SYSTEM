@@ -50,12 +50,15 @@ public class Display {
     }
 
     public void displayCollection(CardCollection collection){
+        System.out.println("+-------------------------------------+");
         for(int i = 0; i < collection.getNumUniqueCards(); i++){
             System.out.println("Card " + (i+1) + ": " + collection.getCards().get(i).getName());
         }
+        System.out.println("+-------------------------------------+");
     }
 
     public void displayAvailableCards(CardCollection collection) {
+        System.out.println("+-------------------------------------+");
         if(collection.hasAvailableCards()) {
             int j = 1;
             for (int i = 0; i < collection.getNumUniqueCards(); i++) {
@@ -68,15 +71,19 @@ public class Display {
         else {
             System.out.println("No available cards.");
         }
+        System.out.println("+-------------------------------------+");
     }
 
     public void displayCard(Card card){
-        System.out.println("\nCard Name: " + card.getName());
+        System.out.println("+-------------------------------------+");
+        System.out.println("             CARD DETAILS");
+        System.out.println("Card Name: " + card.getName());
         System.out.println("Rarity: " + card.getRarity().getStringRep());
         System.out.println("Variant: " + card.getVariant().getStringRep());
         System.out.println("Original Value: " + card.getOrigValue());
         System.out.println("Real Value: " + card.getIncValue());
-        System.out.println("Count: " + card.getCount() + "\n");
+        System.out.println("Count: " + card.getCount());
+        System.out.println("+-------------------------------------+");
     }
 
     public void displayBinderNames(BinderCollection binderCol){
