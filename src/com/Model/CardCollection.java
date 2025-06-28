@@ -80,7 +80,6 @@ public class CardCollection {
                                        this.cards.get(cardIndexCol).getRarity().getIntRep(),
                                        this.cards.get(cardIndexCol).getVariant().getIntRep(),
                                        this.cards.get(cardIndexCol).getOrigValue());
-        cardToTransfer.setCount(1);
         deck.addCard(cardToTransfer);
         this.cards.get(cardIndexCol).decreaseCount(1);
     }
