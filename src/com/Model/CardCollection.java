@@ -16,8 +16,8 @@ public class CardCollection {
      * Card array list and number of unique cards to 0.
      */
     public CardCollection(){
-        this.cards = new ArrayList<>();
-        this.numUniqueCards = 0;
+            this.cards = new ArrayList<>();
+            this.numUniqueCards = 0;
     }
 
     /**
