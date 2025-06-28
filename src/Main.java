@@ -2,6 +2,12 @@ import com.Controller.*;
 import com.Model.*;
 import com.View.Display;
 
+/**
+ * This main class will run the whole trading card inventory system
+ * @author Adrian Bacolod
+ * @author JR Santiago
+ */
+
 public class Main {
     public static void main(String[] args) {
         int mainMenuOption;
