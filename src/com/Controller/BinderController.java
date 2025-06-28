@@ -295,7 +295,11 @@ public class BinderController {
                 if (cardIndexCol == -1) { // input remaining details if card is not found
                     incomingCard = input.inputCard(cardName);
                     if (incomingCard != null) {
-                        cardCollection.addCard(incomingCard);
+                        // add a copy of the incoming card to the collection
+                        cardCollection.addCard(new Card(incomingCard.getName(),
+                                                        incomingCard.getRarity().getIntRep(),
+                                                        incomingCard.getVariant().getIntRep(),
+                                                        incomingCard.getOrigValue()));
                     }
                     else { // cancel trade if user cancels input of incoming card details
                         System.out.println(".......................................");
