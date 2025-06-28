@@ -103,7 +103,7 @@ public class CollectionController {
                 System.out.println("Enter [0] to go back.");
                 cardName = input.inputName();
                 cardIndex = cardCollection.searchCard(cardName);
-                if (!cardName.equals("0") && cardIndex != -1) {
+                if (!cardName.equals("0") && cardIndex != -1) { // when card is found
                     display.displayCard(cardCollection.getCards().get(cardIndex));
                     input.proceed();
                 } else if (!cardName.equals("0")) { // when card is not found
@@ -140,15 +140,16 @@ public class CollectionController {
             cardName = input.inputName();
             cardIndex = cardCollection.searchCard(cardName);
             System.out.println(".......................................");
-            if(cardIndex == -1 && !cardName.equals("0")) {
+            if(cardIndex == -1 && !cardName.equals("0")) { // when inputted card name is not in the collection
                 System.out.println("This card is not available.");
                 input.proceed();
             }
-            else if (!cardName.equals("0")){
+            else if (!cardName.equals("0")){ // when card is found in the collection
                 display.displayCard(cardCollection.getCards().get(cardIndex));
                 System.out.println("How many cards would you like to add?");
                 cardCount = input.inputCount();
                 if (cardCount > 0){
+                    // successful adding of cards
                     System.out.println(".......................................");
                     cardCollection.getCards().get(cardIndex).increaseCount(cardCount);
                     System.out.println(cardCount + " " + cardCollection.getCards().get(cardIndex).getName() + " card/s added");
@@ -178,7 +179,7 @@ public class CollectionController {
             cardName = input.inputName();
             cardIndex = cardCollection.searchCard(cardName);
             System.out.println(".......................................");
-            if(cardIndex == -1 && !cardName.equals("0")) {
+            if(cardIndex == -1 && !cardName.equals("0")) { // when card is not found
                 System.out.println("This card is not available.");
                 input.proceed();
             }
@@ -193,6 +194,7 @@ public class CollectionController {
                     System.out.println("How many cards would you like to remove?");
                     cardCount = input.inputCount();
                     if (cardCount <= cardCollection.getCards().get(cardIndex).getCount() && cardCount > 0){
+                        // successful removal of cards
                         System.out.println(".......................................");
                         cardCollection.getCards().get(cardIndex).decreaseCount(cardCount);
                         System.out.println(cardCount + " " + cardCollection.getCards().get(cardIndex).getName() + " card/s removed");

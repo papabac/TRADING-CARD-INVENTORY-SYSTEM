@@ -2,16 +2,34 @@ package com.Controller;
 import com.View.Display;
 import com.Model.*;
 
+/**
+ * Controls all deck related actions in the system
+ * such as creating decks, deleting decks, adding cards
+ * to decks, and removing cards from decks.
+ * @author Adrian Bacolod
+ * @author JR Santiago
+ */
 public class DeckController {
 
     private int manageDeckOption;
     private Display display;
 
+    /**
+     * Creates a Deck Controller object
+     * and initializes the option to -1 and creates
+     * a new display object.
+     */
     public DeckController() {
         this.manageDeckOption = -1;
         this.display = new Display();
     }
 
+    /**
+     * Displays the manage decks menu and prompts the user to select an option.
+     * @param cardCollection the card collection where cards may come from or transferred to
+     * @param deckCollection the deck collection where changes may be made
+     * @param input the input object which will take input from the user
+     */
     public void manageDecks(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
         do {
             display.displayManageDecksMenu();
@@ -27,10 +45,17 @@ public class DeckController {
                     this.deleteDeck(cardCollection, deckCollection, input);
                     break;
             }
-
+            //user may not manage decks anymore if there are no more decks
         } while (manageDeckOption != 0 && deckCollection.getNumDecks() > 0);
     }
 
+    /**
+     * Allows the user to view available decks in
+     * the collection, to view their details, and make changes to it.
+     * @param cardCollection the card collection where cards may come from or transferred to
+     * @param deckCollection the deck collection where changes may be made
+     * @param input the input object which will take input from the user
+     */
     public void viewDeck(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
         int deckNumber;
         do {
@@ -49,13 +74,21 @@ public class DeckController {
         } while (deckNumber != 0);
     }
 
+    /**
+     * Allows the user to create a new deck and add cards to it.
+     * @param cardCollection the card collection where cards may come from
+     * @param deckCollection the deck collection where decks will be added to
+     * @param input the input object which will take input from the user
+     */
     public void createDeck(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
+        boolean created = false;
+        String deckName;
+
         System.out.println("+-------------------------------------+");
         System.out.println("|             Create Deck             |");
         System.out.println("+-------------------------------------+");
-        boolean created = false;
-        String deckName;
         do {
+            System.out.println("Enter [name] of new deck.");
             System.out.println("Enter [0] to go back");
             deckName = input.inputName();
             if (deckCollection.searchDeck(deckName) == -1 && !deckName.equals("0")) {
@@ -72,10 +105,18 @@ public class DeckController {
                 System.out.println("Please enter a different name");
                 System.out.println(".......................................");
             }
+            // to allow user to enter a different name if the entered name is already taken
         } while(!created && !deckName.equals("0"));
 
     }
 
+    /**
+     * Allows the user to delete a deck which transfers
+     * all of its cards back to the collection.
+     * @param cardCollection the card collection where cards will be transferred back to
+     * @param deckCollection the deck collection where decks may be deleted
+     * @param input the input object which will take input from the user
+     */
     public void deleteDeck(CardCollection cardCollection, DeckCollection deckCollection, Input input) {
         int deckNumber;
 
@@ -87,14 +128,19 @@ public class DeckController {
         System.out.println("Enter [0] to go back.");
         deckNumber = input.inputOption(deckCollection.getNumDecks());
         System.out.println(".......................................");
-        if(deckNumber > 0) {
-            System.out.println("Binder " + deckNumber + " deleted");
+        if(deckNumber > 0) { // only deletes if user doesn't cancel
+            System.out.println("Deck \"" + deckCollection.getDecks().get(deckNumber - 1).getName() + "\" deleted");
             System.out.println("Cards transferred back to your collection.");
             deckCollection.deleteDeck(deckNumber - 1, cardCollection);
         }
-
     }
 
+    /**
+     * Allows user to make changes to a selected deck.
+     * @param cardCollection the card collection where cards may come from or transferred to
+     * @param deck the deck where changes may be made
+     * @param input the input object which will take input from the user
+     */
     public void deckOptions(CardCollection cardCollection, Deck deck, Input input) {
         int cardIndex;
         String choice;
@@ -111,20 +157,26 @@ public class DeckController {
             System.out.print(" Enter choice: ");
             choice = input.inputString();
             cardIndex = deck.searchCard(choice);
-            if (choice.equals("1")) {
+            if (choice.equals("1")) { // add card to deck
                 this.addCardsToDeck(cardCollection, deck, input);
-            } else if (choice.equals("2")) {
+            } else if (choice.equals("2")) { // remove card from deck
                 this.removeCardsFromDeck(cardCollection, deck, input);
-            } else if (cardIndex != -1) {
+            } else if (cardIndex != -1) { // view card details
                 display.displayCard(deck.getCards()[cardIndex]);
                 input.proceed();
-            } else if (!choice.equals("0")) {
+            } else if (!choice.equals("0")) { //invalid input
                 System.out.println(".......................................");
                 System.out.println("Invalid input. Please try again!");
             }
         } while(!choice.equals("0"));
     }
 
+    /**
+     * Allows user to add cards to a selected deck.
+     * @param cardCollection the card collection where cards will come from
+     * @param deck the deck where cards will be added to
+     * @param input the input object which will take input from the user
+     */
     public void addCardsToDeck(CardCollection cardCollection, Deck deck, Input input) {
         String cardName;
         int cardIndex;
@@ -138,11 +190,13 @@ public class DeckController {
                 cardName = input.inputName();
                 cardIndex = cardCollection.searchCard(cardName);
                 System.out.println(".......................................");
-                if (!cardName.equals("0") && cardIndex != -1) {
+                if (!cardName.equals("0") && cardIndex != -1) { // when card is available
+                    // does not add card when a different copy of the card is found in the deck
                     if (deck.searchCard(cardName) != -1){
                         System.out.println("This card already exists in the deck, please try again");
                         input.proceed();
                     }
+                    // adds card to deck
                     else{
                         cardCollection.transferToDeck(cardIndex, deck);
                         System.out.println("\"" + cardName + "\" added to deck.");
@@ -151,25 +205,32 @@ public class DeckController {
                         input.proceed();
                     }
                 }
-                else if (!cardName.equals("0")) {
+                else if (!cardName.equals("0")) { // card not found in collection
                     System.out.println("This card is not available");
                     input.proceed();
                 }
             }
-            else if (deck.getNumTotalCards() == 10){
+            else if (deck.getNumTotalCards() == 10){ //  when deck is full
                 System.out.println("This deck is already full.");
                 input.proceed();
                 cardName = "0";
             }
-            else {
+            else { // no cards available to be added
                 System.out.println("No available cards in collection.");
                 input.proceed();
                 cardName = "0";
             }
             System.out.println(".......................................");
+            // allow user to continuously add cards while there are still cards in the collection
         } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
     }
 
+    /**
+     * Allows a user to remove cards from a selected deck.
+     * @param cardCollection the card collection where cards may be transferred back to
+     * @param deck the deck where cards will be removed from
+     * @param input the input object which will take input from the user
+     */
     public void removeCardsFromDeck(CardCollection cardCollection, Deck deck, Input input) {
         String cardName;
         int cardIndex;
@@ -182,27 +243,28 @@ public class DeckController {
                 System.out.println("Enter [0] to go back.");
                 cardName = input.inputName();
                 cardIndex = deck.searchCard(cardName);
-                if (!cardName.equals("0") && cardIndex != -1) {
+                if (!cardName.equals("0") && cardIndex != -1) { // when card is found in the deck
                     deck.removeCard(cardIndex, cardCollection);
                     System.out.println("\"" + cardName + "\" removed from deck.");
                     input.proceed();
-                    if(deck.getNumTotalCards() > 0) {
+                    if(deck.getNumTotalCards() > 0) { // display contents if the deck still has cards in it
                         System.out.println("New Deck Contents:");
                         display.displayDeck(deck);
                         input.proceed();
                     }
                 }
-                else if (!cardName.equals("0")) {
+                else if (!cardName.equals("0")) { // when entered card name is not found in the deck
                     System.out.println("This card is not in this deck.");
                     input.proceed();
                 }
             }
-            else {
+            else { // does not allow removal of cards if deck is empty
                 System.out.println("This deck is empty.");
                 input.proceed();
                 cardName = "0";
             }
             System.out.println(".......................................");
+            //allows user to continuously remove cards while deck is not empty
         } while(deck.getNumTotalCards() > 0 && !cardName.equals("0"));
     }
 }
