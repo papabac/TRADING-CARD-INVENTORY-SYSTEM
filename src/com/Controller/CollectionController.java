@@ -13,7 +13,9 @@ public class CollectionController {
     private Display display;
 
     /**
-     * Creates a Collection Controller object.
+     * Creates a Collection Controller object
+     * and initializes the option to -1 and creates
+     * a new display object.
      */
     public CollectionController() {
         this.manageCardsOption = -1;
@@ -68,13 +70,13 @@ public class CollectionController {
             display.displayManageCardsMenu();
             manageCardsOption = input.inputOption(3);
             switch (manageCardsOption) {
-                case 1:
+                case 1: // view cards
                     this.viewCards(cardCollection, input);
                     break;
-                case 2:
+                case 2: // increase card count
                     this.increaseCardCount(cardCollection, input);
                     break;
-                case 3:
+                case 3: // decrease card count
                     this.decreaseCardCount(cardCollection, input);
                     break;
             }

@@ -13,11 +13,22 @@ public class BinderController {
     private int manageBindersOption;
     private Display display;
 
+    /**
+     * Creates a Binder Collection Controller object
+     * and initializes the option to -1 and creates
+     * a new display object.
+     */
     public BinderController() {
         this.manageBindersOption = -1;
         this.display = new Display();
     }
 
+    /**
+     * Displays the manage cards menu and prompts the user to select an option.
+     * @param cardCollection the card collection where cards may come from or transferred to
+     * @param binderCollection the binder collection where changes may be made
+     * @param input the input object which will take input from the user
+     */
     public void manageBinders(CardCollection cardCollection, BinderCollection binderCollection, Input input) {
         do {
             display.displayManageBindersMenu();
@@ -36,6 +47,13 @@ public class BinderController {
         } while (manageBindersOption != 0 && binderCollection.getNumBinders() > 0);
     }
 
+    /**
+     * Allows the user to view available binders in
+     * the collection, to view their details, and make changes to it.
+     * @param cardCollection the card collection where cards may come from or transferred to
+     * @param binderCollection the binder collection where changes may be made
+     * @param input the input object which will take input from the user
+     */
     public void viewBinder(CardCollection cardCollection, BinderCollection binderCollection, Input input) {
         int binderNumber;
         do {
@@ -54,6 +72,12 @@ public class BinderController {
         } while(binderNumber != 0);
     }
 
+    /**
+     * Allows the user to create a new binder and add cards to it.
+     * @param cardCollection the card collection where cards may come from
+     * @param binderCollection the binder collection where binders will be added to
+     * @param input the input object which will take input from the user
+     */
     public void createBinder(CardCollection cardCollection, BinderCollection binderCollection, Input input) {
         System.out.println("+-------------------------------------+");
         System.out.println("|            Create Binder            |");
@@ -80,6 +104,13 @@ public class BinderController {
         } while(!created && !binderName.equals("0"));
     }
 
+    /**
+     * Allows the user to delete a binder which transfers
+     * all cards back to the collection.
+     * @param cardCollection the card collection where cards will be transferred back to
+     * @param binderCollection the binder collection where binders may be deleted
+     * @param input the input object which will take input from the user
+     */
     public void deleteBinder(CardCollection cardCollection, BinderCollection binderCollection, Input input) {
         int binderNumber;
 
@@ -98,6 +129,12 @@ public class BinderController {
         }
     }
 
+    /**
+     * Allows user to make changes to a selected binder or trade a card.
+     * @param cardCollection the card collection where cards may come from or transferred to
+     * @param binder the binder where changes may be made
+     * @param input the input object which will take input from the user
+     */
     public void binderOptions(CardCollection cardCollection, Binder binder, Input input) {
         int cardIndex;
         String choice;
@@ -132,6 +169,12 @@ public class BinderController {
         } while(!choice.equals("0"));
     }
 
+    /**
+     * Allows user to add cards to a selected binder.
+     * @param cardCollection the card collection where cards will come from
+     * @param binder the binder where cards will be added to
+     * @param input the input object which will take input from the user
+     */
     public void addCardsToBinder(CardCollection cardCollection, Binder binder, Input input) {
         String cardName;
         int cardIndex;
@@ -170,6 +213,12 @@ public class BinderController {
         } while(cardCollection.hasAvailableCards() && !cardName.equals("0"));
     }
 
+    /**
+     * Allows a user to remove cards from a selected binder.
+     * @param cardCollection the card collection where cards may be transferred back to
+     * @param binder the binder where cards will be removed from
+     * @param input the input object which will take input from the user
+     */
     public void removeCardsFromBinder(CardCollection cardCollection, Binder binder, Input input) {
         String cardName;
         int cardIndex;
@@ -207,6 +256,12 @@ public class BinderController {
         } while(binder.getNumTotalCards() > 0 && !cardName.equals("0"));
     }
 
+    /**
+     * Allows a user to trade a card from a selected binder.
+     * @param cardCollection the collection where the incoming card will be added
+     * @param binder the binder where a card will be traded from
+     * @param input the input object which will take input from the user
+     */
     public void tradeCard(CardCollection cardCollection, Binder binder, Input input) {
         String cardName;
         String choice = "Y";
