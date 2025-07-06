@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 /**
  * The input class where all user input and
- * input validation takes place
+ * input validation takes place.
  * @author Adrian Bacolod
  * @author JR Santiago
  */

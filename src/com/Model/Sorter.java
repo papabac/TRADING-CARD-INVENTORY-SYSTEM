@@ -3,7 +3,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 /**
- * A class used to sort arrays or array lists in the system
+ * A class used to sort arrays or array lists in the system.
  * @author Adrian Bacolod
  * @author JR Santiago
  */

@@ -1,7 +1,7 @@
 package com.Model;
 
 /**
- * Represents the rarity of a card
+ * Represents the rarity of a card.
  * @author Adrian Bacolod
  */
 public class Rarity {

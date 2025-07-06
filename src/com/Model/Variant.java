@@ -2,7 +2,7 @@ package com.Model;
 
 /**
  * Represents the variant of a card and indicates
- * the multiplier for the increased value of the card
+ * the multiplier for the increased value of the card.
  * @author Adrian Bacolod
  */
 public class Variant {

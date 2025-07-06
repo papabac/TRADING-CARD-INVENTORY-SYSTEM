@@ -3,7 +3,7 @@ import com.Controller.MainMenu;
 import com.Model.*;
 
 /**
- * Displays menus and card, binder, and deck information
+ * Displays menus and card, binder, and deck information.
  * @author Adrian Bacolod
  * @author JR Santiago
  */
