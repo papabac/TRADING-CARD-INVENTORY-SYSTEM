@@ -21,7 +21,7 @@ public class Deck {
     }
 
     /**
-     * Searches for a card in the binder given a name.
+     * Searches for a card in the deck given a name.
      * @param name name of card to search
      * @return Index of card if found, or -1 if not found
      */

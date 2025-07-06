@@ -12,7 +12,7 @@ public class DeckCollection {
 
     /**
      * Creates a deck collection and initializes the
-     * binder array list and the number of binders to 0.
+     * deck array list and the number of decks to 0.
      */
     public DeckCollection() {
         this.decks = new ArrayList<>();
