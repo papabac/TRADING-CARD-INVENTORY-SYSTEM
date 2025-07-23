@@ -6,9 +6,9 @@ package com.Model;
  * @author JR Santiago
  */
 public class Deck {
-    private String name;
-    private Card[] cards;
-    private int numTotalCards;
+    protected String name;
+    protected Card[] cards;
+    protected int numTotalCards;
 
     /**
      * Creates a new deck given a name.
@@ -38,9 +38,11 @@ public class Deck {
      * @param card card to be added
      */
     public void addCard(Card card) {
-        this.cards[numTotalCards] = card;
-        this.numTotalCards++;
-        Sorter.sortCards(this.cards, this.numTotalCards);
+        if(this.numTotalCards < 10){
+            this.cards[numTotalCards] = card;
+            this.numTotalCards++;
+            Sorter.sortCards(this.cards, this.numTotalCards);
+        }
     }
 
     /**

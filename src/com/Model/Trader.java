@@ -8,9 +8,9 @@ package com.Model;
  * @author JR Santiago
  */
 public class Trader {
-    private Card incomingCard;
-    private Card outgoingCard;
-    private double valueDifference;
+    protected Card incomingCard;
+    protected Card outgoingCard;
+    protected double valueDifference;
 
     /**
      * Creates a trader object given the incoming and outgoing card.

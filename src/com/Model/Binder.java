@@ -7,9 +7,9 @@ package com.Model;
  * @author JR Santiago
  */
 public class Binder {
-    private String name;
-    private Card[] cards;
-    private int numTotalCards;
+    protected String name;
+    protected Card[] cards;
+    protected int numTotalCards;
     private Trader trader;
 
     /**
