@@ -13,5 +13,8 @@ public class SellableDeck extends Deck{
         return this.price;
     }
 
-    //how will we know price of the deck? maybe add determineDeckPrice function
+    public void addCard(Card card){
+        super.addCard(card);
+        this.price += card.getIncValue();
+    }
 }
