@@ -1,18 +1,17 @@
-import java.util.ArrayList;
+import com.Controller.MainMenu;
 import com.View.*;
 
 public class Driver {
     public static void main(String[] args) {
         //BackgroundGUI gui = new BackgroundGUI();
-        ArrayList<String> options = new ArrayList<>();
+        MainMenu mainMenu = new MainMenu();
 
-        options.add("Add Cards");
-        options.add("Create Binder");
-        options.add("Create Deck");
+        MainMenuPage mainMenuPage = new MainMenuPage(mainMenu.getOptions());
 
-        MainMenuGUI mainMenuGUI = new MainMenuGUI(options);
+        mainMenu.addManageCardsOption();
+        mainMenu.changeBinderOption();
+        mainMenu.changeDeckOption();
 
-        options.add(1, "Manage Cards");
-        mainMenuGUI.setButtons(options);
+        mainMenuPage.setButtons(mainMenu.getOptions());
     }
 }

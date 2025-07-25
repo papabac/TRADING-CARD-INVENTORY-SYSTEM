@@ -19,13 +19,12 @@ public class BackgroundGUI extends JFrame{
     public void init(){
         setLayout(new BorderLayout());
         setSize(550, 625);
-
-        this.getContentPane().setBackground(Color.decode("#FFFDD0"));
+        this.getContentPane().setBackground(Color.decode("#ffe3cb"));
 
         //NORTH PANEL
         panelNorth = new JPanel();
         panelNorth.setLayout(new FlowLayout());
-        panelNorth.setBackground(Color.decode("#001380"));
+        panelNorth.setBackground(Color.decode("#6ba6b3"));
         panelNorth.setPreferredSize(new Dimension(0, 60));
 
         //Title
@@ -39,7 +38,7 @@ public class BackgroundGUI extends JFrame{
         //SOUTH PANEL
         panelSouth = new JPanel();
         panelSouth.setLayout(new FlowLayout());
-        panelSouth.setBackground(Color.decode("#a1aaff"));
+        panelSouth.setBackground(Color.decode("#6ba6b3"));
         panelSouth.setPreferredSize(new Dimension(0, 60));
 
         this.add(panelSouth, BorderLayout.SOUTH);
@@ -50,10 +49,9 @@ public class BackgroundGUI extends JFrame{
     public void setPageTitle(JPanel panel, String title){
         this.pageTitle = new JLabel(title);
         pageTitle.setAlignmentX(JComponent.CENTER_ALIGNMENT);
-        pageTitle.setFont(new Font("Verdana", Font.BOLD, 15));
+        pageTitle.setFont(new Font("Verdana", Font.BOLD, 27));
 
         panel.add(Box.createVerticalStrut(10));
         panel.add(pageTitle);
     }
 }
-
