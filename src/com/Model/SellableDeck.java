@@ -9,12 +9,17 @@ public class SellableDeck extends Deck{
         this.price = 0;
     }
 
-    public double getPrice() {
-        return this.price;
-    }
-
     public void addCard(Card card){
         super.addCard(card);
         this.price += card.getIncValue();
+    }
+
+    public void removeCard(int cardIndexDeck, CardCollection cardCollection){
+        this.price -= this.cards[cardIndexDeck].getIncValue();
+        super.removeCard(cardIndexDeck, cardCollection);
+    }
+
+    public double getPrice() {
+        return this.price;
     }
 }
