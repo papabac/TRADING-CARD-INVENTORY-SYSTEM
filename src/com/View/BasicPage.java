@@ -2,13 +2,13 @@ package com.View;
 import javax.swing.*;
 import java.awt.*;
 
-public class BackgroundGUI extends JFrame{
+public class BasicPage extends JFrame{
     private JPanel panelNorth;
     private JPanel panelSouth;
     private JLabel appTitle;
     private JLabel pageTitle;
 
-    public BackgroundGUI(){
+    public BasicPage(){
         super("Card Manager");
 
         setVisible(true);

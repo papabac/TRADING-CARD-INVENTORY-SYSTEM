@@ -1,9 +1,10 @@
 package com.View;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-public class MainMenuPage extends BackgroundGUI{
+public class MainMenuPage extends BasicPage {
     private JPanel panelCenter;
     private ArrayList<RoundedButton> buttons;
 
@@ -47,9 +48,14 @@ public class MainMenuPage extends BackgroundGUI{
             button.setMaximumSize(buttonSize);
             button.setAlignmentX(JComponent.CENTER_ALIGNMENT);
             button.setBackground(Color.decode("#e9a07c"));
-            //button.setBorder(BorderFactory.);
             this.panelCenter.add(button);
             this.panelCenter.add(Box.createVerticalStrut(30));
+        }
+    }
+
+    public void setActionListener(ActionListener listener){
+        for(JButton button: buttons){
+            button.addActionListener(listener);
         }
     }
 
@@ -58,5 +64,39 @@ public class MainMenuPage extends BackgroundGUI{
             if(c instanceof JButton)
                 return true;
         return false;
+    }
+
+    public void changeBinderOption(){
+        JButton button = getButton("Create Binder");
+        if(button != null){
+            button.setText("Manage Binders");
+        }
+        else{
+            button = getButton("Manage Binders");
+            if(button != null){
+                button.setText("Create Binder");
+            }
+        }
+    }
+
+    public void changeDeckOption(){
+        JButton button = getButton("Create Deck");
+        if(button != null){
+            button.setText("Manage Decks");
+        }
+        else{
+            button = getButton("Manage Decks");
+            if(button != null){
+                button.setText("Create Deck");
+            }
+        }
+    }
+
+    public JButton getButton(String name){
+        for(JButton button: buttons){
+            if(button.getText().equals(name))
+                return button;
+        }
+        return null;
     }
 }
