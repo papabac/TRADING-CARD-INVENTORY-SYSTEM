@@ -5,8 +5,6 @@ import java.awt.event.ActionEvent;
 import java.lang.foreign.AddressLayout;
 
 public class AddCardsController extends AbstractController{
-    private MainController controller;
-
     public AddCardsController(MainController mainController){
         super(mainController);
         this.view = new AddCardsPage();

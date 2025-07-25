@@ -16,7 +16,7 @@ public class CollectionController extends AbstractController{
 
         this.controllers = new ArrayList<>();
 
-        controllers.add(new AddCardsController(mainController));
+        this.controllers.add(new AddCardsController(mainController));
     }
 
     @Override

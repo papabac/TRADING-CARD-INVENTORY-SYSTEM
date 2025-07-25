@@ -18,6 +18,8 @@ public class MainController implements ActionListener {
         this.controllers = new ArrayList<>();
 
         this.controllers.add(new CollectionController(this));
+        //this.controllers.add(new BinderController(this));
+        //this.controllers.add(new DeckController(this));
 
         view.setActionListener(this);
     }
