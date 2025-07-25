@@ -9,7 +9,7 @@ import com.View.Display;
  * @author Adrian Bacolod
  * @author JR Santiago
  */
-public class BinderController {
+public class BinderControllerCLI {
     private int manageBindersOption;
     private Display display;
 
@@ -18,7 +18,7 @@ public class BinderController {
      * and initializes the option to -1 and creates
      * a new display object.
      */
-    public BinderController() {
+    public BinderControllerCLI() {
         this.manageBindersOption = -1;
         this.display = new Display();
     }

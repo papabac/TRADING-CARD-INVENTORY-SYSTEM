@@ -18,9 +18,9 @@ public class Main {
         MainMenu mainMenu = new MainMenu();
 
         //controllers
-        CollectionController collectionController = new CollectionController();
-        BinderController binderController = new BinderController();
-        DeckController deckController = new DeckController();
+        CollectionControllerCLI collectionControllerCLI = new CollectionControllerCLI();
+        BinderControllerCLI binderControllerCLI = new BinderControllerCLI();
+        DeckControllerCLI deckControllerCLI = new DeckControllerCLI();
 
         //collections
         CardCollection cardCollection = new CardCollection();
@@ -33,17 +33,17 @@ public class Main {
             if(mainMenuOption > 0){
                 switch (mainMenu.getOptions().get(mainMenuOption - 1)) {
                     case "Add Card":
-                        collectionController.addCard(cardCollection, input);
+                        collectionControllerCLI.addCard(cardCollection, input);
                         // adds a manage menu option when there are cards in the collection
                         if (mainMenu.getNumOptions() < 4 && cardCollection.getNumUniqueCards() > 0)
                             mainMenu.addManageCardsOption();
                         break;
                     case "Manage Cards":
-                        collectionController.manageCards(cardCollection, input);
+                        collectionControllerCLI.manageCards(cardCollection, input);
                         break;
 
                     case "Create Binder":
-                        binderController.createBinder(cardCollection, binderCollection, input);
+                        binderControllerCLI.createBinder(cardCollection, binderCollection, input);
                         /* changes "Create Binder" option to "Manage Binders"
                            when there are available binders */
                         if(binderCollection.getNumBinders() > 0)
@@ -51,7 +51,7 @@ public class Main {
                         break;
 
                     case "Manage Binders":
-                        binderController.manageBinders(cardCollection, binderCollection, input);
+                        binderControllerCLI.manageBinders(cardCollection, binderCollection, input);
                         /* changes "Manage Binders" option to "Create Binder"
                            when there are no available binders */
                         if(binderCollection.getNumBinders() == 0) {
@@ -60,7 +60,7 @@ public class Main {
                         break;
 
                     case "Create Deck":
-                        deckController.createDeck(cardCollection, deckCollection, input);
+                        deckControllerCLI.createDeck(cardCollection, deckCollection, input);
                         /* changes "Create Deck" option to "Manage Decks"
                            when there are available decks */
                         if(deckCollection.getNumDecks() > 0)
@@ -68,7 +68,7 @@ public class Main {
                         break;
 
                     case "Manage Decks":
-                        deckController.manageDecks(cardCollection, deckCollection, input);
+                        deckControllerCLI.manageDecks(cardCollection, deckCollection, input);
                         /* changes "Manage Decks" option to "Create Deck"
                            when there are no more available binders */
                         if(deckCollection.getNumDecks() == 0)

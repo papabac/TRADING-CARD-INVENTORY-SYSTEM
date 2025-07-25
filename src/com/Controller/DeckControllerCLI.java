@@ -9,7 +9,7 @@ import com.Model.*;
  * @author Adrian Bacolod
  * @author JR Santiago
  */
-public class DeckController {
+public class DeckControllerCLI {
 
     private int manageDeckOption;
     private Display display;
@@ -19,7 +19,7 @@ public class DeckController {
      * and initializes the option to -1 and creates
      * a new display object.
      */
-    public DeckController() {
+    public DeckControllerCLI() {
         this.manageDeckOption = -1;
         this.display = new Display();
     }
