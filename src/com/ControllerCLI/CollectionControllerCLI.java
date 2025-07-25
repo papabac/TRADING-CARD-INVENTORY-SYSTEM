@@ -1,6 +1,6 @@
-package com.Controller;
+package com.ControllerCLI;
 import com.Model.*;
-import com.View.Display;
+import com.ViewCLI.Display;
 
 /**
  * Controls all collection related actions in the system

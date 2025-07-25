@@ -1,6 +1,9 @@
-import com.Controller.*;
+import com.ControllerCLI.BinderControllerCLI;
+import com.ControllerCLI.CollectionControllerCLI;
+import com.ControllerCLI.DeckControllerCLI;
+import com.ControllerCLI.Input;
 import com.Model.*;
-import com.View.Display;
+import com.ViewCLI.Display;
 
 /**
  * This main class will run the whole trading card inventory system

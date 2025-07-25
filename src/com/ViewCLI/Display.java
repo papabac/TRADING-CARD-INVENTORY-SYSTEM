@@ -1,5 +1,5 @@
-package com.View;
-import com.Controller.MainMenu;
+package com.ViewCLI;
+import com.Model.MainMenu;
 import com.Model.*;
 
 /**

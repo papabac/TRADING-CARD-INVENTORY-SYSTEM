@@ -1,4 +1,4 @@
-package com.Controller;
+package com.Model;
 import java.util.ArrayList;
 
 /**

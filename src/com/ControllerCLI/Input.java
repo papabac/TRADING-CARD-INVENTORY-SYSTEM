@@ -1,4 +1,4 @@
-package com.Controller;
+package com.ControllerCLI;
 import com.Model.*;
 import java.util.Scanner;
 

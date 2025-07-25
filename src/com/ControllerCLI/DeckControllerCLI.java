@@ -1,5 +1,5 @@
-package com.Controller;
-import com.View.Display;
+package com.ControllerCLI;
+import com.ViewCLI.Display;
 import com.Model.*;
 
 /**

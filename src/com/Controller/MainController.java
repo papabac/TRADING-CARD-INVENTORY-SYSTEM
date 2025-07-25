@@ -1,4 +1,5 @@
 package com.Controller;
+import com.Model.MainMenu;
 import com.View.*;
 
 import javax.swing.*;

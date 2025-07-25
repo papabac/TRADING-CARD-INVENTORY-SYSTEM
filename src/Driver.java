@@ -1,5 +1,5 @@
 import com.Controller.MainController;
-import com.Controller.MainMenu;
+import com.Model.MainMenu;
 import com.View.*;
 
 public class Driver {
