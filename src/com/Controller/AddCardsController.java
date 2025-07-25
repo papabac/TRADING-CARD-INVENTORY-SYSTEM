@@ -1,14 +1,17 @@
 package com.Controller;
 
 import com.View.AddCardsPage;
+import com.View.MasterView;
+
 import java.awt.event.ActionEvent;
 import java.lang.foreign.AddressLayout;
 
 public class AddCardsController extends AbstractController{
-    public AddCardsController(MainController mainController){
-        super(mainController);
-        this.view = new AddCardsPage();
-        this.view.setVisible(false);
+    private AddCardsPage addCardsPage;
+
+    public AddCardsController(MasterView view, MainController mainController){
+        super(view, mainController);
+        this.addCardsPage = new AddCardsPage();
     }
 
     @Override
@@ -19,5 +22,10 @@ public class AddCardsController extends AbstractController{
     @Override
     public String getControllerName() {
         return "AddCardsController";
+    }
+
+    @Override
+    public void goTo() {
+        view.getFrame().setPage(addCardsPage);
     }
 }

@@ -8,20 +8,23 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class MainController implements ActionListener {
-    private MainMenuPage view;
+    private MasterView view;
+    private MainMenuPage mainMenuPage;
     private MainMenu mainMenu;
     private ArrayList<AbstractController> controllers;
 
-    public MainController(MainMenuPage view, MainMenu menu){
+    public MainController(MasterView view, MainMenu menu){
         this.view = view;
         this.mainMenu = menu;
-        this.controllers = new ArrayList<>();
+        this.mainMenuPage = new MainMenuPage(mainMenu.getOptions());
 
-        this.controllers.add(new CollectionController(this));
+        this.controllers = new ArrayList<>();
+        this.controllers.add(new CollectionController(view, this));
         //this.controllers.add(new BinderController(this));
         //this.controllers.add(new DeckController(this));
 
-        view.setActionListener(this);
+        mainMenuPage.setActionListener(this);
+        this.goTo();
     }
 
     @Override
@@ -31,14 +34,14 @@ public class MainController implements ActionListener {
                 System.out.println("Add Card executed");
                 AbstractController collectionController = this.getController("CollectionController");
                 if(collectionController instanceof CollectionController){
-                    ((CollectionController)collectionController).getController("AddCardsController").goTo(this.view);
+                    ((CollectionController)collectionController).getController("AddCardsController").goTo();
                 }
                 if(mainMenu.getNumOptions() < 4){
                     mainMenu.addManageCardsOption();
-                    view.setButtons(mainMenu.getOptions());
-                    view.setActionListener(this);
-                    view.revalidate();
-                    view.repaint();
+                    mainMenuPage.setButtons(mainMenu.getOptions());
+                    mainMenuPage.setActionListener(this);
+                    mainMenuPage.revalidate();
+                    mainMenuPage.repaint();
                 }
             }
             case "Manage Cards" -> {
@@ -48,22 +51,22 @@ public class MainController implements ActionListener {
             case "Create Binder" -> {
                 System.out.println("Create Binder executed");
                 mainMenu.changeBinderOption();
-                view.changeBinderOption();
+                mainMenuPage.changeBinderOption();
             }
             case "Manage Binders" -> {
                 System.out.println("Manage Binders executed");
                 mainMenu.changeBinderOption();
-                view.changeBinderOption();
+                mainMenuPage.changeBinderOption();
             }
             case "Create Deck" -> {
                 System.out.println("Create Deck executed");
                 mainMenu.changeDeckOption();
-                view.changeDeckOption();
+                mainMenuPage.changeDeckOption();
             }
             case "Manage Decks" -> {
                 System.out.println("Manage Decks executed");
                 mainMenu.changeDeckOption();
-                view.changeDeckOption();
+                mainMenuPage.changeDeckOption();
             }
         }
     }
@@ -76,8 +79,7 @@ public class MainController implements ActionListener {
         return null;
     }
 
-    public void goTo(JFrame currentFrame) {
-        currentFrame.setVisible(false);
-        this.view.setVisible(true);
+    public void goTo() {
+        view.getFrame().setPage(mainMenuPage);
     }
 }

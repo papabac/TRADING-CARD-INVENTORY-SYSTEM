@@ -1,21 +1,17 @@
 package com.View;
 
 import javax.swing.*;
+import java.awt.*;
 
-public class CollectionPage extends BasicPage{
-    JPanel panelCenter;
+public class CollectionPage extends AbstractPage {
+    private JLabel pageTitle;
 
     public CollectionPage(){
-        super();
         this.init();
     }
 
     public void init(){
-        super.init();
-        panelCenter = new JPanel();
-        panelCenter.setLayout(new BoxLayout(panelCenter, BoxLayout.Y_AXIS));
-
-        //PAGE TITLE
-        this.setPageTitle(panelCenter, "Manage Cards");
+        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.setPageTitle("Manage Cards");
     }
 }

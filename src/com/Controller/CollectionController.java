@@ -6,17 +6,23 @@ import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
 public class CollectionController extends AbstractController{
-    private MainController mainController;
+    private CollectionPage collectionPage;
     private ArrayList<AbstractController> controllers;
 
-    public CollectionController(MainController mainController){
-        super(mainController);
-        this.view = new CollectionPage();
-        this.view.setVisible(false);
-
+    public CollectionController(MasterView view ,MainController mainController){
+        super(view, mainController);
+        this.collectionPage = new CollectionPage();
         this.controllers = new ArrayList<>();
+        this.controllers.add(new AddCardsController(view, mainController));
+        this.goTo();
+    }
 
-        this.controllers.add(new AddCardsController(mainController));
+    public AbstractController getController(String name){
+        for(AbstractController c: controllers){
+            if(c.getControllerName().equalsIgnoreCase(name))
+                return c;
+        }
+        return null;
     }
 
     @Override
@@ -29,11 +35,8 @@ public class CollectionController extends AbstractController{
         return "CollectionController";
     }
 
-    public AbstractController getController(String name){
-        for(AbstractController c: controllers){
-            if(c.getControllerName().equalsIgnoreCase(name))
-                return c;
-        }
-        return null;
+    @Override
+    public void goTo() {
+        view.getFrame().setPage(collectionPage);
     }
 }

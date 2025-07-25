@@ -4,35 +4,25 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-public class MainMenuPage extends BasicPage {
-    private JPanel panelCenter;
+public class MainMenuPage extends AbstractPage{
     private ArrayList<RoundedButton> buttons;
+    private JLabel pageTitle;
 
     public MainMenuPage(ArrayList<String> options){
-        super();
         this.init(options);
     }
 
     public void init(ArrayList<String> options){
-        super.init();
-
-        panelCenter = new JPanel();
-        panelCenter.setLayout(new BoxLayout(panelCenter, BoxLayout.Y_AXIS));
-
-        //PAGE TITLE
-        this.setPageTitle(panelCenter, "Main Menu");
-
-        //BUTTONS
+        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.setPageTitle("Main Menu");
         this.setButtons(options);
-
-        this.add(panelCenter);
     }
 
     public void setButtons(ArrayList<String> options){
-        if(hasButtons(panelCenter)){
-            for (Component c : panelCenter.getComponents())
+        if(hasButtons()){
+            for (Component c : this.getComponents())
                 if (c instanceof JButton || c instanceof Box.Filler)
-                    panelCenter.remove(c);
+                    this.remove(c);
         }
 
         buttons = new ArrayList<>();
@@ -41,15 +31,15 @@ public class MainMenuPage extends BasicPage {
         }
 
         Dimension buttonSize = new Dimension(200, 75);
-        this.panelCenter.add(Box.createVerticalStrut(35));
+        this.add(Box.createVerticalStrut(35));
         //center align and add
         for(RoundedButton button: buttons){
             button.setFont(new Font("Arial", Font.PLAIN, 20));
             button.setMaximumSize(buttonSize);
             button.setAlignmentX(JComponent.CENTER_ALIGNMENT);
             button.setBackground(Color.decode("#e9a07c"));
-            this.panelCenter.add(button);
-            this.panelCenter.add(Box.createVerticalStrut(30));
+            this.add(button);
+            this.add(Box.createVerticalStrut(30));
         }
     }
 
@@ -59,8 +49,8 @@ public class MainMenuPage extends BasicPage {
         }
     }
 
-    public boolean hasButtons(JPanel panel){
-        for(Component c: panel.getComponents())
+    public boolean hasButtons(){
+        for(Component c: this.getComponents())
             if(c instanceof JButton)
                 return true;
         return false;

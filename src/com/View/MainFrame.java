@@ -2,17 +2,19 @@ package com.View;
 import javax.swing.*;
 import java.awt.*;
 
-public class BasicPage extends JFrame{
+public class MainFrame extends JFrame{
     private JPanel panelNorth;
     private JPanel panelSouth;
     private JLabel appTitle;
-    private JLabel pageTitle;
 
-    public BasicPage(){
+    public MainFrame(){
         super("Card Manager");
+
+        init();
 
         setVisible(true);
         setResizable(false);
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
@@ -42,16 +44,15 @@ public class BasicPage extends JFrame{
         panelSouth.setPreferredSize(new Dimension(0, 60));
 
         this.add(panelSouth, BorderLayout.SOUTH);
-
-        setLocationRelativeTo(null);
     }
 
-    public void setPageTitle(JPanel panel, String title){
-        this.pageTitle = new JLabel(title);
-        pageTitle.setAlignmentX(JComponent.CENTER_ALIGNMENT);
-        pageTitle.setFont(new Font("Verdana", Font.BOLD, 27));
-
-        panel.add(Box.createVerticalStrut(10));
-        panel.add(pageTitle);
+    public void setPage(JPanel panel) {
+        for(Component c: this.getContentPane().getComponents()){
+            if(c != panelNorth && c != panelSouth)
+                this.getContentPane().remove(c);
+        }
+        this.getContentPane().add(panel);
+        this.revalidate();
+        this.repaint();
     }
 }
