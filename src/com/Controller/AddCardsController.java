@@ -1,6 +1,7 @@
 package com.Controller;
 
 import com.View.AddCardsPage;
+import com.View.CardAddedPage;
 import com.View.MasterView;
 
 import java.awt.event.ActionEvent;
