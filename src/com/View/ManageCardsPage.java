@@ -1,12 +1,11 @@
 package com.View;
 
 import javax.swing.*;
-import java.awt.*;
 
-public class CollectionPage extends AbstractPage {
+public class ManageCardsPage extends AbstractPage {
     private JLabel pageTitle;
 
-    public CollectionPage(){
+    public ManageCardsPage(){
         this.init();
     }
 
