@@ -37,5 +37,7 @@ public abstract class AbstractPage extends JPanel {
         // Add content panel
         this.add(contentPanel);
 
+
+
     }
 }
