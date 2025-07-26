@@ -4,6 +4,7 @@ import com.Model.*;
 import java.util.ArrayList;
 
 public class ViewCardsPage extends AbstractPage{
+    /*
     private JPanel viewCardPanel;
     private ArrayList<Card> cards = new ArrayList<>();
 
@@ -15,4 +16,6 @@ public class ViewCardsPage extends AbstractPage{
     public void init(){
         this.set
     }
+
+     */
 }

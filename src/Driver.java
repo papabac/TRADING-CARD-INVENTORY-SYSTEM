@@ -1,4 +1,5 @@
 import com.Controller.MainController;
+import com.Model.Binder;
 import com.Model.MainMenu;
 import com.View.*;
 
@@ -13,7 +14,7 @@ public class Driver {
 
         //FOR TESTING UI:
 
-        //AbstractPage page = new [insert page here];
+        //AbstractPage page = new CardAddedPage();
         //view.getFrame().setPage(page);
     }
 }
