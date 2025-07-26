@@ -39,6 +39,7 @@ public class ViewCardsPage extends AbstractPage{
     }
 
     public void displayCards(/*ArrayList<Card> cards*/){
+        viewCardPanel.add(Box.createVerticalStrut(20));
         /*cardNames = new ArrayList<JLabel>();
 
         for (int i = 0; i < cards.size(); i++){
@@ -50,8 +51,13 @@ public class ViewCardsPage extends AbstractPage{
         } */
 
         for (int j = 0; j < 20; j++){
-            viewCardPanel.add(new JLabel("TEST"));
+            JPanel labelPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+            labelPanel.add(new JLabel("PIKACHU"));
+            labelPanel.add(new JButton("View"));
+            viewCardPanel.add(labelPanel);
             viewCardPanel.add(Box.createVerticalStrut(20));
+
+
         }
 
 
