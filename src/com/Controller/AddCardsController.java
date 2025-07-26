@@ -20,6 +20,11 @@ public class AddCardsController extends AbstractController{
     }
 
     @Override
+    public AbstractController getController(String name) {
+        return null;
+    }
+
+    @Override
     public String getControllerName() {
         return "AddCardsController";
     }

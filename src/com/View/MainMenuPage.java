@@ -6,7 +6,6 @@ import java.util.ArrayList;
 
 public class MainMenuPage extends AbstractPage{
     private ArrayList<RoundedButton> buttons;
-    private JLabel pageTitle;
 
     public MainMenuPage(ArrayList<String> options){
         this.init(options);
@@ -20,9 +19,10 @@ public class MainMenuPage extends AbstractPage{
 
     public void setButtons(ArrayList<String> options){
         if(hasButtons()){
-            for (Component c : this.getComponents())
-                if (c instanceof JButton || c instanceof Box.Filler)
-                    this.remove(c);
+            for (Component c : this.contentPanel.getComponents())
+                if (c instanceof JButton || c instanceof Box.Filler) {
+                    this.contentPanel.remove(c);
+                }
         }
 
         buttons = new ArrayList<>();
@@ -31,7 +31,7 @@ public class MainMenuPage extends AbstractPage{
         }
 
         Dimension buttonSize = new Dimension(200, 75);
-        this.add(Box.createVerticalStrut(35));
+        this.contentPanel.add(Box.createVerticalStrut(10));
         //center align and add
         for(RoundedButton button: buttons){
             button.setFont(new Font("Arial", Font.PLAIN, 20));
@@ -50,9 +50,10 @@ public class MainMenuPage extends AbstractPage{
     }
 
     public boolean hasButtons(){
-        for(Component c: this.getComponents())
-            if(c instanceof JButton)
+        for(Component c: this.contentPanel.getComponents())
+            if(c instanceof JButton){
                 return true;
+            }
         return false;
     }
 

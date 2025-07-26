@@ -17,7 +17,6 @@ public abstract class AbstractPage extends JPanel {
 
         // Initialize content panel (for subclasses to add components)
         contentPanel = new JPanel();
-       //contentPanel.setLayout(new BorderLayout());
         contentPanel.setAlignmentX(CENTER_ALIGNMENT);
     }
 

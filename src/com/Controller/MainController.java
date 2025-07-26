@@ -20,8 +20,8 @@ public class MainController implements ActionListener {
 
         this.controllers = new ArrayList<>();
         this.controllers.add(new CollectionController(view, this));
-        //this.controllers.add(new BinderController(this));
-        //this.controllers.add(new DeckController(this));
+        this.controllers.add(new BinderController(view, this));
+        this.controllers.add(new DeckController(view, this));
 
         mainMenuPage.setActionListener(this);
         this.goTo();
@@ -32,10 +32,7 @@ public class MainController implements ActionListener {
         switch (e.getActionCommand()) {
             case "Add Card" -> {
                 System.out.println("Add Card executed");
-                AbstractController collectionController = this.getController("CollectionController");
-                if(collectionController instanceof CollectionController){
-                    ((CollectionController)collectionController).getController("AddCardsController").goTo();
-                }
+                this.getController("CollectionController").getController("AddCardsController").goTo();
                 if(mainMenu.getNumOptions() < 4){
                     mainMenu.addManageCardsOption();
                     mainMenuPage.setButtons(mainMenu.getOptions());
@@ -46,6 +43,7 @@ public class MainController implements ActionListener {
             }
             case "Manage Cards" -> {
                 System.out.println("Manage Cards executed");
+                this.getController("CollectionController").goTo();
             }
 
             case "Create Binder" -> {
@@ -55,6 +53,7 @@ public class MainController implements ActionListener {
             }
             case "Manage Binders" -> {
                 System.out.println("Manage Binders executed");
+                getController("BinderController").goTo();
                 mainMenu.changeBinderOption();
                 mainMenuPage.changeBinderOption();
             }
@@ -65,6 +64,7 @@ public class MainController implements ActionListener {
             }
             case "Manage Decks" -> {
                 System.out.println("Manage Decks executed");
+                getController("DeckController").goTo();
                 mainMenu.changeDeckOption();
                 mainMenuPage.changeDeckOption();
             }

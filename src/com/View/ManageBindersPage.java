@@ -1,5 +1,46 @@
 package com.View;
 
-public class ManageBindersPage extends AbstractPage{
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
+public class ManageBindersPage extends AbstractPage{
+    private ArrayList<RoundedButton> buttons;
+
+    public ManageBindersPage(){
+        this.init();
+    }
+
+    public void init(){
+        this.contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
+        this.setPageTitle("Manage Binders");
+        this.setButtons();
+    }
+
+    public void setButtons(){
+        buttons = new ArrayList<>();
+        buttons.add(new RoundedButton("View Binders", 20));
+        buttons.add(new RoundedButton("Create Binder", 20));
+        buttons.add(new RoundedButton("Delete Binder", 20));
+        buttons.add(new RoundedButton("Sell Binder", 20));
+
+        Dimension buttonSize = new Dimension(200, 75);
+        this.contentPanel.add(Box.createVerticalStrut(10));
+        //center align and add
+        for(RoundedButton button: buttons){
+            button.setFont(new Font("Arial", Font.PLAIN, 20));
+            button.setMaximumSize(buttonSize);
+            button.setAlignmentX(JComponent.CENTER_ALIGNMENT);
+            button.setBackground(Color.decode("#e9a07c"));
+            this.contentPanel.add(button);
+            this.contentPanel.add(Box.createVerticalStrut(30));
+        }
+    }
+
+    public void setActionListener(ActionListener listener){
+        for(JButton button: buttons){
+            button.addActionListener(listener);
+        }
+    }
 }
