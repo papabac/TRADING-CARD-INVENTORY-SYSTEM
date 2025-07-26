@@ -9,11 +9,11 @@ public class Driver {
         MainMenu mainMenu = new MainMenu();
         MasterView view = new MasterView();
 
-        //MainController controller = new MainController(view, mainMenu);  //passing frame and main Menu options
+            //MainController controller = new MainController(view, mainMenu);  //passing frame and main Menu options
 
         //FOR TESTING UI:
 
-        AbstractPage page = new ViewCardsPage();
+        AbstractPage page = new ManageCardsPage();
         view.getFrame().setPage(page);
     }
 }
