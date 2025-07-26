@@ -4,10 +4,16 @@ import javax.swing.*;
 import java.awt.*;
 
 public class IncreaseCardCountView extends AbstractPage{
-    private JPanel viewCardPanel;
+    protected JPanel viewCardPanel;
+    protected JPanel increasePanel;
+    protected JTextField inputCount;
+    protected JLabel inputCountLabel;
+    protected JButton enterButton;
 
     public IncreaseCardCountView(){
         this.init();
+        createInputCount();
+        createEnterButton();
     }
 
     public void init() {
@@ -18,8 +24,36 @@ public class IncreaseCardCountView extends AbstractPage{
         // Create the panel that will hold cards
         viewCardPanel = new JPanel();
         viewCardPanel.setLayout(new BoxLayout(viewCardPanel, BoxLayout.Y_AXIS));
-        contentPanel.add(viewCardPanel);
         viewCardPanel.setAlignmentX(CENTER_ALIGNMENT);
+        contentPanel.add(viewCardPanel);
+
+    }
+
+    public void createInputCount(){
+        increasePanel = new JPanel();
+        inputCount = new JTextField(5);
+        inputCountLabel = new JLabel("Enter Count");
+        increasePanel.setLayout(new BoxLayout(increasePanel, BoxLayout.X_AXIS));
+        increasePanel.setAlignmentX(CENTER_ALIGNMENT);
+
+        inputCount.setMaximumSize(new Dimension(100, 25));
+        inputCountLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
+        inputCountLabel.setAlignmentX(CENTER_ALIGNMENT);
+        viewCardPanel.add(inputCountLabel);
+        viewCardPanel.add(inputCount);
+        viewCardPanel.add(Box.createVerticalStrut(20));
+    }
+
+    public void createEnterButton(){
+        Dimension buttonSize = new Dimension(100, 50);
+        enterButton = new JButton("Done");
+        enterButton.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
+        enterButton.setMaximumSize(buttonSize);
+        enterButton.setAlignmentX(JComponent.CENTER_ALIGNMENT);
+        enterButton.setBackground(Color.decode("#e9a07c"));
+
+        this.add(enterButton, BorderLayout.SOUTH);
+
 
     }
 }

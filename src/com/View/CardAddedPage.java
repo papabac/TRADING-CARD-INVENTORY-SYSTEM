@@ -9,6 +9,10 @@ public class CardAddedPage extends AbstractPage{
     JPanel buttonPanel;
 
     public CardAddedPage(){
+        this.init();
+    }
+
+    public void init(){
         buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.Y_AXIS));
         buttonPanel.setAlignmentX(CENTER_ALIGNMENT);
@@ -18,6 +22,7 @@ public class CardAddedPage extends AbstractPage{
         this.doneButton = new RoundedButton("Proceed!", 5);
         this.doneButton.setBackground(Color.decode("#e9a07c"));
         this.buttonPanel.add(doneButton);
+
     }
 
     public void setActionListener(ActionListener listener){
