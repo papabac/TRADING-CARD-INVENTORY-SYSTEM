@@ -6,6 +6,6 @@ public class Driver {
     public static void main(String[] args) {
         MainMenu mainMenu = new MainMenu();
         MasterView view = new MasterView();
-        MainController controller = new MainController(view, mainMenu);
+        MainController controller = new MainController(view, mainMenu);  //passing frame and main Menu options
     }
 }

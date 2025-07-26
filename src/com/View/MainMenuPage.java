@@ -13,7 +13,7 @@ public class MainMenuPage extends AbstractPage{
     }
 
     public void init(ArrayList<String> options){
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
         this.setPageTitle("Main Menu");
         this.setButtons(options);
     }
@@ -38,8 +38,8 @@ public class MainMenuPage extends AbstractPage{
             button.setMaximumSize(buttonSize);
             button.setAlignmentX(JComponent.CENTER_ALIGNMENT);
             button.setBackground(Color.decode("#e9a07c"));
-            this.add(button);
-            this.add(Box.createVerticalStrut(30));
+            this.contentPanel.add(button);
+            this.contentPanel.add(Box.createVerticalStrut(30));
         }
     }
 
