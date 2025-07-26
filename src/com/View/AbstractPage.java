@@ -15,9 +15,6 @@ public abstract class AbstractPage extends JPanel {
         // Use BoxLayout for vertical arrangement
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        // Add some padding around the edges
-        this.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
-
         // Initialize content panel (for subclasses to add components)
         contentPanel = new JPanel();
        //contentPanel.setLayout(new BorderLayout());
@@ -41,7 +38,5 @@ public abstract class AbstractPage extends JPanel {
         // Add content panel
         this.add(contentPanel);
 
-        // Add flexible space at bottom to push content up
-        this.add(Box.createVerticalGlue());
     }
 }
