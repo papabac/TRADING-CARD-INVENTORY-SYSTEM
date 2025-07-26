@@ -1,18 +1,61 @@
 package com.View;
 import com.Model.*;
 
+import javax.swing.*;
+import java.awt.*;
 import java.util.ArrayList;
 
 public class ViewCardsPage extends AbstractPage{
+    private JScrollPane scrollPanel;
     private JPanel viewCardPanel;
-    private ArrayList<Card> cards = new ArrayList<>();
+    private ArrayList<Card> cards;
+    private ArrayList<JLabel> cardNames;
 
-    public ViewCardsPage(){
+    public ViewCardsPage(/*ArrayList<Card> cards*/){
+        this.cards = cards;
         this.init();
+        displayCards(/*this.cards*/);
 
     }
 
-    public void init(){
-        this.set
+    public void init() {
+        // Set layout for content panel
+        this.contentPanel.setLayout(new BorderLayout());
+        this.setPageTitle("View Card");
+
+
+        // Create the panel that will hold cards
+        viewCardPanel = new JPanel();
+        viewCardPanel.setLayout(new BoxLayout(viewCardPanel, BoxLayout.Y_AXIS));
+        contentPanel.add(viewCardPanel);
+
+        // Create scroll pane with viewCardPanel as its view
+        scrollPanel = new JScrollPane(viewCardPanel);
+        scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        scrollPanel.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+
+        // Add scroll panel to content panel
+        this.contentPanel.add(scrollPanel, BorderLayout.CENTER);
     }
+
+    public void displayCards(/*ArrayList<Card> cards*/){
+        /*cardNames = new ArrayList<JLabel>();
+
+        for (int i = 0; i < cards.size(); i++){
+            cardNames.add(new JLabel(cards.get(i).getName()));
+        }
+
+       for (int j = 0; j < cardNames.size(); j++){
+           viewCardPanel.add(cardNames.get(j));
+        } */
+
+        for (int j = 0; j < 20; j++){
+            viewCardPanel.add(new JLabel("TEST"));
+            viewCardPanel.add(Box.createVerticalStrut(20));
+        }
+
+
+    }
+
+
 }

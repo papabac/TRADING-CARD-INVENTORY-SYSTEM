@@ -13,7 +13,7 @@ public class Driver {
 
         //FOR TESTING UI:
 
-        //AbstractPage page = new [insert page here];
-        //view.getFrame().setPage(page);
+        AbstractPage page = new ViewCardsPage();
+        view.getFrame().setPage(page);
     }
 }

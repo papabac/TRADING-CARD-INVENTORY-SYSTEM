@@ -6,23 +6,32 @@ import java.awt.*;
 public class AddCardsPage extends AbstractPage {
 
     private JPanel inputCardPanel, rarityPanel, variantPanel, pricePanel;
-    private JTextField inputCardName = new JTextField(10);
-    private JTextField inputPriceValue = new JTextField(10);
+    private JTextField inputCardName;
+    private JTextField inputPriceValue;
 
-    private JLabel inputCardNameLabel = new JLabel("Enter Card Name");
-    private JLabel inputPriceLabel = new JLabel("Enter Price");
+    private JLabel inputCardNameLabel;
+    private JLabel inputPriceLabel;
 
-    private JLabel enterRarity = new JLabel("Select Rarity");
-    private JLabel enterVariant = new JLabel("Select Variant");
+    private JLabel enterRarity;
+    private JLabel enterVariant;
 
-    private ButtonGroup rarityButtonGroup = new ButtonGroup();
-    private ButtonGroup variantButtonGroup = new ButtonGroup();
+    private ButtonGroup rarityButtonGroup;
+    private ButtonGroup variantButtonGroup;
 
     public AddCardsPage(){
         this.init();
     }
 
     public void init(){
+        inputCardName = new JTextField(10);
+        inputPriceValue = new JTextField(10);
+        inputCardNameLabel = new JLabel("Enter Card Name");
+        inputPriceLabel = new JLabel("Enter Price");
+        enterRarity = new JLabel("Select Rarity");
+        enterVariant = new JLabel("Select Variant");
+        rarityButtonGroup = new ButtonGroup();
+        variantButtonGroup = new ButtonGroup();
+
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setPageTitle("Add Card");
         inputCardPanel = new JPanel();
