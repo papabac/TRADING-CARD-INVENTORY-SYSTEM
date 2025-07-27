@@ -10,7 +10,6 @@ public class DecreaseCardCountView extends IncreaseCardCountView{
     public void init() {
         super.init();
         this.setPageTitle("Decrease Card Count");
-
     }
 
 }

@@ -52,13 +52,14 @@ public class ViewCardsPage extends AbstractPage {
         } */
 
         for (int j = 0; j < 20; j++){
-            JPanel labelPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-            labelPanel.setMaximumSize(new Dimension(550, 200));
+            JPanel labelPanel = new JPanel(new BorderLayout());
+            labelPanel.setPreferredSize(new Dimension(300, 50));
+            labelPanel.setBorder(BorderFactory.createEmptyBorder(5,10,5,10));
 
             JLabel name = new JLabel("PIKACHU");
             name.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
-            labelPanel.add(name);
-            labelPanel.add(new RoundedButton("View", 10));
+            labelPanel.add(name, BorderLayout.WEST);
+            labelPanel.add(new RoundedButton("View", 10), BorderLayout.EAST);
             labelPanel.setBackground(Color.decode("#d1d1d1"));
 
             viewCardPanel.add(labelPanel);

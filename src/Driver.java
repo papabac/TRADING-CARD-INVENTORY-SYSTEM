@@ -1,6 +1,8 @@
 import com.Model.MainMenu;
 import com.View.*;
-import com.View.Binder.TradeCardPage;
+import com.View.Collection.*;
+import com.View.Binder.*;
+import com.View.Deck.*;
 
 public class Driver {
     public static void main(String[] args) {
@@ -11,7 +13,8 @@ public class Driver {
 
         //FOR TESTING UI:
 
-        AbstractPage page = new TradeCardPage();
+        AbstractPage page = new ViewDecksPage("wjic");
+        //((ViewDecksPage)page).displayDecks("sell");
         view.getFrame().setPage(page);
     }
 }
