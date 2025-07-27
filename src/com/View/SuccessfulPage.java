@@ -1,7 +1,4 @@
-package com.View.Collection;
-
-import com.View.AbstractPage;
-import com.View.RoundedButton;
+package com.View;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,8 +19,7 @@ public class SuccessfulPage extends AbstractPage {
         this.contentPanel.add(buttonPanel);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setPageTitle(pageTitle);
-        this.doneButton = new RoundedButton("Proceed!", 5);
-        this.doneButton.setBackground(Color.decode("#e9a07c"));
+        this.doneButton = new RoundedButton("Proceed!", 10);
         this.buttonPanel.add(doneButton);
     }
 

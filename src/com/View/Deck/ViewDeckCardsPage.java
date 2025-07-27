@@ -11,14 +11,14 @@ import java.util.ArrayList;
 
 public class ViewDeckCardsPage extends AbstractPage {
     private JScrollPane scrollPanel;
-    private JPanel viewPanel;
+    protected JPanel viewPanel;
     private JPanel infoPanel;
     protected JPanel btnOptionPanel;
     protected JButton btnOption;
     private Deck deck;
     private ArrayList<JLabel> cardNames;
 
-    public ViewDeckCardsPage(/*ArrayList<Card> cards*/ String deckName){
+    public ViewDeckCardsPage(/*Deck deck*/ String deckName){
         this.deck = deck;
         this.init(deckName, "Sellable", 0); //test values
         displayCards(/*this.cards*/);
