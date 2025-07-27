@@ -13,6 +13,7 @@ public class RoundedButton extends JButton{
         setFocusPainted(false);
         setContentAreaFilled(false); // Prevent default filling
         setBackground(Color.decode("#e9a07c"));
+        setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
 
     @Override
