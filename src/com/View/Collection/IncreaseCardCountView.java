@@ -1,9 +1,11 @@
-package com.View;
+package com.View.Collection;
+
+import com.View.AbstractPage;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class IncreaseCardCountView extends AbstractPage{
+public class IncreaseCardCountView extends AbstractPage {
     protected JPanel viewCardPanel;
     protected JPanel increasePanel;
     protected JTextField inputCount;

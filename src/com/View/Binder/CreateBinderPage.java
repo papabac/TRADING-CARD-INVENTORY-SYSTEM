@@ -1,9 +1,11 @@
-package com.View;
+package com.View.Binder;
+
+import com.View.AbstractPage;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class CreateBinderPage extends AbstractPage{
+public class CreateBinderPage extends AbstractPage {
     private JPanel inputNamePanel,
                    sellablePanel,
                    typePanel;

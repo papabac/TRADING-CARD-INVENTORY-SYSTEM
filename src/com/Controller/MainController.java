@@ -1,8 +1,10 @@
 package com.Controller;
+import com.Controller.Binder.BinderController;
+import com.Controller.Collection.CollectionController;
+import com.Controller.Deck.DeckController;
 import com.Model.MainMenu;
 import com.View.*;
 
-import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;

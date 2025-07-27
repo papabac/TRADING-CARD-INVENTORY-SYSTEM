@@ -1,11 +1,14 @@
-package com.Controller;
+package com.Controller.Binder;
 
+import com.Controller.AbstractController;
+import com.Controller.MainController;
 import com.View.*;
+import com.View.Binder.ManageBindersPage;
 
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
-public class BinderController extends AbstractController{
+public class BinderController extends AbstractController {
     private ManageBindersPage manageBindersPage;
     private ArrayList<AbstractController> controllers;
 

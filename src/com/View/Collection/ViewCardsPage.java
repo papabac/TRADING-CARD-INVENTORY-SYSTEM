@@ -1,11 +1,13 @@
-package com.View;
+package com.View.Collection;
 import com.Model.*;
+import com.View.AbstractPage;
+import com.View.RoundedButton;
 
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class ViewCardsPage extends AbstractPage{
+public class ViewCardsPage extends AbstractPage {
     private JScrollPane scrollPanel;
     private JPanel viewCardPanel;
     private ArrayList<Card> cards;

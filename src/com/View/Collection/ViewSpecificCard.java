@@ -1,12 +1,12 @@
-package com.View;
+package com.View.Collection;
 
 import com.Model.Card;
+import com.View.AbstractPage;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.ArrayList;
 
-public class ViewSpecificCard extends AbstractPage{
+public class ViewSpecificCard extends AbstractPage {
     private JPanel viewCardPanel;
     private Card card;
 

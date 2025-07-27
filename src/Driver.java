@@ -1,8 +1,6 @@
-import com.Controller.MainController;
 import com.Model.MainMenu;
 import com.View.*;
-
-import javax.swing.*;
+import com.View.Collection.ViewCardsPage;
 
 public class Driver {
     public static void main(String[] args) {
