@@ -13,8 +13,7 @@ public class Driver {
 
         //FOR TESTING UI:
 
-        AbstractPage page = new SuccessfulPage("iuwnuiwenw");
-        //((ViewDecksPage)page).displayDecks("sell");
+        AbstractPage page = new IncreaseCardCountView();
         view.getFrame().setPage(page);
     }
 }

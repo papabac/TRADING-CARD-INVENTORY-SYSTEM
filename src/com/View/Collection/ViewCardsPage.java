@@ -13,16 +13,16 @@ public class ViewCardsPage extends AbstractPage {
     private ArrayList<Card> cards;
     private ArrayList<JLabel> cardNames;
 
-    public ViewCardsPage(/*ArrayList<Card> cards*/){
+    public ViewCardsPage(/*ArrayList<Card> cards*/ String pageTitle, String buttonText){
         this.cards = cards;
-        this.init();
-        displayCards(/*this.cards*/);
+        this.init(pageTitle ,buttonText);
+        displayCards(/*this.cards*/buttonText);
     }
 
-    public void init() {
+    public void init(String pageTitle, String buttonText) {
         // Set layout for content panel
         this.contentPanel.setLayout(new BorderLayout());
-        this.setPageTitle("View Card");
+        this.setPageTitle(pageTitle);
 
         // Create the panel that will hold cards
         viewCardPanel = new JPanel();
@@ -39,7 +39,7 @@ public class ViewCardsPage extends AbstractPage {
         this.contentPanel.add(scrollPanel, BorderLayout.CENTER);
     }
 
-    public void displayCards(/*ArrayList<Card> cards*/){
+    public void displayCards(/*ArrayList<Card> cards*/String buttonText){
         viewCardPanel.add(Box.createVerticalStrut(20));
         /*cardNames = new ArrayList<JLabel>();
 
@@ -59,7 +59,7 @@ public class ViewCardsPage extends AbstractPage {
             JLabel name = new JLabel("PIKACHU");
             name.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
             labelPanel.add(name, BorderLayout.WEST);
-            labelPanel.add(new RoundedButton("View", 10), BorderLayout.EAST);
+            labelPanel.add(new RoundedButton(buttonText, 10), BorderLayout.EAST);
             labelPanel.setBackground(Color.decode("#d1d1d1"));
 
             viewCardPanel.add(labelPanel);
