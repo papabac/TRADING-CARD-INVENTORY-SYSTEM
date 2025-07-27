@@ -9,29 +9,29 @@ import java.util.ArrayList;
 
 public class ViewCardsPage extends AbstractPage {
     private JScrollPane scrollPanel;
-    private JPanel viewCardPanel;
+    private JPanel viewPanel;
     private ArrayList<Card> cards;
     private ArrayList<JLabel> cardNames;
 
     public ViewCardsPage(/*ArrayList<Card> cards*/ String pageTitle, String buttonText){
         this.cards = cards;
-        this.init(pageTitle ,buttonText);
+        this.init(pageTitle);
         displayCards(/*this.cards*/buttonText);
     }
 
-    public void init(String pageTitle, String buttonText) {
+    public void init(String pageTitle) {
         // Set layout for content panel
         this.contentPanel.setLayout(new BorderLayout());
         this.setPageTitle(pageTitle);
 
         // Create the panel that will hold cards
-        viewCardPanel = new JPanel();
-        viewCardPanel.setLayout(new BoxLayout(viewCardPanel, BoxLayout.Y_AXIS));
-        viewCardPanel.setBorder(BorderFactory.createEmptyBorder(10,30,10,30));
-        contentPanel.add(viewCardPanel);
+        viewPanel = new JPanel();
+        viewPanel.setLayout(new BoxLayout(viewPanel, BoxLayout.Y_AXIS));
+        viewPanel.setBorder(BorderFactory.createEmptyBorder(10,30,10,30));
+        contentPanel.add(viewPanel);
 
-        // Create scroll pane with viewCardPanel as its view
-        scrollPanel = new JScrollPane(viewCardPanel);
+        // Create scroll pane with viewPanel as its view
+        scrollPanel = new JScrollPane(viewPanel);
         scrollPanel.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
         scrollPanel.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
 
@@ -40,7 +40,13 @@ public class ViewCardsPage extends AbstractPage {
     }
 
     public void displayCards(/*ArrayList<Card> cards*/String buttonText){
-        viewCardPanel.add(Box.createVerticalStrut(20));
+        for(Component c: viewPanel.getComponents()){
+            if(c instanceof JPanel || c instanceof Box.Filler){
+                viewPanel.remove(c);
+            }
+        }
+
+        viewPanel.add(Box.createVerticalStrut(20));
         /*cardNames = new ArrayList<JLabel>();
 
         for (int i = 0; i < cards.size(); i++){
@@ -48,7 +54,7 @@ public class ViewCardsPage extends AbstractPage {
         }
 
        for (int j = 0; j < cardNames.size(); j++){
-           viewCardPanel.add(cardNames.get(j));
+           viewPanel.add(cardNames.get(j));
         } */
 
         for (int j = 0; j < 20; j++){
@@ -62,8 +68,8 @@ public class ViewCardsPage extends AbstractPage {
             labelPanel.add(new RoundedButton(buttonText, 10), BorderLayout.EAST);
             labelPanel.setBackground(Color.decode("#d1d1d1"));
 
-            viewCardPanel.add(labelPanel);
-            viewCardPanel.add(Box.createVerticalStrut(15));
+            viewPanel.add(labelPanel);
+            viewPanel.add(Box.createVerticalStrut(15));
         }
     }
 }

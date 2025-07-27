@@ -13,7 +13,7 @@ public class Driver {
 
         //FOR TESTING UI:
 
-        AbstractPage page = new IncreaseCardCountView();
+        AbstractPage page = new ViewDeckCardsPage("lol");
         view.getFrame().setPage(page);
     }
 }
