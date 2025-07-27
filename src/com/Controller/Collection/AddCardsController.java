@@ -1,13 +1,13 @@
-package com.Controller;
+package com.Controller.Collection;
 
-import com.View.AddCardsPage;
-import com.View.CardAddedPage;
+import com.Controller.AbstractController;
+import com.Controller.MainController;
+import com.View.Collection.AddCardsPage;
 import com.View.MasterView;
 
 import java.awt.event.ActionEvent;
-import java.lang.foreign.AddressLayout;
 
-public class AddCardsController extends AbstractController{
+public class AddCardsController extends AbstractController {
     private AddCardsPage addCardsPage;
 
     public AddCardsController(MasterView view, MainController mainController){

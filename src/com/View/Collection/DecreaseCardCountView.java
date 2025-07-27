@@ -1,7 +1,4 @@
-package com.View;
-
-import javax.swing.*;
-import java.awt.*;
+package com.View.Collection;
 
 public class DecreaseCardCountView extends IncreaseCardCountView{
 

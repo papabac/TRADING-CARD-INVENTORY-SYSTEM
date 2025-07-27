@@ -1,6 +1,8 @@
-package com.Controller;
+package com.Controller.Deck;
 
-import com.View.ManageDecksPage;
+import com.Controller.AbstractController;
+import com.Controller.MainController;
+import com.View.Deck.ManageDecksPage;
 import com.View.MasterView;
 
 import java.awt.event.ActionEvent;

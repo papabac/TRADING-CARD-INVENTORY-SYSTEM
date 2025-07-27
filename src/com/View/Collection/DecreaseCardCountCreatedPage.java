@@ -1,4 +1,4 @@
-package com.View;
+package com.View.Collection;
 
 public class DecreaseCardCountCreatedPage extends CardAddedPage{
     public DecreaseCardCountCreatedPage(){

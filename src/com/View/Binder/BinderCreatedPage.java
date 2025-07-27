@@ -1,10 +1,13 @@
-package com.View;
+package com.View.Binder;
+
+import com.View.AbstractPage;
+import com.View.RoundedButton;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-public class BinderCreatedPage extends AbstractPage{
+public class BinderCreatedPage extends AbstractPage {
     JButton doneButton;
     JPanel buttonPanel;
 

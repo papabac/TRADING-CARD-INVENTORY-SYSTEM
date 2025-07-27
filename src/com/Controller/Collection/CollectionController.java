@@ -1,14 +1,17 @@
-package com.Controller;
+package com.Controller.Collection;
+import com.Controller.AbstractController;
+import com.Controller.MainController;
 import com.View.*;
+import com.View.Collection.ManageCardsPage;
 
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
-public class CollectionController extends AbstractController{
+public class CollectionController extends AbstractController {
     private ManageCardsPage manageCardsPage;
     private ArrayList<AbstractController> controllers;
 
-    public CollectionController(MasterView view ,MainController mainController){
+    public CollectionController(MasterView view , MainController mainController){
         super(view, mainController);
         this.manageCardsPage = new ManageCardsPage();
         this.manageCardsPage.setActionListener(this);

@@ -1,9 +1,11 @@
-package com.View;
+package com.View.Deck;
+
+import com.View.AbstractPage;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class CreateDeckPage extends AbstractPage{
+public class CreateDeckPage extends AbstractPage {
     private JPanel inputNamePanel,
                     typePanel;
     private JTextField inputNameField;

@@ -1,29 +1,32 @@
-package com.View;
+package com.View.Binder;
+
+import com.View.AbstractPage;
+import com.View.RoundedButton;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
-public class ManageDecksPage extends AbstractPage{
+public class ManageBindersPage extends AbstractPage {
     private ArrayList<RoundedButton> buttons;
 
-    public ManageDecksPage(){
+    public ManageBindersPage(){
         this.init();
     }
 
     public void init(){
         this.contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
-        this.setPageTitle("Manage Decks");
+        this.setPageTitle("Manage Binders");
         this.setButtons();
     }
 
     public void setButtons(){
         buttons = new ArrayList<>();
-        buttons.add(new RoundedButton("View Decks", 20));
-        buttons.add(new RoundedButton("Create Deck", 20));
-        buttons.add(new RoundedButton("Delete Deck", 20));
-        buttons.add(new RoundedButton("Sell Deck", 20));
+        buttons.add(new RoundedButton("View Binders", 20));
+        buttons.add(new RoundedButton("Create Binder", 20));
+        buttons.add(new RoundedButton("Delete Binder", 20));
+        buttons.add(new RoundedButton("Sell Binder", 20));
 
         Dimension buttonSize = new Dimension(200, 75);
         this.contentPanel.add(Box.createVerticalStrut(10));
