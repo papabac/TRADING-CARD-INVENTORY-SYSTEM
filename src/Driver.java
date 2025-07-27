@@ -13,7 +13,7 @@ public class Driver {
 
         //FOR TESTING UI:
 
-        AbstractPage page = new ViewSpecificCard();
+        AbstractPage page = new ViewCardOptionsPage("Remove");
         view.getFrame().setPage(page);
     }
 }

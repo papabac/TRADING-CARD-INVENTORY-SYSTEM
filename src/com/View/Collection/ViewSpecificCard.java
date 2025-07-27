@@ -5,22 +5,23 @@ import com.View.AbstractPage;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 
 public class ViewSpecificCard extends AbstractPage {
     private JPanel viewCardPanel;
+    private ArrayList <JLabel> detailLabels;
     private Card card;
 
     public ViewSpecificCard(/*Card card*/){
 
         this.init();
         displayCard(/*this.card*/);
-
     }
 
     public void init() {
         // Set layout for content panel
         this.contentPanel.setLayout(new BorderLayout());
-        this.setPageTitle("View Card");
+        this.setPageTitle("Card Details");
 
         // Create the panel that will hold cards
         viewCardPanel = new JPanel();
@@ -31,18 +32,19 @@ public class ViewSpecificCard extends AbstractPage {
     }
 
     public void displayCard(/*Card */){
+        this.detailLabels = new ArrayList<>();
 
-        viewCardPanel.add(Box.createVerticalStrut(20));
-        viewCardPanel.add(new JLabel("Name: ")); //name
-        viewCardPanel.add(Box.createVerticalStrut(20));
-        viewCardPanel.add(new JLabel("Rarity: ")); //name
-        viewCardPanel.add(Box.createVerticalStrut(20));
-        viewCardPanel.add(new JLabel("Variant: ")); //name
-        viewCardPanel.add(Box.createVerticalStrut(20));
-        viewCardPanel.add(new JLabel("Original Price: ")); //name
-        viewCardPanel.add(Box.createVerticalStrut(20));
-        viewCardPanel.add(new JLabel("Increased Price: "));//name
-        viewCardPanel.add(Box.createVerticalStrut(20));
-        viewCardPanel.add(new JLabel("Count: ")); //name
+        detailLabels.add(new JLabel("Name: "));
+        detailLabels.add(new JLabel("Rarity: "));
+        detailLabels.add(new JLabel("Variant: "));
+        detailLabels.add(new JLabel("Original Price: "));
+        detailLabels.add(new JLabel("Real Price: "));
+        detailLabels.add(new JLabel("Count: "));
+
+        for(JLabel label: detailLabels){
+            label.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
+            viewCardPanel.add(Box.createVerticalStrut(20));
+            viewCardPanel.add(label);
+        }
     }
 }

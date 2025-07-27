@@ -36,4 +36,8 @@ public abstract class AbstractPage extends JPanel {
         // Add content panel
         this.add(contentPanel);
     }
+
+    public void changePageTitle(String title){
+        pageTitle.setText(title);
+    }
 }
