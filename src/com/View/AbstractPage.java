@@ -31,7 +31,7 @@ public abstract class AbstractPage extends JPanel {
         // Add title at the top
         this.add(Box.createVerticalStrut(10));
         this.add(pageTitle);
-        this.add(Box.createVerticalStrut(20)); // Extra space after title
+        this.add(Box.createVerticalStrut(10)); // Extra space after title
 
         // Add content panel
         this.add(contentPanel);

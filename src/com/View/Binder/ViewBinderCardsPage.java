@@ -1,5 +1,6 @@
 package com.View.Binder;
 
+import com.Model.Binder;
 import com.Model.Card;
 import com.View.AbstractPage;
 import com.View.RoundedButton;
@@ -10,20 +11,44 @@ import java.util.ArrayList;
 
 public class ViewBinderCardsPage extends AbstractPage {
     private JScrollPane scrollPanel;
-    private JPanel viewPanel;
-    private ArrayList<Card> cards;
+    protected JPanel viewPanel;
+    private JPanel infoPanel;
+    protected JPanel btnOptionPanel;
+    protected JButton btnOption;
+    private Binder binder;
     private ArrayList<JLabel> cardNames;
 
-    public ViewBinderCardsPage(/*ArrayList<Card> cards*/ String pageTitle){
-        this.cards = cards;
-        this.init(pageTitle);
+    public ViewBinderCardsPage(/*Binder binder*/ String binderName){
+        this.binder = binder;
+        this.init(binderName, "Rares", 0); //test values
         displayCards(/*this.cards*/);
     }
 
-    public void init(String pageTitle) {
+    public void init(String binderName, String binderType, double price) {
         // Set layout for content panel
         this.contentPanel.setLayout(new BorderLayout());
-        this.setPageTitle(pageTitle + " Binder");
+        this.setPageTitle(binderName + " Binder");
+
+        // For Info
+        infoPanel = new JPanel(new BorderLayout());
+        infoPanel.setBorder(BorderFactory.createEmptyBorder(5,30,5,30));
+
+        // For Type
+        JLabel typeLabel = new JLabel("Type: " + binderType);
+        typeLabel.setFont(new Font("Verdana", Font.BOLD, 15));
+        JPanel typePanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        typePanel.add(typeLabel);
+        infoPanel.add(typeLabel, BorderLayout.WEST);
+
+        //place if statement for price when non-sellable
+        // For Price
+        JLabel priceLabel = new JLabel("Price: $" + price);
+        priceLabel.setFont(new Font("Verdana", Font.BOLD, 15));
+        JPanel pricePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        pricePanel.add(priceLabel);
+        infoPanel.add(pricePanel, BorderLayout.EAST);
+
+        contentPanel.add(infoPanel, BorderLayout.NORTH);
 
         // Create the panel that will hold cards
         viewPanel = new JPanel();
@@ -40,10 +65,12 @@ public class ViewBinderCardsPage extends AbstractPage {
         this.contentPanel.add(scrollPanel, BorderLayout.CENTER);
 
         // Add Card Button
-        JButton btnAddCard = new RoundedButton("Add Card", 10);
-        btnAddCard.setPreferredSize(new Dimension(50,30));
-        btnAddCard.setAlignmentX(JComponent.CENTER_ALIGNMENT);
-        this.add(btnAddCard);
+        btnOption = new RoundedButton("Add Card", 10);
+        btnOption.setFont(new Font("Arial", Font.BOLD, 15));
+
+        btnOptionPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        btnOptionPanel.add(btnOption);
+        this.contentPanel.add(btnOptionPanel, BorderLayout.SOUTH);
     }
 
     public void displayCards(/*ArrayList<Card> cards*/){
@@ -76,6 +103,7 @@ public class ViewBinderCardsPage extends AbstractPage {
 
             JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
+            // place if statement for trade button when binder is sellable
             JButton btnView = new RoundedButton("View", 10);
             JButton btnTrade = new RoundedButton("Trade", 10);
             JButton btnRemove = new RoundedButton("Remove", 10);

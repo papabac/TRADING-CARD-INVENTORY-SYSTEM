@@ -13,7 +13,7 @@ public class Driver {
 
         //FOR TESTING UI:
 
-        AbstractPage page = new ViewCardOptionsPage("Remove");
+        AbstractPage page = new SellBinderPage("Sigma");
         view.getFrame().setPage(page);
     }
 }
