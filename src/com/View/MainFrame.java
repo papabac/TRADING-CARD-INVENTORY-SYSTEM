@@ -6,11 +6,14 @@ public class MainFrame extends JFrame{
     private JPanel panelNorth;
     private JPanel panelSouth;
     private JLabel appTitle;
+    private JLabel moneyTitle;
+
 
     public MainFrame(){
         super("Card Manager");
 
         init();
+        totalMoney();
 
         setVisible(true);
         setResizable(false);
@@ -54,5 +57,19 @@ public class MainFrame extends JFrame{
         this.getContentPane().add(panel);
         this.revalidate();
         this.repaint();
+    }
+
+    public void totalMoney(){
+
+        moneyTitle = new JLabel("Total Money Amount: $ 0.00");
+        moneyTitle.setForeground(Color.WHITE);
+        moneyTitle.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
+        panelSouth.add(moneyTitle);
+
+
+    }
+
+    public void updateMoney(double money){
+        moneyTitle.setText("Total Money Amount: $ " + money);
     }
 }
