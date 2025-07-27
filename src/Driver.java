@@ -13,7 +13,7 @@ public class Driver {
 
         //FOR TESTING UI:
 
-        AbstractPage page = new ViewDecksPage("wjic");
+        AbstractPage page = new SuccessfulPage("iuwnuiwenw");
         //((ViewDecksPage)page).displayDecks("sell");
         view.getFrame().setPage(page);
     }
