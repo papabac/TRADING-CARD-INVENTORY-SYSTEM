@@ -25,9 +25,9 @@ public class ViewSpecificCard extends AbstractPage {
         // Create the panel that will hold cards
         viewCardPanel = new JPanel();
         viewCardPanel.setLayout(new BoxLayout(viewCardPanel, BoxLayout.Y_AXIS));
-        contentPanel.add(viewCardPanel);
+        viewCardPanel.setBorder(BorderFactory.createEmptyBorder(20,20,20,20));
         viewCardPanel.setAlignmentX(CENTER_ALIGNMENT);
-
+        contentPanel.add(viewCardPanel);
     }
 
     public void displayCard(/*Card */){
@@ -44,8 +44,5 @@ public class ViewSpecificCard extends AbstractPage {
         viewCardPanel.add(new JLabel("Increased Price: "));//name
         viewCardPanel.add(Box.createVerticalStrut(20));
         viewCardPanel.add(new JLabel("Count: ")); //name
-
-
-
     }
 }

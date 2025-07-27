@@ -13,7 +13,7 @@ public class Driver {
 
         //FOR TESTING UI:
 
-        AbstractPage page = new ViewBinderCardsPage("lol");
+        AbstractPage page = new ViewSpecificCard();
         view.getFrame().setPage(page);
     }
 }
