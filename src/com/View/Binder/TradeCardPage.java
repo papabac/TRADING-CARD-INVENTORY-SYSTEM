@@ -1,9 +1,11 @@
-package com.View;
+package com.View.Binder;
+
+import com.View.AbstractPage;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class TradeCardPage extends AbstractPage{
+public class TradeCardPage extends AbstractPage {
     protected JPanel viewTradePanel;
     protected JPanel enterPanel;
     protected JTextField inputCard;

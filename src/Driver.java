@@ -1,6 +1,6 @@
 import com.Model.MainMenu;
 import com.View.*;
-import com.View.Collection.ViewCardsPage;
+import com.View.Binder.TradeCardPage;
 
 public class Driver {
     public static void main(String[] args) {
