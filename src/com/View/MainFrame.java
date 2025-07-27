@@ -1,5 +1,6 @@
 package com.View;
 import javax.swing.*;
+import javax.swing.plaf.BorderUIResource;
 import java.awt.*;
 
 public class MainFrame extends JFrame{
@@ -14,6 +15,7 @@ public class MainFrame extends JFrame{
 
         init();
         totalMoney();
+        createBackButton();
 
         setVisible(true);
         setResizable(false);
@@ -42,7 +44,7 @@ public class MainFrame extends JFrame{
 
         //SOUTH PANEL
         panelSouth = new JPanel();
-        panelSouth.setLayout(new FlowLayout());
+        panelSouth.setLayout(new BorderLayout());
         panelSouth.setBackground(Color.decode("#6ba6b3"));
         panelSouth.setPreferredSize(new Dimension(0, 60));
 
@@ -63,13 +65,28 @@ public class MainFrame extends JFrame{
 
         moneyTitle = new JLabel("Total Money Amount: $ 0.00");
         moneyTitle.setForeground(Color.WHITE);
-        moneyTitle.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
-        panelSouth.add(moneyTitle);
+        moneyTitle.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
+
+        JPanel moneyPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        moneyPanel.setBackground(Color.decode("#6ba6b3"));
+        moneyPanel.add(moneyTitle);
+
+        panelSouth.add(moneyPanel,BorderLayout.EAST);
 
 
     }
 
     public void updateMoney(double money){
-        moneyTitle.setText("Total Money Amount: $ " + money);
+        moneyTitle.setText("Total Money Amount: $ " + String.format("%.2f", money));
+    }
+
+    public void createBackButton(){
+        RoundedButton backButton = new RoundedButton("Back", 10);
+
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        buttonPanel.setBackground(Color.decode("#6ba6b3"));
+        buttonPanel.add(backButton);
+
+        panelSouth.add(buttonPanel, BorderLayout.WEST);
     }
 }
