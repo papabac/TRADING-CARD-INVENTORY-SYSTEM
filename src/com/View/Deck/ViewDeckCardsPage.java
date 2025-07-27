@@ -41,7 +41,6 @@ public class ViewDeckCardsPage extends AbstractPage {
 
         // Add Card Button
         JButton btnAddCard = new RoundedButton("Add Card", 10);
-        btnAddCard.setBackground(Color.decode("#e9a07c"));
         btnAddCard.setPreferredSize(new Dimension(50,30));
         btnAddCard.setAlignmentX(JComponent.CENTER_ALIGNMENT);
         this.add(btnAddCard);
@@ -79,9 +78,6 @@ public class ViewDeckCardsPage extends AbstractPage {
 
             JButton btnView = new RoundedButton("View", 10);
             JButton btnRemove = new RoundedButton("Remove", 10);
-
-            btnView.setBackground(Color.decode("#e9a07c"));
-            btnRemove.setBackground(Color.decode("#e9a07c"));
 
             buttonPanel.add(btnView);
             buttonPanel.add(btnRemove);
