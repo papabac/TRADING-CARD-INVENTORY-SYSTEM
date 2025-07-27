@@ -5,7 +5,7 @@ import com.View.RoundedButton;
 import javax.swing.*;
 import java.awt.*;
 
-public class ViewCardOptionsPage extends ViewSpecificCard{
+public class ViewCardOptionsPage extends ViewCardDetails {
     JButton btnOption;
     JButton btnCancel;
     JPanel buttonPanel;

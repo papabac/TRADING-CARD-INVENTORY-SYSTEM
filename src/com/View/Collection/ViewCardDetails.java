@@ -7,12 +7,12 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class ViewSpecificCard extends AbstractPage {
+public class ViewCardDetails extends AbstractPage {
     private JPanel viewCardPanel;
     private ArrayList <JLabel> detailLabels;
     private Card card;
 
-    public ViewSpecificCard(/*Card card*/){
+    public ViewCardDetails(/*Card card*/){
 
         this.init();
         displayCard(/*this.card*/);

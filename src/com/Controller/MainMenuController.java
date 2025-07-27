@@ -23,6 +23,8 @@ public class MainMenuController extends AbstractController {
             case "Add Card" -> {
                 System.out.println("Add Card executed");
                 this.masterController.getController("AddCardController").goToPage();
+
+                //Adds Manage Cards Menu Option after adding card
                 if(mainMenu.getNumOptions() < 4){
                     mainMenu.addManageCardsOption();
                     mainMenuPage.setButtons(mainMenu.getOptions());
