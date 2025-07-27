@@ -24,7 +24,6 @@ public abstract class AbstractPage extends JPanel {
         if (pageTitle != null) {
             this.remove(pageTitle);
         }
-
         pageTitle = new JLabel(title);
         pageTitle.setAlignmentX(JComponent.CENTER_ALIGNMENT);
         pageTitle.setFont(new Font("Verdana", Font.BOLD, 27));
@@ -36,8 +35,5 @@ public abstract class AbstractPage extends JPanel {
 
         // Add content panel
         this.add(contentPanel);
-
-
-
     }
 }

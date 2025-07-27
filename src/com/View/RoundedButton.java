@@ -12,6 +12,7 @@ public class RoundedButton extends JButton{
         setOpaque(false); // Needed for transparency
         setFocusPainted(false);
         setContentAreaFilled(false); // Prevent default filling
+        setBackground(Color.decode("#e9a07c"));
     }
 
     @Override
