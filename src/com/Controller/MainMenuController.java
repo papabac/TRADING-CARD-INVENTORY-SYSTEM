@@ -1,32 +1,20 @@
 package com.Controller;
-import com.Controller.Binder.BinderController;
-import com.Controller.Collection.CollectionController;
-import com.Controller.Deck.DeckController;
+import com.Model.CardSystem;
 import com.Model.MainMenu;
 import com.View.*;
 
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
 
-public class MainController implements ActionListener {
-    private MasterView view;
+public class MainMenuController extends AbstractController {
     private MainMenuPage mainMenuPage;
     private MainMenu mainMenu;
-    private ArrayList<AbstractController> controllers;
 
-    public MainController(MasterView view, MainMenu menu){
-        this.view = view;
-        this.mainMenu = menu;
+    public MainMenuController(CardSystem masterModel, MasterView masterView, MasterController masterController){
+        super(masterModel, masterView, masterController);
+        this.mainMenu = masterModel.getMainMenu();
         this.mainMenuPage = new MainMenuPage(mainMenu.getOptions());
 
-        this.controllers = new ArrayList<>();
-        this.controllers.add(new CollectionController(view, this));
-        this.controllers.add(new BinderController(view, this));
-        this.controllers.add(new DeckController(view, this));
-
         mainMenuPage.setActionListener(this);
-        this.goTo();
     }
 
     @Override
@@ -34,7 +22,7 @@ public class MainController implements ActionListener {
         switch (e.getActionCommand()) {
             case "Add Card" -> {
                 System.out.println("Add Card executed");
-                this.getController("CollectionController").getController("AddCardsController").goTo();
+                this.masterController.getController("AddCardController").goToPage();
                 if(mainMenu.getNumOptions() < 4){
                     mainMenu.addManageCardsOption();
                     mainMenuPage.setButtons(mainMenu.getOptions());
@@ -45,43 +33,42 @@ public class MainController implements ActionListener {
             }
             case "Manage Cards" -> {
                 System.out.println("Manage Cards executed");
-                this.getController("CollectionController").goTo();
+                this.masterController.getController("CollectionController").goToPage();
             }
 
             case "Create Binder" -> {
                 System.out.println("Create Binder executed");
+                //this.masterController.getController("   ").goToPage();
                 mainMenu.changeBinderOption();
                 mainMenuPage.changeBinderOption();
             }
             case "Manage Binders" -> {
                 System.out.println("Manage Binders executed");
-                getController("BinderController").goTo();
+                this.masterController.getController("BinderController").goToPage();
                 mainMenu.changeBinderOption();
                 mainMenuPage.changeBinderOption();
             }
             case "Create Deck" -> {
                 System.out.println("Create Deck executed");
+                //this.masterController.getController("   ").goToPage();
                 mainMenu.changeDeckOption();
                 mainMenuPage.changeDeckOption();
             }
             case "Manage Decks" -> {
                 System.out.println("Manage Decks executed");
-                getController("DeckController").goTo();
+                this.masterController.getController("DeckController").goToPage();
                 mainMenu.changeDeckOption();
                 mainMenuPage.changeDeckOption();
             }
         }
     }
 
-    public AbstractController getController(String name){
-        for(AbstractController c: controllers){
-            if(c.getControllerName().equalsIgnoreCase(name))
-                return c;
-        }
-        return null;
+    @Override
+    public String getControllerName() {
+        return "MainMenuController";
     }
 
-    public void goTo() {
-        view.getFrame().setPage(mainMenuPage);
+    public void goToPage() {
+        masterView.getFrame().setPage(mainMenuPage);
     }
 }

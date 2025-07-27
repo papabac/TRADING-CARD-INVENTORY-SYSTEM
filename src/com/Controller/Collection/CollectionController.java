@@ -1,6 +1,8 @@
 package com.Controller.Collection;
 import com.Controller.AbstractController;
-import com.Controller.MainController;
+import com.Controller.MainMenuController;
+import com.Controller.MasterController;
+import com.Model.CardSystem;
 import com.View.*;
 import com.View.Collection.ManageCardsPage;
 
@@ -9,23 +11,11 @@ import java.util.ArrayList;
 
 public class CollectionController extends AbstractController {
     private ManageCardsPage manageCardsPage;
-    private ArrayList<AbstractController> controllers;
 
-    public CollectionController(MasterView view , MainController mainController){
-        super(view, mainController);
+    public CollectionController(CardSystem masterModel, MasterView masterView, MasterController masterController){
+        super(masterModel, masterView, masterController);
         this.manageCardsPage = new ManageCardsPage();
         this.manageCardsPage.setActionListener(this);
-        this.controllers = new ArrayList<>();
-        this.controllers.add(new AddCardsController(view, mainController));
-    }
-
-    @Override
-    public AbstractController getController(String name){
-        for(AbstractController c: controllers){
-            if(c.getControllerName().equalsIgnoreCase(name))
-                return c;
-        }
-        return null;
     }
 
     @Override
@@ -53,7 +43,7 @@ public class CollectionController extends AbstractController {
     }
 
     @Override
-    public void goTo() {
-        view.getFrame().setPage(manageCardsPage);
+    public void goToPage() {
+        masterView.getFrame().setPage(manageCardsPage);
     }
 }

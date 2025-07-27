@@ -1,7 +1,9 @@
 package com.Controller.Deck;
 
 import com.Controller.AbstractController;
-import com.Controller.MainController;
+import com.Controller.MainMenuController;
+import com.Controller.MasterController;
+import com.Model.CardSystem;
 import com.View.Deck.ManageDecksPage;
 import com.View.MasterView;
 
@@ -10,36 +12,11 @@ import java.util.ArrayList;
 
 public class DeckController extends AbstractController {
     private ManageDecksPage manageDecksPage;
-    private ArrayList<AbstractController> controllers;
 
-    public DeckController(MasterView view , MainController mainController){
-        super(view, mainController);
+    public DeckController(CardSystem masterModel, MasterView masterView, MasterController masterController){
+        super(masterModel, masterView, masterController);
         this.manageDecksPage = new ManageDecksPage();
         this.manageDecksPage.setActionListener(this);
-        this.controllers = new ArrayList<>();
-        //this.controllers.add(new ViewDecksController(view, mainController));
-        //this.controllers.add(new CreateDeckController(view, mainController));
-        //this.controllers.add(new DeleteDeckController(view, mainController));
-        //this.controllers.add(new SellDeckController(view, mainController));
-    }
-
-    @Override
-    public String getControllerName() {
-        return "DeckController";
-    }
-
-    @Override
-    public void goTo() {
-        view.getFrame().setPage(manageDecksPage);
-    }
-
-    @Override
-    public AbstractController getController(String name){
-        for(AbstractController c: controllers){
-            if(c.getControllerName().equalsIgnoreCase(name))
-                return c;
-        }
-        return null;
     }
 
     @Override
@@ -59,5 +36,15 @@ public class DeckController extends AbstractController {
                 System.out.println("Sell Deck executed");
             }
         }
+    }
+
+    @Override
+    public String getControllerName() {
+        return "DeckController";
+    }
+
+    @Override
+    public void goToPage() {
+        masterView.getFrame().setPage(manageDecksPage);
     }
 }

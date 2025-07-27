@@ -1,7 +1,9 @@
 package com.Controller.Binder;
 
 import com.Controller.AbstractController;
-import com.Controller.MainController;
+import com.Controller.MainMenuController;
+import com.Controller.MasterController;
+import com.Model.CardSystem;
 import com.View.*;
 import com.View.Binder.ManageBindersPage;
 
@@ -10,35 +12,11 @@ import java.util.ArrayList;
 
 public class BinderController extends AbstractController {
     private ManageBindersPage manageBindersPage;
-    private ArrayList<AbstractController> controllers;
 
-    public BinderController(MasterView view , MainController mainController){
-        super(view, mainController);
+    public BinderController(CardSystem model, MasterView view, MasterController masterController){
+        super(model, view, masterController);
         this.manageBindersPage = new ManageBindersPage();
         this.manageBindersPage.setActionListener(this);
-        this.controllers = new ArrayList<>();
-        //this.controllers.add(new ViewBindersController(view, mainController));
-        //this.controllers.add(new CreateBinderController(view, mainController));
-        //this.controllers.add(new DeleteBinderController(view, mainController));
-        //this.controllers.add(new SellBinderController(view, mainController));
-    }
-
-    @Override
-    public String getControllerName() {
-        return "BinderController";
-    }
-
-    @Override
-    public void goTo() {
-        view.getFrame().setPage(manageBindersPage);
-    }
-
-    public AbstractController getController(String name){
-        for(AbstractController c: controllers){
-            if(c.getControllerName().equalsIgnoreCase(name))
-                return c;
-        }
-        return null;
     }
 
     @Override
@@ -58,5 +36,15 @@ public class BinderController extends AbstractController {
                 System.out.println("Sell Binder executed");
             }
         }
+    }
+
+    @Override
+    public String getControllerName() {
+        return "BinderController";
+    }
+
+    @Override
+    public void goToPage() {
+        masterView.getFrame().setPage(manageBindersPage);
     }
 }
