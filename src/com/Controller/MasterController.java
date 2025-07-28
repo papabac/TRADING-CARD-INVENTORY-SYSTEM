@@ -27,7 +27,7 @@ public class MasterController {
         //Binder related controllers
         controllers.add(new BinderController(masterModel, masterView, this));
         controllers.add(new CreateBinderController(masterModel, masterView, this));
-        controllers.add(new ViewBindersController(masterModel, masterView, this));
+        controllers.add(new ViewBinderCardsController(masterModel, masterView, this));
 
         //Deck related controllers
         controllers.add(new DeckController(masterModel, masterView, this));

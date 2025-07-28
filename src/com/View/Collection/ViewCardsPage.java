@@ -16,9 +16,8 @@ import java.util.ArrayList;
 public class ViewCardsPage extends AbstractPage {
     private JScrollPane scrollPanel;
     private JPanel viewPanel;
-    private ArrayList<Card> cards;
-    private ArrayList<JLabel> cardNames;
     private JPanel labelPanel;
+    private ArrayList<JLabel> cardNames;
     private ActionListener viewActionListener;
 
     /**
@@ -66,7 +65,7 @@ public class ViewCardsPage extends AbstractPage {
         }
 
         viewPanel.add(Box.createVerticalStrut(20));
-        cardNames = new ArrayList<JLabel>();
+        cardNames = new ArrayList<>();
 
         for (int i = 0; i < cards.size(); i++){
             cardNames.add(new JLabel(cards.get(i).getName()));
@@ -98,7 +97,6 @@ public class ViewCardsPage extends AbstractPage {
            viewPanel.add(labelPanel);
            viewPanel.add(Box.createVerticalStrut(15));
         }
-
     }
 
     /**
@@ -108,5 +106,4 @@ public class ViewCardsPage extends AbstractPage {
     public void setViewActionListener(ActionListener listener) {
         this.viewActionListener = listener;
     }
-
 }

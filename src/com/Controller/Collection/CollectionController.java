@@ -43,7 +43,6 @@ public class CollectionController extends AbstractController {
                     }
                 });
                 masterView.getFrame().setPage(viewCardsPage);
-                System.out.println("View Cards executed");
             }
             case "Increase Card Count" -> {
                 viewCardsPage = new ViewCardsPage("Increase Card Count");
@@ -79,7 +78,6 @@ public class CollectionController extends AbstractController {
                         });
                     }
                 });
-                System.out.println("Increase Card Count executed");
             }
 
             case "Decrease Card Count" -> {
@@ -116,7 +114,6 @@ public class CollectionController extends AbstractController {
                         });
                     }
                 });
-                System.out.println("Decrease Card Count executed");
             }
             case "Sell Card" -> {
                 System.out.println("Sell Card executed");
