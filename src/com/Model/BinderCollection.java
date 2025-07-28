@@ -42,6 +42,15 @@ public class BinderCollection {
     }
 
     /**
+     * Adds a binder to the collection.
+     * @param binder
+     */
+    public void addBinder(Binder binder){
+        this.binders.add(binder);
+        numBinders++;
+    }
+
+    /**
      * Deletes an entire binder and transfers its cards back to the collection.
      * @param binderIndex the index of the binder to be deleted
      * @param collection the collection where the cards in the binder will be transferred

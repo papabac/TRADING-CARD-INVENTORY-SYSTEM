@@ -44,9 +44,11 @@ public class MainMenuController extends AbstractController {
 
             case "Create Binder" -> {
                 System.out.println("Create Binder executed");
-                //this.masterController.getController("   ").goToPage();
-                mainMenu.changeBinderOption();
-                mainMenuPage.changeBinderOption();
+                this.masterController.getController("CreateBinderController").goToPage();
+                if(masterModel.getBinderCollection().getNumBinders() > 0){
+                    mainMenu.changeBinderOption();
+                    mainMenuPage.changeBinderOption();
+                }
             }
             case "Manage Binders" -> {
                 System.out.println("Manage Binders executed");

@@ -1,6 +1,7 @@
 package com.Controller;
 
 import com.Controller.Binder.BinderController;
+import com.Controller.Binder.CreateBinderController;
 import com.Controller.Collection.AddCardController;
 import com.Controller.Collection.CollectionController;
 import com.Controller.Deck.DeckController;
@@ -27,6 +28,7 @@ public class MasterController {
 
         //Binder related controllers
         controllers.add(new BinderController(masterModel, masterView, this));
+        controllers.add(new CreateBinderController(masterModel, masterView, this));
 
         //Deck related controllers
         controllers.add(new DeckController(masterModel, masterView, this));

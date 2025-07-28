@@ -1,9 +1,11 @@
 package com.View.Binder;
 
 import com.View.AbstractPage;
+import com.View.RoundedButton;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class CreateBinderPage extends AbstractPage {
     private JPanel inputNamePanel,
@@ -15,6 +17,7 @@ public class CreateBinderPage extends AbstractPage {
     private JLabel enterType;
     private ButtonGroup sellableButtonGroup;
     private ButtonGroup typeButtonGroup ;
+    private JButton enterButton;
 
     public CreateBinderPage(){
         inputNameField = new JTextField(10);
@@ -54,7 +57,9 @@ public class CreateBinderPage extends AbstractPage {
         sellablePanel.setAlignmentX(CENTER_ALIGNMENT);
 
         JRadioButton btnYes = new JRadioButton("Yes");
+        btnYes.setActionCommand("1");
         JRadioButton btnNo = new JRadioButton("No");
+        btnNo.setActionCommand("0");
 
         Font radioFont = new Font("Comic Sans MS", Font.PLAIN, 14);
         btnYes.setFont(radioFont);
@@ -81,10 +86,15 @@ public class CreateBinderPage extends AbstractPage {
         typePanel.setAlignmentX(CENTER_ALIGNMENT);
 
         JRadioButton btnNonCurated = new JRadioButton("Non-Curated");
+        btnNonCurated.setActionCommand("1");
         JRadioButton btnCollector = new JRadioButton("Collector");
+        btnCollector.setActionCommand("2");
         JRadioButton btnPauper = new JRadioButton("Pauper");
+        btnPauper.setActionCommand("3");
         JRadioButton btnRares = new JRadioButton("Rares");
+        btnRares.setActionCommand("4");
         JRadioButton btnLuxury = new JRadioButton("Luxury");
+        btnLuxury.setActionCommand("5");
 
         Font radioFont = new Font("Comic Sans MS", Font.PLAIN, 14);
         btnNonCurated.setFont(radioFont);
@@ -116,12 +126,32 @@ public class CreateBinderPage extends AbstractPage {
 
     public void createEnterButton(){
         Dimension buttonSize = new Dimension(100, 50);
-        JButton enterButton = new JButton("Done");
+        enterButton = new RoundedButton("Enter", 10);
         enterButton.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
         enterButton.setMaximumSize(buttonSize);
         enterButton.setAlignmentX(JComponent.CENTER_ALIGNMENT);
         enterButton.setBackground(Color.decode("#e9a07c"));
 
         this.add(enterButton, BorderLayout.SOUTH);
+    }
+
+    public void setActionListener(ActionListener listener){
+        this.enterButton.addActionListener(listener);
+    }
+
+    public String getBinderName(){
+        return inputNameField.getText();
+    }
+
+    public int getBinderSellable(){
+        if(sellableButtonGroup.getSelection() != null){
+            return Integer.parseInt(sellableButtonGroup.getSelection().getActionCommand());
+        } else return -1;
+    }
+
+    public int getBinderType(){
+        if(typeButtonGroup.getSelection() != null){
+            return Integer.parseInt(typeButtonGroup.getSelection().getActionCommand());
+        } else return -1;
     }
 }

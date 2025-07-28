@@ -19,7 +19,7 @@ public class SuccessfulPage extends AbstractPage {
         this.contentPanel.add(buttonPanel);
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setPageTitle(pageTitle);
-        this.doneButton = new RoundedButton("Proceed!", 10);
+        this.doneButton = new RoundedButton("Proceed", 10);
         this.buttonPanel.add(doneButton);
     }
 
