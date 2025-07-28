@@ -1,4 +1,6 @@
 package com.View;
+import com.Model.Seller;
+
 import javax.swing.*;
 import javax.swing.plaf.BorderUIResource;
 import java.awt.*;
@@ -89,7 +91,7 @@ public class MainFrame extends JFrame{
      * the bottom right of the screen.
      */
     public void initTotalMoney(){
-        moneyTitle = new JLabel("Total Money Amount: $ 0.00");
+        moneyTitle = new JLabel("Total Money Amount: $ " + Seller.getTotalMoney());
         moneyTitle.setForeground(Color.WHITE);
         moneyTitle.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
 
@@ -104,8 +106,8 @@ public class MainFrame extends JFrame{
      * Updates the displayed amount of money.
      * @param money The amount of money the user has
      */
-    public void updateMoney(double money){
-        moneyTitle.setText("Total Money Amount: $ " + String.format("%.2f", money));
+    public void updateMoney(){
+        moneyTitle.setText("Total Money Amount: $ " + String.format("%.2f", Seller.getTotalMoney()));
     }
 
     /**

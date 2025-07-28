@@ -4,6 +4,7 @@ import com.Controller.MainMenuController;
 import com.Controller.MasterController;
 import com.Model.Card;
 import com.Model.CardSystem;
+import com.Model.Seller;
 import com.View.*;
 import com.View.Collection.*;
 
@@ -18,6 +19,7 @@ public class CollectionController extends AbstractController {
     private ManageCardsPage manageCardsPage;
     private ViewCardsPage viewCardsPage;
     private ViewCardDetails viewCardDetails;
+    private ViewCardOptionsPage viewCardOptionsPage;
     private IncreaseCardCountView increaseCardCountView;
     private DecreaseCardCountView decreaseCardCountView;
     private SuccessfulPage successfulPage;
@@ -117,6 +119,34 @@ public class CollectionController extends AbstractController {
                 System.out.println("Decrease Card Count executed");
             }
             case "Sell Card" -> {
+                viewCardsPage = new ViewCardsPage(masterModel.getCardCollection().getCards(), "View Cards",  "Sell");
+                masterView.getFrame().setPage(viewCardsPage);
+                viewCardsPage.setViewActionListener(v ->{
+                    if (v.getSource() instanceof Card) {
+                        Card selectedCard = (Card) v.getSource();
+                        viewCardOptionsPage = new ViewCardOptionsPage("Sell");
+                        viewCardOptionsPage.displayCard(selectedCard);
+                        masterView.getFrame().setPage(viewCardOptionsPage);
+                        viewCardOptionsPage.setOptionActionListener(z ->{
+                            if (Objects.equals(z.getActionCommand(), "Sell")){
+                                masterModel.getCardCollection().removeCard(selectedCard.getName());
+                                successfulPage = new SuccessfulPage("Card sold successfully");
+                                masterView.getFrame().setPage(successfulPage);
+                                Seller.sellCard(selectedCard);
+                                masterView.getFrame().updateMoney();
+                                successfulPage.setActionListener(d -> {
+                                    if ("Proceed".equals(d.getActionCommand())) {
+                                        masterController.getController("MainMenuController").goToPage();
+                                    }
+                                });
+                            }
+
+                            else if (Objects.equals(z.getActionCommand(), "Cancel")){
+                                masterController.getController("MainMenuController").goToPage();
+                            }
+                        });
+                    }
+                });
                 System.out.println("Sell Card executed");
             }
         }

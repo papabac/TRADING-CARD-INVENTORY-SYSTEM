@@ -7,18 +7,18 @@ public class Seller {
         totalMoney = 0;
     }
 
-    public void sellCard(Card card){
+    public static void sellCard(Card card){
 
         totalMoney += card.getIncValue();
 
     }
 
-    public void sellBinder(SellableBinder sellableBinder){
+    public static void sellBinder(SellableBinder sellableBinder){
 
         totalMoney += sellableBinder.getPrice();
     }
 
-    public void sellDeck(SellableDeck sellableDeck){
+    public static void sellDeck(SellableDeck sellableDeck){
 
         totalMoney += sellableDeck.getPrice();
 
