@@ -104,7 +104,6 @@ public class MainFrame extends JFrame{
 
     /**
      * Updates the displayed amount of money.
-     * @param money The amount of money the user has
      */
     public void updateMoney(){
         moneyTitle.setText("Total Money Amount: $ " + String.format("%.2f", Seller.getTotalMoney()));
