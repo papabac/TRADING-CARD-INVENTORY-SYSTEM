@@ -2,15 +2,23 @@ package com.Controller.Collection;
 import com.Controller.AbstractController;
 import com.Controller.MainMenuController;
 import com.Controller.MasterController;
+import com.Model.Card;
 import com.Model.CardSystem;
 import com.View.*;
 import com.View.Collection.ManageCardsPage;
+import com.View.Collection.ViewCardDetails;
+import com.View.Collection.ViewCardsPage;
 
+import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class CollectionController extends AbstractController {
     private ManageCardsPage manageCardsPage;
+    private ViewCardsPage viewCardsPage;
+    private ViewCardDetails viewCardDetails;
 
     public CollectionController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
@@ -22,6 +30,16 @@ public class CollectionController extends AbstractController {
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
             case "View Cards" -> {
+                viewCardsPage = new ViewCardsPage(masterModel.getCardCollection().getCards(), "View Cards",  "View");
+                viewCardsPage.setViewActionListener(v ->{
+                    if (v.getSource() instanceof Card) {
+                        Card selectedCard = (Card) v.getSource();
+                        viewCardDetails = new ViewCardDetails();
+                        viewCardDetails.displayCard(selectedCard);
+                        masterView.getFrame().setPage(viewCardDetails);
+                    }
+                });
+                masterView.getFrame().setPage(viewCardsPage);
                 System.out.println("View Cards executed");
             }
             case "Increase Card Count" -> {

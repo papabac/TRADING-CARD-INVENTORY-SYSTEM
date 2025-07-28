@@ -5,6 +5,8 @@ import com.View.RoundedButton;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class ViewCardsPage extends AbstractPage {
@@ -12,11 +14,14 @@ public class ViewCardsPage extends AbstractPage {
     private JPanel viewPanel;
     private ArrayList<Card> cards;
     private ArrayList<JLabel> cardNames;
+    private JPanel labelPanel;
+    private ActionListener viewActionListener;
 
-    public ViewCardsPage(/*ArrayList<Card> cards*/ String pageTitle, String buttonText){
+
+    public ViewCardsPage(ArrayList<Card> cards, String pageTitle, String buttonText){
         this.cards = cards;
         this.init(pageTitle);
-        displayCards(/*this.cards*/buttonText);
+        displayCards(this.cards, buttonText);
     }
 
     public void init(String pageTitle) {
@@ -39,7 +44,7 @@ public class ViewCardsPage extends AbstractPage {
         this.contentPanel.add(scrollPanel, BorderLayout.CENTER);
     }
 
-    public void displayCards(/*ArrayList<Card> cards*/String buttonText){
+    public void displayCards(ArrayList<Card> cards, String buttonText){
         for(Component c: viewPanel.getComponents()){
             if(c instanceof JPanel || c instanceof Box.Filler){
                 viewPanel.remove(c);
@@ -47,29 +52,43 @@ public class ViewCardsPage extends AbstractPage {
         }
 
         viewPanel.add(Box.createVerticalStrut(20));
-        /*cardNames = new ArrayList<JLabel>();
+        cardNames = new ArrayList<JLabel>();
 
         for (int i = 0; i < cards.size(); i++){
             cardNames.add(new JLabel(cards.get(i).getName()));
         }
 
        for (int j = 0; j < cardNames.size(); j++){
-           viewPanel.add(cardNames.get(j));
-        } */
+           labelPanel = new JPanel(new BorderLayout());
+           labelPanel.setPreferredSize(new Dimension(300, 50));
+           labelPanel.setMaximumSize(new Dimension(500, 50));
+           labelPanel.setBorder(BorderFactory.createEmptyBorder(5,10,5,10));
+           cardNames.get(j).setFont(new Font("Comic Sans MS", Font.BOLD, 20));
 
-        for (int j = 0; j < 20; j++){
-            JPanel labelPanel = new JPanel(new BorderLayout());
-            labelPanel.setPreferredSize(new Dimension(300, 50));
-            labelPanel.setBorder(BorderFactory.createEmptyBorder(5,10,5,10));
+           JButton viewButton = new RoundedButton(buttonText, 10);
+           Card currentCard = cards.get(j);
 
-            JLabel name = new JLabel("PIKACHU");
-            name.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
-            labelPanel.add(name, BorderLayout.WEST);
-            labelPanel.add(new RoundedButton(buttonText, 10), BorderLayout.EAST);
-            labelPanel.setBackground(Color.decode("#d1d1d1"));
+           viewButton.addActionListener(e -> {
+               if (viewActionListener != null) {
+                   viewActionListener.actionPerformed(
+                           new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, "View")
+                   );
+               }
+           });
 
-            viewPanel.add(labelPanel);
-            viewPanel.add(Box.createVerticalStrut(15));
+           labelPanel.add(cardNames.get(j), BorderLayout.WEST);
+           labelPanel.add(viewButton, BorderLayout.EAST);
+           labelPanel.setBackground(Color.decode("#d1d1d1"));
+
+
+           viewPanel.add(labelPanel);
+           viewPanel.add(Box.createVerticalStrut(15));
         }
+
     }
+
+    public void setViewActionListener(ActionListener listener) {
+        this.viewActionListener = listener;
+    }
+
 }

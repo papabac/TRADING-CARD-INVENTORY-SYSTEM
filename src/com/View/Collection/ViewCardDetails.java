@@ -12,10 +12,10 @@ public class ViewCardDetails extends AbstractPage {
     private ArrayList <JLabel> detailLabels;
     private Card card;
 
-    public ViewCardDetails(/*Card card*/){
+    public ViewCardDetails(){
 
         this.init();
-        displayCard(/*this.card*/);
+        this.card= card;
     }
 
     public void init() {
@@ -31,15 +31,15 @@ public class ViewCardDetails extends AbstractPage {
         contentPanel.add(viewCardPanel);
     }
 
-    public void displayCard(/*Card */){
+    public void displayCard(Card card){
         this.detailLabels = new ArrayList<>();
 
-        detailLabels.add(new JLabel("Name: "));
-        detailLabels.add(new JLabel("Rarity: "));
-        detailLabels.add(new JLabel("Variant: "));
-        detailLabels.add(new JLabel("Original Price: "));
-        detailLabels.add(new JLabel("Real Price: "));
-        detailLabels.add(new JLabel("Count: "));
+        detailLabels.add(new JLabel("Name: " + card.getName()));
+        detailLabels.add(new JLabel("Rarity: " + card.getRarity().getStringRep()));
+        detailLabels.add(new JLabel("Variant: " + card.getVariant().getStringRep()));
+        detailLabels.add(new JLabel("Original Price: " + card.getOrigValue()));
+        detailLabels.add(new JLabel("Real Price: " + card.getIncValue()));
+        detailLabels.add(new JLabel("Count: " + card.getCount()));
 
         for(JLabel label: detailLabels){
             label.setFont(new Font("Comic Sans MS", Font.BOLD, 20));
