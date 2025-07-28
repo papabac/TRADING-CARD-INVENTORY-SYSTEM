@@ -4,6 +4,7 @@ import com.View.AbstractPage;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class IncreaseCardCountView extends AbstractPage {
     protected JPanel viewCardPanel;
@@ -57,5 +58,17 @@ public class IncreaseCardCountView extends AbstractPage {
         this.add(enterButton, BorderLayout.SOUTH);
 
 
+    }
+
+    public int getIncreasedCount(){
+        if (!inputCount.getText().isEmpty())
+            return Integer.parseInt(inputCount.getText());
+
+        return -1;
+
+    }
+
+    public void setActionListener(ActionListener listener){
+        this.enterButton.addActionListener(listener);
     }
 }
