@@ -26,7 +26,6 @@ public class MainMenuController extends AbstractController {
                 AbstractController c = this.masterController.getController("AddCardController");
                 if(c instanceof AddCardController){
                     c.goToPage();
-                    ((AddCardController)c).getCardInfo();
                 }
                 //Adds Manage Cards Menu Option after adding card
                 if(mainMenu.getNumOptions() < 4 && masterModel.getCardCollection().getNumUniqueCards() > 0){
