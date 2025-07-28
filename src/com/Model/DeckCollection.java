@@ -42,6 +42,15 @@ public class DeckCollection {
     }
 
     /**
+     * Adds a deck to the collection.
+     * @param deck the deck to be added
+     */
+    public void addDeck(Deck deck) {
+        this.decks.add(deck);
+        numDecks++;
+    }
+
+    /**
      * Deletes an entire deck and transfers its cards back to the collection.
      * @param deckIndex the index of the deck to be deleted
      * @param collection the collection where the cards in the deck will be transferred

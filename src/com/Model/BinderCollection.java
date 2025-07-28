@@ -43,7 +43,7 @@ public class BinderCollection {
 
     /**
      * Adds a binder to the collection.
-     * @param binder
+     * @param binder the binder to be added
      */
     public void addBinder(Binder binder){
         this.binders.add(binder);

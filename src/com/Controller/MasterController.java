@@ -1,10 +1,8 @@
 package com.Controller;
 
-import com.Controller.Binder.BinderController;
-import com.Controller.Binder.CreateBinderController;
-import com.Controller.Collection.AddCardController;
-import com.Controller.Collection.CollectionController;
-import com.Controller.Deck.DeckController;
+import com.Controller.Binder.*;
+import com.Controller.Collection.*;
+import com.Controller.Deck.*;
 import com.Model.CardSystem;
 import com.View.MasterView;
 
@@ -32,6 +30,7 @@ public class MasterController {
 
         //Deck related controllers
         controllers.add(new DeckController(masterModel, masterView, this));
+        controllers.add(new CreateDeckController(masterModel, masterView, this));
 
         this.getController("MainMenuController").goToPage();
     }

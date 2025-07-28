@@ -2,6 +2,8 @@ package com.Controller;
 import com.Controller.Binder.BinderController;
 import com.Controller.Binder.CreateBinderController;
 import com.Controller.Collection.AddCardController;
+import com.Controller.Deck.CreateDeckController;
+import com.Controller.Deck.DeckController;
 import com.Model.CardSystem;
 import com.Model.MainMenu;
 import com.View.*;
@@ -63,19 +65,25 @@ public class MainMenuController extends AbstractController {
                        mainMenu.getOptions().contains("Manage Binders"))
                         changeBinderOption();
                 });
-
             }
             case "Create Deck" -> {
                 System.out.println("Create Deck executed");
-                //this.masterController.getController("   ").goToPage();
-                if(masterModel.getDeckCollection().getNumDecks() > 0)
-                    changeDeckOption();
+                CreateDeckController controller = (CreateDeckController)this.masterController.getController("CreateDeckController");
+
+                controller.goToPage(() -> {
+                    if (masterModel.getDeckCollection().getNumDecks() > 0)
+                        changeDeckOption();
+                });
             }
             case "Manage Decks" -> {
                 System.out.println("Manage Decks executed");
-                this.masterController.getController("DeckController").goToPage();
-                if(masterModel.getDeckCollection().getNumDecks() == 0)
-                    changeDeckOption();
+                DeckController controller = (DeckController) this.masterController.getController("DeckController");
+
+                controller.goToPage(() -> {
+                    if (masterModel.getDeckCollection().getNumDecks() == 0 &&
+                        mainMenu.getOptions().contains("Manage Decks"))
+                        changeDeckOption();
+                });
             }
         }
     }

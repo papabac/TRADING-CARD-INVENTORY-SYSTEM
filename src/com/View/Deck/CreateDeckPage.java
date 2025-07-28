@@ -4,6 +4,7 @@ import com.View.AbstractPage;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class CreateDeckPage extends AbstractPage {
     private JPanel inputNamePanel,
@@ -12,6 +13,7 @@ public class CreateDeckPage extends AbstractPage {
     private JLabel inputNameLabel;
     private JLabel enterTypeLabel;
     private ButtonGroup typeButtonGroup;
+    private JButton enterButton;
 
     public CreateDeckPage(){
         inputNameField = new JTextField(10);
@@ -47,7 +49,9 @@ public class CreateDeckPage extends AbstractPage {
         typePanel.setAlignmentX(CENTER_ALIGNMENT);
 
         JRadioButton btnNormal = new JRadioButton("Normal");
+        btnNormal.setActionCommand("0");
         JRadioButton btnSellable = new JRadioButton("Sellable");
+        btnSellable.setActionCommand("1");
 
         Font radioFont = new Font("Comic Sans MS", Font.PLAIN, 14);
         btnNormal.setFont(radioFont);
@@ -69,12 +73,26 @@ public class CreateDeckPage extends AbstractPage {
 
     public void createEnterButton(){
         Dimension buttonSize = new Dimension(100, 50);
-        JButton enterButton = new JButton("Done");
+        enterButton = new JButton("Enter");
         enterButton.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
         enterButton.setMaximumSize(buttonSize);
         enterButton.setAlignmentX(JComponent.CENTER_ALIGNMENT);
         enterButton.setBackground(Color.decode("#e9a07c"));
 
         this.add(enterButton, BorderLayout.SOUTH);
+    }
+
+    public void setActionListener(ActionListener listener){
+        this.enterButton.addActionListener(listener);
+    }
+
+    public String getDeckName(){
+        return inputNameField.getText();
+    }
+
+    public int getDeckType(){
+        if(typeButtonGroup.getSelection() != null){
+            return Integer.parseInt(typeButtonGroup.getSelection().getActionCommand());
+        } else return -1;
     }
 }

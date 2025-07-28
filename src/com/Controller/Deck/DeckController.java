@@ -8,6 +8,7 @@ import com.View.Deck.ManageDecksPage;
 import com.View.MasterView;
 
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class DeckController extends AbstractController {
@@ -27,6 +28,7 @@ public class DeckController extends AbstractController {
             }
             case "Create Deck" -> {
                 System.out.println("Create Deck executed");
+                masterController.getController("CreateDeckController").goToPage();
             }
 
             case "Delete Deck" -> {
@@ -43,8 +45,14 @@ public class DeckController extends AbstractController {
         return "DeckController";
     }
 
-    @Override
-    public void goToPage() {
+    public void goToPage(Runnable runnable) {
+        super.goToPage();
         masterView.getFrame().setPage(manageDecksPage);
+        ActionListener listener = e -> {
+            if(e.getActionCommand().equalsIgnoreCase("Back")){
+                masterController.getController("MainMenu").goToPage();
+                runnable.run();
+            }
+        };
     }
 }

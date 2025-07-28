@@ -28,7 +28,6 @@ public class CreateBinderController extends AbstractController {
             if(this.masterModel.getBinderCollection().searchBinder(createBinderPage.getBinderName()) == -1){
                 if (isValidBinderType(createBinderPage.getBinderName(), createBinderPage.getBinderSellable(), createBinderPage.getBinderType())) {
                     Binder temp = createNewBinder(createBinderPage.getBinderName(), createBinderPage.getBinderType());
-                    masterModel.getBinderCollection().addBinder(temp);
                     /*
                     switch (temp) {
                         case CollectorBinder collectorBinder -> System.out.println("Type: Collector Binder");
@@ -37,13 +36,14 @@ public class CreateBinderController extends AbstractController {
                         case LuxuryBinder luxuryBinder -> System.out.println("Type: Luxury Binder");
                         default -> System.out.println("Type: Non-Curated Binder");
                     }*/
-
                     if(masterModel.getCardCollection().hasAvailableCards()){
                         //insert code for adding cards to binder
                     }
                     else {
                         this.masterView.getFrame().setPage(successfulPage);
                     }
+                    masterModel.getBinderCollection().addBinder(temp);
+                    Sorter.sortBinders(masterModel.getBinderCollection().getBinders());
                 }
                 else {
                     masterView.getFrame().setPage(errorPage);
