@@ -16,21 +16,16 @@ import java.util.ArrayList;
 public class ViewCardsPage extends AbstractPage {
     private JScrollPane scrollPanel;
     private JPanel viewPanel;
-    private ArrayList<Card> cards;
-    private ArrayList<JLabel> cardNames;
     private JPanel labelPanel;
+    private ArrayList<JLabel> cardNames;
     private ActionListener viewActionListener;
 
     /**
      * Creates the page.
-     * @param cards the list of cards
      * @param pageTitle the title of the page
-     * @param buttonText the text on the button
      */
-    public ViewCardsPage(ArrayList<Card> cards, String pageTitle, String buttonText){
-        this.cards = cards;
+    public ViewCardsPage(String pageTitle){
         this.init(pageTitle);
-        displayCards(this.cards, buttonText);
     }
 
     /**
@@ -70,7 +65,7 @@ public class ViewCardsPage extends AbstractPage {
         }
 
         viewPanel.add(Box.createVerticalStrut(20));
-        cardNames = new ArrayList<JLabel>();
+        cardNames = new ArrayList<>();
 
         for (int i = 0; i < cards.size(); i++){
             cardNames.add(new JLabel(cards.get(i).getName()));
@@ -90,7 +85,7 @@ public class ViewCardsPage extends AbstractPage {
            viewButton.addActionListener(e -> {
                if (viewActionListener != null) {
                    viewActionListener.actionPerformed(
-                           new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, "View")
+                           new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, buttonText)
                    );
                }
            });
@@ -102,7 +97,6 @@ public class ViewCardsPage extends AbstractPage {
            viewPanel.add(labelPanel);
            viewPanel.add(Box.createVerticalStrut(15));
         }
-
     }
 
     /**
@@ -112,5 +106,4 @@ public class ViewCardsPage extends AbstractPage {
     public void setViewActionListener(ActionListener listener) {
         this.viewActionListener = listener;
     }
-
 }

@@ -3,9 +3,14 @@ package com.Controller.Binder;
 import com.Controller.AbstractController;
 import com.Controller.MainMenuController;
 import com.Controller.MasterController;
+import com.Model.Binder;
+import com.Model.Card;
 import com.Model.CardSystem;
 import com.View.*;
 import com.View.Binder.ManageBindersPage;
+import com.View.Binder.ViewBindersPage;
+import com.View.Collection.ViewCardDetails;
+import com.View.Collection.ViewCardsPage;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -13,6 +18,7 @@ import java.util.ArrayList;
 
 public class BinderController extends AbstractController {
     private ManageBindersPage manageBindersPage;
+    private ViewBindersPage viewBindersPage;
 
     public BinderController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -25,6 +31,14 @@ public class BinderController extends AbstractController {
         switch (e.getActionCommand()) {
             case "View Binders" -> {
                 System.out.println("View Binders executed");
+                viewBindersPage = new ViewBindersPage("View Binders");
+                viewBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "View");
+                viewBindersPage.setViewActionListener(v ->{
+                    if (v.getSource() instanceof Binder) {
+                        Binder selectedBinder = (Binder) v.getSource();
+                        masterController.getController("ViewBinderCardsPage").goToPage();
+                    }
+                });
             }
             case "Create Binder" -> {
                 masterController.getController("CreateBinderController").goToPage();
