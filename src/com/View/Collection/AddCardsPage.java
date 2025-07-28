@@ -1,9 +1,11 @@
 package com.View.Collection;
 
+import com.Model.Rarity;
 import com.View.AbstractPage;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class AddCardsPage extends AbstractPage {
 
@@ -19,6 +21,8 @@ public class AddCardsPage extends AbstractPage {
 
     private ButtonGroup rarityButtonGroup;
     private ButtonGroup variantButtonGroup;
+
+    private JButton enterButton;
 
     public AddCardsPage(){
         this.init();
@@ -76,9 +80,13 @@ public class AddCardsPage extends AbstractPage {
         rarityPanel.setAlignmentX(CENTER_ALIGNMENT);
 
         JRadioButton common = new JRadioButton("Common");
+        common.setActionCommand("1");
         JRadioButton uncommon = new JRadioButton("Uncommon");
+        uncommon.setActionCommand("2");
         JRadioButton rare = new JRadioButton("Rare");
+        rare.setActionCommand("3");
         JRadioButton legendary = new JRadioButton("Legendary");
+        legendary.setActionCommand("4");
 
         Font radioFont = new Font("Comic Sans MS", Font.PLAIN, 14);
         common.setFont(radioFont);
@@ -111,9 +119,13 @@ public class AddCardsPage extends AbstractPage {
         variantPanel.setAlignmentX(CENTER_ALIGNMENT);
 
         JRadioButton normal = new JRadioButton("Normal");
+        normal.setActionCommand("1");
         JRadioButton extendedArt = new JRadioButton("Extended-Art");
+        extendedArt.setActionCommand("2");
         JRadioButton fullArt = new JRadioButton("Full-Art");
+        fullArt.setActionCommand("3");
         JRadioButton altArt = new JRadioButton("Alt-Art");
+        altArt.setActionCommand("4");
 
         Font radioFont = new Font("Comic Sans MS", Font.PLAIN, 14);
         normal.setFont(radioFont);
@@ -142,7 +154,7 @@ public class AddCardsPage extends AbstractPage {
 
     public void createEnterButton(){
         Dimension buttonSize = new Dimension(100, 50);
-        JButton enterButton = new JButton("Done");
+        enterButton = new JButton("Done");
         enterButton.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
         enterButton.setMaximumSize(buttonSize);
         enterButton.setAlignmentX(JComponent.CENTER_ALIGNMENT);
@@ -150,8 +162,41 @@ public class AddCardsPage extends AbstractPage {
 
         this.add(enterButton, BorderLayout.SOUTH);
 
-
     }
+
+    public void setActionListener(ActionListener listener){
+        this.enterButton.addActionListener(listener);
+    }
+
+    public int getSelectedRarity(){
+
+        if(rarityButtonGroup.getSelection() != null){
+            return Integer.parseInt(rarityButtonGroup.getSelection().getActionCommand());
+        } else return -1;
+    }
+
+    public int getSelectedVariant(){
+        if(variantButtonGroup.getSelection() != null){
+            return Integer.parseInt(variantButtonGroup.getSelection().getActionCommand());
+        } else return -1;
+    }
+
+    public String getCardName(){
+        if (!inputCardName.getText().isEmpty())
+            return inputCardName.getText();
+
+        return null;
+    }
+
+    public double getCardPrice(){
+        if (!inputPriceValue.getText().isEmpty())
+            return Double.parseDouble(inputPriceValue.getText());
+
+        return -1;
+    }
+
+
+
 
 
 }
