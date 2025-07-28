@@ -1,6 +1,7 @@
 package com.View.Deck;
 
 import com.View.AbstractPage;
+import com.View.RoundedButton;
 
 import javax.swing.*;
 import java.awt.*;
@@ -73,11 +74,10 @@ public class CreateDeckPage extends AbstractPage {
 
     public void createEnterButton(){
         Dimension buttonSize = new Dimension(100, 50);
-        enterButton = new JButton("Enter");
+        enterButton = new RoundedButton("Enter", 10);
         enterButton.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
         enterButton.setMaximumSize(buttonSize);
         enterButton.setAlignmentX(JComponent.CENTER_ALIGNMENT);
-        enterButton.setBackground(Color.decode("#e9a07c"));
 
         this.add(enterButton, BorderLayout.SOUTH);
     }

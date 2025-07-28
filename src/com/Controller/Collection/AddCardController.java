@@ -20,7 +20,6 @@ public class AddCardController extends AbstractController {
 
     public AddCardController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
-        this.addCardsPage = new AddCardsPage();
     }
 
     @Override
@@ -30,17 +29,6 @@ public class AddCardController extends AbstractController {
                 if (addCardsPage.getCardName() != null && addCardsPage.getCardPrice() != -1 && addCardsPage.getSelectedRarity() != -1
                         && addCardsPage.getSelectedVariant() != -1) {
                     storeCardInfo();
-                    successfulPage = new SuccessfulPage("Card Added!");
-                    ActionListener proceedListener = new ActionListener() {
-                        @Override
-                        public void actionPerformed(ActionEvent e) {
-                            if (e.getActionCommand().equals("Proceed")) {
-                                masterController.getController("MainMenuController").goToPage();
-                            }
-                        }
-
-                    };
-                    successfulPage.setActionListener(proceedListener);
                     this.masterView.getFrame().setPage(successfulPage);
                 }else {
                     JOptionPane panel= new JOptionPane();
@@ -72,8 +60,6 @@ public class AddCardController extends AbstractController {
         System.out.println(masterModel.getCardCollection().getCards().getFirst().getOrigValue());
         System.out.println(masterModel.getCardCollection().getCards().getFirst().getIncValue());
         System.out.println(masterModel.getCardCollection().getCards().getFirst().getCount());
-
-
     }
 
     @Override
@@ -81,11 +67,19 @@ public class AddCardController extends AbstractController {
         return "AddCardController";
     }
 
-    @Override
-    public void goToPage() {
+    public void goToPage(Runnable runnable) {
         super.goToPage();
         addCardsPage = new AddCardsPage();
         masterView.getFrame().setPage(addCardsPage);
         this.addCardsPage.setActionListener(this);
+
+        ActionListener proceedListener = e -> {
+            if (e.getActionCommand().equalsIgnoreCase("Proceed")) {
+                masterController.getController("MainMenuController").goToPage();
+                runnable.run();
+            }
+        };
+        successfulPage = new SuccessfulPage("Card Added!");
+        successfulPage.setActionListener(proceedListener);
     }
 }
