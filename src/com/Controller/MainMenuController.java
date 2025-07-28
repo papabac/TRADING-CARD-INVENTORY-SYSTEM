@@ -1,4 +1,6 @@
 package com.Controller;
+import com.Controller.Binder.BinderController;
+import com.Controller.Binder.CreateBinderController;
 import com.Controller.Collection.AddCardController;
 import com.Model.CardSystem;
 import com.Model.MainMenu;
@@ -44,31 +46,48 @@ public class MainMenuController extends AbstractController {
 
             case "Create Binder" -> {
                 System.out.println("Create Binder executed");
-                this.masterController.getController("CreateBinderController").goToPage();
-                if(masterModel.getBinderCollection().getNumBinders() > 0){
-                    mainMenu.changeBinderOption();
-                    mainMenuPage.changeBinderOption();
-                }
+                CreateBinderController controller = (CreateBinderController)this.masterController.getController("CreateBinderController");
+
+                controller.goToPage(()-> {
+                    if (masterModel.getBinderCollection().getNumBinders() > 0 &&
+                        mainMenu.getOptions().contains("Create Binder"))
+                        changeBinderOption();
+                });
             }
             case "Manage Binders" -> {
                 System.out.println("Manage Binders executed");
-                this.masterController.getController("BinderController").goToPage();
-                mainMenu.changeBinderOption();
-                mainMenuPage.changeBinderOption();
+                BinderController controller = (BinderController)this.masterController.getController("BinderController");
+
+                controller.goToPage(()->{
+                    if(masterModel.getBinderCollection().getNumBinders() == 0 &&
+                       mainMenu.getOptions().contains("Manage Binders"))
+                        changeBinderOption();
+                });
+
             }
             case "Create Deck" -> {
                 System.out.println("Create Deck executed");
                 //this.masterController.getController("   ").goToPage();
-                mainMenu.changeDeckOption();
-                mainMenuPage.changeDeckOption();
+                if(masterModel.getDeckCollection().getNumDecks() > 0)
+                    changeDeckOption();
             }
             case "Manage Decks" -> {
                 System.out.println("Manage Decks executed");
                 this.masterController.getController("DeckController").goToPage();
-                mainMenu.changeDeckOption();
-                mainMenuPage.changeDeckOption();
+                if(masterModel.getDeckCollection().getNumDecks() == 0)
+                    changeDeckOption();
             }
         }
+    }
+
+    public void changeBinderOption(){
+        mainMenu.changeBinderOption();
+        mainMenuPage.changeBinderOption();
+    }
+
+    public void changeDeckOption(){
+        mainMenu.changeDeckOption();
+        mainMenuPage.changeDeckOption();
     }
 
     @Override

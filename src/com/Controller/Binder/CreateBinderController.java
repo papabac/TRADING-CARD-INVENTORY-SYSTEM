@@ -1,6 +1,7 @@
 package com.Controller.Binder;
 
 import com.Controller.AbstractController;
+import com.Controller.MainMenuController;
 import com.Controller.MasterController;
 import com.Model.*;
 import com.View.Binder.CreateBinderPage;
@@ -39,18 +40,6 @@ public class CreateBinderController extends AbstractController {
                         //insert code for adding cards to binder
                     }
                     else {
-                        successfulPage = new SuccessfulPage("Binder Created!");
-                        ActionListener listener = new ActionListener() {
-                            @Override
-                            public void actionPerformed(ActionEvent e) {
-                                if(e.getActionCommand().equals("Proceed")){
-                                    masterController.getController("MainMenuController").goToPage();
-                                    createBinderPage = null;
-                                    successfulPage = null;
-                                }
-                            }
-                        };
-                        successfulPage.setActionListener(listener);
                         this.masterView.getFrame().setPage(successfulPage);
                     }
                 } else {
@@ -92,11 +81,39 @@ public class CreateBinderController extends AbstractController {
         return "CreateBinderController";
     }
 
+    public void goToPage(Runnable runnable) {
+        super.goToPage();
+        this.createBinderPage = new CreateBinderPage();
+        this.masterView.getFrame().setPage(createBinderPage);
+        this.createBinderPage.setActionListener(this);
+
+        successfulPage = new SuccessfulPage("Binder Created!");
+        ActionListener listener = e -> {
+            if(e.getActionCommand().equals("Proceed")){
+                masterController.getController("MainMenuController").goToPage();
+                createBinderPage = null;
+                successfulPage = null;
+                runnable.run();
+            }
+        };
+        successfulPage.setActionListener(listener);
+    }
+
     @Override
     public void goToPage() {
         super.goToPage();
         this.createBinderPage = new CreateBinderPage();
         this.masterView.getFrame().setPage(createBinderPage);
         this.createBinderPage.setActionListener(this);
+
+        successfulPage = new SuccessfulPage("Binder Created!");
+        ActionListener listener = e -> {
+            if(e.getActionCommand().equals("Proceed")){
+                masterController.getController("MainMenuController").goToPage();
+                createBinderPage = null;
+                successfulPage = null;
+            }
+        };
+        successfulPage.setActionListener(listener);
     }
 }
