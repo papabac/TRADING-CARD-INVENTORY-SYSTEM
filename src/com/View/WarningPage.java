@@ -2,6 +2,7 @@ package com.View;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class WarningPage extends ErrorPage {
     JButton btn2;
@@ -19,5 +20,11 @@ public class WarningPage extends ErrorPage {
         btn2.setFont(new Font("Arial", Font.BOLD, 20));
 
         buttonPanel.add(btn2);
+    }
+
+    @Override
+    public void setActionListener(ActionListener listener){
+        super.setActionListener(listener);
+        btn2.addActionListener(listener);
     }
 }

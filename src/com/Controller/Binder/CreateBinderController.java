@@ -1,9 +1,11 @@
 package com.Controller.Binder;
 
 import com.Controller.AbstractController;
+import com.Controller.MainMenuController;
 import com.Controller.MasterController;
 import com.Model.*;
 import com.View.Binder.CreateBinderPage;
+import com.View.ErrorPage;
 import com.View.MasterView;
 import com.View.SuccessfulPage;
 import com.ViewCLI.Display;
@@ -14,6 +16,7 @@ import java.awt.event.ActionListener;
 public class CreateBinderController extends AbstractController {
     private CreateBinderPage createBinderPage;
     private SuccessfulPage successfulPage;
+    private ErrorPage errorPage;
 
     public CreateBinderController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -39,26 +42,17 @@ public class CreateBinderController extends AbstractController {
                         //insert code for adding cards to binder
                     }
                     else {
-                        successfulPage = new SuccessfulPage("Binder Created!");
-                        ActionListener listener = new ActionListener() {
-                            @Override
-                            public void actionPerformed(ActionEvent e) {
-                                if(e.getActionCommand().equals("Proceed")){
-                                    masterController.getController("MainMenuController").goToPage();
-                                    createBinderPage = null;
-                                    successfulPage = null;
-                                }
-                            }
-                        };
-                        successfulPage.setActionListener(listener);
                         this.masterView.getFrame().setPage(successfulPage);
                     }
-                } else {
-                    System.out.println("Binder Invalid");
+                }
+                else {
+                    masterView.getFrame().setPage(errorPage);
                 }
             }
-            else
-                System.out.println("Binder Already Exists");
+            else {
+                errorPage.setMessageLabel("Binder name already exists.");
+                masterView.getFrame().setPage(errorPage);
+            }
         }
         else if (e.getActionCommand().equals("Back")) {
             this.masterController.getController("MainMenuController").goToPage();
@@ -92,11 +86,45 @@ public class CreateBinderController extends AbstractController {
         return "CreateBinderController";
     }
 
+    public void goToPage(Runnable runnable) {
+        super.goToPage();
+        this.createBinderPage = new CreateBinderPage();
+        this.masterView.getFrame().setPage(createBinderPage);
+        this.createBinderPage.setActionListener(this);
+
+        ActionListener listener = e -> {
+            if(e.getActionCommand().equals("Proceed")){
+                masterController.getController("MainMenuController").goToPage();
+                createBinderPage = null;
+                successfulPage = null;
+                runnable.run();
+            }
+        };
+
+        errorPage = new ErrorPage("Your input is invalid!");
+        errorPage.setActionListener(listener);
+        successfulPage = new SuccessfulPage("Binder Created!");
+        successfulPage.setActionListener(listener);
+    }
+
     @Override
     public void goToPage() {
         super.goToPage();
         this.createBinderPage = new CreateBinderPage();
         this.masterView.getFrame().setPage(createBinderPage);
         this.createBinderPage.setActionListener(this);
+
+        ActionListener listener = e -> {
+            if(e.getActionCommand().equals("Proceed")){
+                masterController.getController("MainMenuController").goToPage();
+                createBinderPage = null;
+                successfulPage = null;
+            }
+        };
+
+        errorPage = new ErrorPage("Your input is invalid!");
+        errorPage.setActionListener(listener);
+        successfulPage = new SuccessfulPage("Binder Created!");
+        successfulPage.setActionListener(listener);
     }
 }

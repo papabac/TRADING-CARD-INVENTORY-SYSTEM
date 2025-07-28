@@ -44,6 +44,7 @@ public class CollectionController extends AbstractController {
 
     @Override
     public void goToPage() {
+        super.goToPage();
         masterView.getFrame().setPage(manageCardsPage);
     }
 }

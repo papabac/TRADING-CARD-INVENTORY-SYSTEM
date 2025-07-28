@@ -8,6 +8,7 @@ import com.View.*;
 import com.View.Binder.ManageBindersPage;
 
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
 public class BinderController extends AbstractController {
@@ -27,6 +28,7 @@ public class BinderController extends AbstractController {
             }
             case "Create Binder" -> {
                 System.out.println("Create Binder executed");
+                masterController.getController("CreateBinderController").goToPage();
             }
 
             case "Delete Binder" -> {
@@ -43,8 +45,15 @@ public class BinderController extends AbstractController {
         return "BinderController";
     }
 
-    @Override
-    public void goToPage() {
+    public void goToPage(Runnable runnable) {
+        super.goToPage();
         masterView.getFrame().setPage(manageBindersPage);
+
+        ActionListener listener = e -> {
+            if(e.getActionCommand().equalsIgnoreCase("Back")){
+                masterController.getController("MainMenu").goToPage();
+                runnable.run();
+            }
+        };
     }
 }
