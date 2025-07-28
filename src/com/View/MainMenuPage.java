@@ -4,9 +4,18 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+/**
+ * The main menu page of the card system.
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public class MainMenuPage extends AbstractPage{
     private ArrayList<RoundedButton> buttons;
 
+    /**
+     * Creates the main menu page.
+     * @param options The set of main menu options
+     */
     public MainMenuPage(ArrayList<String> options){
         this.init(options);
     }
@@ -17,8 +26,12 @@ public class MainMenuPage extends AbstractPage{
         this.setButtons(options);
     }
 
+    /**
+     * Creates the buttons in the main menu.
+     * @param options The options in the main menu
+     */
     public void setButtons(ArrayList<String> options){
-        if(hasButtons()){
+        if(hasButtons()){ //removes current buttons
             for (Component c : this.contentPanel.getComponents())
                 if (c instanceof JButton || c instanceof Box.Filler) {
                     this.contentPanel.remove(c);
@@ -43,12 +56,20 @@ public class MainMenuPage extends AbstractPage{
         }
     }
 
+    /**
+     * Sets the action listeners of the buttons.
+     * @param listener The action listener to be set
+     */
     public void setActionListener(ActionListener listener){
         for(JButton button: buttons){
             button.addActionListener(listener);
         }
     }
 
+    /**
+     * Checks if the page has buttons.
+     * @return true if the page has buttons, false if not
+     */
     public boolean hasButtons(){
         for(Component c: this.contentPanel.getComponents())
             if(c instanceof JButton){
@@ -57,6 +78,10 @@ public class MainMenuPage extends AbstractPage{
         return false;
     }
 
+    /**
+     * Changes the "Create Binder" option to
+     * "Manage Binders" and vice versa.
+     */
     public void changeBinderOption(){
         JButton button = getButton("Create Binder");
         if(button != null){
@@ -70,6 +95,10 @@ public class MainMenuPage extends AbstractPage{
         }
     }
 
+    /**
+     * Changes the "Create Deck" option to
+     * "Manage Decks" and vice versa.
+     */
     public void changeDeckOption(){
         JButton button = getButton("Create Deck");
         if(button != null){
@@ -83,6 +112,11 @@ public class MainMenuPage extends AbstractPage{
         }
     }
 
+    /**
+     * Gets a button in the main menu.
+     * @param name The text inside the button
+     * @return A button in the main menu
+     */
     public JButton getButton(String name){
         for(JButton button: buttons){
             if(button.getText().equals(name))

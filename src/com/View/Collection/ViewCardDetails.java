@@ -7,17 +7,25 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
 
+/**
+ * Page for viewing the details of one card
+ * @author Adrian Bacolod
+ */
 public class ViewCardDetails extends AbstractPage {
     private JPanel viewCardPanel;
     private ArrayList <JLabel> detailLabels;
     private Card card;
 
+    /**
+     * Creates the page.
+     */
     public ViewCardDetails(){
-
         this.init();
-        this.card= card;
     }
 
+    /**
+     * Initializes the layout.
+     */
     public void init() {
         // Set layout for content panel
         this.contentPanel.setLayout(new BorderLayout());
@@ -31,6 +39,10 @@ public class ViewCardDetails extends AbstractPage {
         contentPanel.add(viewCardPanel);
     }
 
+    /**
+     * Sets the details of a card on screen.
+     * @param card The card to be displayed
+     */
     public void displayCard(Card card){
         this.detailLabels = new ArrayList<>();
 

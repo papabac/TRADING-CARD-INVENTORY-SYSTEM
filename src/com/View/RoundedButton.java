@@ -3,9 +3,18 @@ package com.View;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * A type of <code>JButton</code> with rounded corners.
+ * @author JR Santiago
+ */
 public class RoundedButton extends JButton{
     private int radius;
 
+    /**
+     * Creates a Rounded Button.
+     * @param label The text inside the button
+     * @param radius The radius of the rounded corners
+     */
     public RoundedButton(String label, int radius) {
         super(label);
         this.radius = radius;
@@ -16,6 +25,10 @@ public class RoundedButton extends JButton{
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
 
+    /**
+     * Changes the look of the button
+     * @param g the <code>Graphics</code> object to protect
+     */
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();
@@ -31,6 +44,10 @@ public class RoundedButton extends JButton{
         g2.dispose();
     }
 
+    /**
+     * Rounds the corners of the button
+     * @param g the <code>Graphics</code> context in which to paint
+     */
     @Override
     protected void paintBorder(Graphics g) {
         Graphics2D g2 = (Graphics2D) g.create();

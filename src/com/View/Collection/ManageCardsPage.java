@@ -8,19 +8,33 @@ import java.awt.*;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+/**
+ * The page for the manage cards menu.
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public class ManageCardsPage extends AbstractPage {
     private ArrayList<RoundedButton> buttons;
 
+    /**
+     * Creates the page.
+     */
     public ManageCardsPage(){
         this.init();
     }
 
+    /**
+     * Initializes the layout.
+     */
     public void init(){
         this.contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
         this.setPageTitle("Manage Cards");
         this.setButtons();
     }
 
+    /**
+     * Sets the option buttons.
+     */
     public void setButtons(){
         buttons = new ArrayList<>();
         buttons.add(new RoundedButton("View Cards", 20));
@@ -41,6 +55,10 @@ public class ManageCardsPage extends AbstractPage {
         }
     }
 
+    /**
+     * Sets the action listeners of the buttons.
+     * @param listener The action listener to be set
+     */
     public void setActionListener(ActionListener listener){
         for(JButton button: buttons){
             button.addActionListener(listener);

@@ -7,6 +7,11 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
+/**
+ * View for creating a deck.
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public class CreateDeckPage extends AbstractPage {
     private JPanel inputNamePanel,
                     typePanel;
@@ -16,6 +21,9 @@ public class CreateDeckPage extends AbstractPage {
     private ButtonGroup typeButtonGroup;
     private JButton enterButton;
 
+    /**
+     * Creates the page, labels, and button groups
+     */
     public CreateDeckPage(){
         inputNameField = new JTextField(10);
         inputNameLabel = new JLabel("Enter Deck Name");
@@ -24,6 +32,9 @@ public class CreateDeckPage extends AbstractPage {
         this.init();
     }
 
+    /**
+     * Initializes the layout of the page
+     */
     public void init(){
         this.setPageTitle("Create Deck");
         inputNamePanel = new JPanel();
@@ -35,6 +46,9 @@ public class CreateDeckPage extends AbstractPage {
         createEnterButton();
     }
 
+    /**
+     * Creates the text field for name input.
+     */
     public void createInputName(){
         inputNameField.setMaximumSize(new Dimension(200, 25));
         inputNameLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
@@ -44,11 +58,15 @@ public class CreateDeckPage extends AbstractPage {
         inputNamePanel.add(Box.createVerticalStrut(10));
     }
 
+    /**
+     * Creates the button group for the deck type.
+     */
     public void createTypeOptions(){
         typePanel = new JPanel();
         typePanel.setLayout(new BoxLayout(typePanel, BoxLayout.X_AXIS));
         typePanel.setAlignmentX(CENTER_ALIGNMENT);
 
+        //Assign integer representations
         JRadioButton btnNormal = new JRadioButton("Normal");
         btnNormal.setActionCommand("0");
         JRadioButton btnSellable = new JRadioButton("Sellable");
@@ -72,6 +90,9 @@ public class CreateDeckPage extends AbstractPage {
         inputNamePanel.add(Box.createVerticalStrut(10));
     }
 
+    /**
+     * Creates the enter button the user clicks when done.
+     */
     public void createEnterButton(){
         Dimension buttonSize = new Dimension(100, 50);
         enterButton = new RoundedButton("Enter", 10);
@@ -82,14 +103,26 @@ public class CreateDeckPage extends AbstractPage {
         this.add(enterButton, BorderLayout.SOUTH);
     }
 
+    /**
+     * Sets the <code>ActionListener</code> of the enter button.
+     * @param listener the action listener
+     */
     public void setActionListener(ActionListener listener){
         this.enterButton.addActionListener(listener);
     }
 
+    /**
+     * Gets the text in the deck name text field.
+     * @return The text in the deck name text field
+     */
     public String getDeckName(){
         return inputNameField.getText();
     }
 
+    /**
+     * Gets the option selected for type.
+     * @return Integer representation of type
+     */
     public int getDeckType(){
         if(typeButtonGroup.getSelection() != null){
             return Integer.parseInt(typeButtonGroup.getSelection().getActionCommand());

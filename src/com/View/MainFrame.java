@@ -4,6 +4,11 @@ import javax.swing.plaf.BorderUIResource;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
+/**
+ * The main frame that holds the main background of the entire system.
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public class MainFrame extends JFrame{
     private JPanel panelNorth;
     private JPanel panelSouth;
@@ -12,11 +17,14 @@ public class MainFrame extends JFrame{
     private JLabel moneyTitle;
     private JButton backButton;
 
+    /**
+     * Creates the main frame.
+     */
     public MainFrame(){
-        super("Card Manager");
+        super("CardStack");
 
         init();
-        totalMoney();
+        initTotalMoney();
 
         setVisible(true);
         setResizable(false);
@@ -24,6 +32,9 @@ public class MainFrame extends JFrame{
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
+    /**
+     * Initializes the frame.
+     */
     public void init(){
         setLayout(new BorderLayout());
         setSize(550, 625);
@@ -36,7 +47,7 @@ public class MainFrame extends JFrame{
         panelNorth.setPreferredSize(new Dimension(0, 60));
 
         //Title
-        appTitle = new JLabel("Card Manager");
+        appTitle = new JLabel("CardStack");
         appTitle.setForeground(Color.WHITE);
         appTitle.setFont(new Font("Comic Sans MS", Font.BOLD, 30));
         panelNorth.add(appTitle);
@@ -59,6 +70,10 @@ public class MainFrame extends JFrame{
         addBackButton();
     }
 
+    /**
+     * Changes the current page.
+     * @param panel the page to be set
+     */
     public void setPage(JPanel panel) {
         for(Component c: this.getContentPane().getComponents()){
             if(c != panelNorth && c != panelSouth)
@@ -69,7 +84,11 @@ public class MainFrame extends JFrame{
         this.repaint();
     }
 
-    public void totalMoney(){
+    /**
+     * Initializes the total money of the user at
+     * the bottom right of the screen.
+     */
+    public void initTotalMoney(){
         moneyTitle = new JLabel("Total Money Amount: $ 0.00");
         moneyTitle.setForeground(Color.WHITE);
         moneyTitle.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
@@ -81,22 +100,36 @@ public class MainFrame extends JFrame{
         panelSouth.add(moneyPanel,BorderLayout.EAST);
     }
 
+    /**
+     * Updates the displayed amount of money.
+     * @param money The amount of money the user has
+     */
     public void updateMoney(double money){
         moneyTitle.setText("Total Money Amount: $ " + String.format("%.2f", money));
     }
 
+    /**
+     * Places a back button on the bottom left of the screen.
+     */
     public void addBackButton(){
         buttonPanel.add(backButton);
         this.revalidate();
         this.repaint();
     }
 
+    /**
+     * Removes the back button.
+     */
     public void removeBackButton(){
         buttonPanel.remove(backButton);
         this.revalidate();
         this.repaint();
     }
 
+    /**
+     * Sets the <code>ActionListener</code> of the back button.
+     * @param listener the listener of the button
+     */
     public void setBackButtonActionListener(ActionListener listener){
         backButton.addActionListener(listener);
     }
