@@ -1,4 +1,5 @@
 package com.Controller;
+import com.Controller.Collection.AddCardController;
 import com.Model.CardSystem;
 import com.Model.MainMenu;
 import com.View.*;
@@ -22,10 +23,13 @@ public class MainMenuController extends AbstractController {
         switch (e.getActionCommand()) {
             case "Add Card" -> {
                 System.out.println("Add Card executed");
-                this.masterController.getController("AddCardController").goToPage();
-
+                AbstractController c = this.masterController.getController("AddCardController");
+                if(c instanceof AddCardController){
+                    c.goToPage();
+                    ((AddCardController)c).getCardInfo();
+                }
                 //Adds Manage Cards Menu Option after adding card
-                if(mainMenu.getNumOptions() < 4){
+                if(mainMenu.getNumOptions() < 4 && masterModel.getCardCollection().getNumUniqueCards() > 0){
                     mainMenu.addManageCardsOption();
                     mainMenuPage.setButtons(mainMenu.getOptions());
                     mainMenuPage.setActionListener(this);
@@ -72,5 +76,6 @@ public class MainMenuController extends AbstractController {
 
     public void goToPage() {
         masterView.getFrame().setPage(mainMenuPage);
+        masterView.getFrame().removeBackButton();
     }
 }

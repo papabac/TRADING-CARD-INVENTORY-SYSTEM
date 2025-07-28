@@ -19,6 +19,14 @@ public class AddCardController extends AbstractController {
 
     @Override
     public void actionPerformed(ActionEvent e) {
+        switch(e.getActionCommand()){
+            case "Back" -> {
+                masterController.getController("MainMenuController").goToPage();
+            }
+        }
+    }
+
+    public void getCardInfo(){
 
     }
 
@@ -29,6 +37,7 @@ public class AddCardController extends AbstractController {
 
     @Override
     public void goToPage() {
+        super.goToPage();
         masterView.getFrame().setPage(addCardsPage);
     }
 }

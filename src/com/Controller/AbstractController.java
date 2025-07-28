@@ -17,5 +17,8 @@ public abstract class AbstractController implements ActionListener {
 
     public abstract String getControllerName();
 
-    public abstract void goToPage();
+    public void goToPage(){
+        masterView.getFrame().addBackButton();
+        masterView.getFrame().setBackButtonActionListener(this);
+    }
 }

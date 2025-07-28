@@ -2,20 +2,21 @@ package com.View;
 import javax.swing.*;
 import javax.swing.plaf.BorderUIResource;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class MainFrame extends JFrame{
     private JPanel panelNorth;
     private JPanel panelSouth;
+    private JPanel buttonPanel;
     private JLabel appTitle;
     private JLabel moneyTitle;
-
+    private JButton backButton;
 
     public MainFrame(){
         super("Card Manager");
 
         init();
         totalMoney();
-        createBackButton();
 
         setVisible(true);
         setResizable(false);
@@ -49,6 +50,13 @@ public class MainFrame extends JFrame{
         panelSouth.setPreferredSize(new Dimension(0, 60));
 
         this.add(panelSouth, BorderLayout.SOUTH);
+
+        //BACK BUTTON PANEL
+        buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        buttonPanel.setBackground(Color.decode("#6ba6b3"));
+        panelSouth.add(buttonPanel);
+        backButton = new RoundedButton("Back", 10);
+        addBackButton();
     }
 
     public void setPage(JPanel panel) {
@@ -62,7 +70,6 @@ public class MainFrame extends JFrame{
     }
 
     public void totalMoney(){
-
         moneyTitle = new JLabel("Total Money Amount: $ 0.00");
         moneyTitle.setForeground(Color.WHITE);
         moneyTitle.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
@@ -72,21 +79,25 @@ public class MainFrame extends JFrame{
         moneyPanel.add(moneyTitle);
 
         panelSouth.add(moneyPanel,BorderLayout.EAST);
-
-
     }
 
     public void updateMoney(double money){
         moneyTitle.setText("Total Money Amount: $ " + String.format("%.2f", money));
     }
 
-    public void createBackButton(){
-        RoundedButton backButton = new RoundedButton("Back", 10);
-
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        buttonPanel.setBackground(Color.decode("#6ba6b3"));
+    public void addBackButton(){
         buttonPanel.add(backButton);
+        this.revalidate();
+        this.repaint();
+    }
 
-        panelSouth.add(buttonPanel, BorderLayout.WEST);
+    public void removeBackButton(){
+        buttonPanel.remove(backButton);
+        this.revalidate();
+        this.repaint();
+    }
+
+    public void setBackButtonActionListener(ActionListener listener){
+        backButton.addActionListener(listener);
     }
 }
