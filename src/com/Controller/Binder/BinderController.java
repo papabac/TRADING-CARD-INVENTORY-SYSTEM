@@ -27,7 +27,6 @@ public class BinderController extends AbstractController {
                 System.out.println("View Binders executed");
             }
             case "Create Binder" -> {
-                System.out.println("Create Binder executed");
                 masterController.getController("CreateBinderController").goToPage();
             }
 

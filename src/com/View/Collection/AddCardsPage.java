@@ -169,7 +169,6 @@ public class AddCardsPage extends AbstractPage {
     }
 
     public int getSelectedRarity(){
-
         if(rarityButtonGroup.getSelection() != null){
             return Integer.parseInt(rarityButtonGroup.getSelection().getActionCommand());
         } else return -1;
@@ -189,14 +188,13 @@ public class AddCardsPage extends AbstractPage {
     }
 
     public double getCardPrice(){
-        if (!inputPriceValue.getText().isEmpty())
-            return Double.parseDouble(inputPriceValue.getText());
-
-        return -1;
+        double price = -1;
+        if (!inputPriceValue.getText().isEmpty()) {
+            try{
+                price = Double.parseDouble(inputPriceValue.getText());
+            }
+            catch(Exception _){}
+        }
+        return price;
     }
-
-
-
-
-
 }

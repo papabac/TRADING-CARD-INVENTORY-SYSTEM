@@ -10,13 +10,13 @@ import com.View.MasterView;
 import com.View.SuccessfulPage;
 import com.ViewCLI.Display;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class CreateBinderController extends AbstractController {
     private CreateBinderPage createBinderPage;
     private SuccessfulPage successfulPage;
-    private ErrorPage errorPage;
 
     public CreateBinderController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -46,12 +46,17 @@ public class CreateBinderController extends AbstractController {
                     Sorter.sortBinders(masterModel.getBinderCollection().getBinders());
                 }
                 else {
-                    masterView.getFrame().setPage(errorPage);
+                    JOptionPane.showMessageDialog(masterView.getFrame(),
+                            "Your input is invalid!\nPlease try again.",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE);
                 }
             }
             else {
-                errorPage.setMessageLabel("Binder name already exists.");
-                masterView.getFrame().setPage(errorPage);
+                JOptionPane.showMessageDialog(masterView.getFrame(),
+                        "Binder with this name already exists.\nPlease enter a different name.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
             }
         }
         else if (e.getActionCommand().equals("Back")) {
@@ -100,9 +105,6 @@ public class CreateBinderController extends AbstractController {
                 runnable.run();
             }
         };
-
-        errorPage = new ErrorPage("Your input is invalid!");
-        errorPage.setActionListener(listener);
         successfulPage = new SuccessfulPage("Binder Created!");
         successfulPage.setActionListener(listener);
     }
@@ -121,9 +123,6 @@ public class CreateBinderController extends AbstractController {
                 successfulPage = null;
             }
         };
-
-        errorPage = new ErrorPage("Your input is invalid!");
-        errorPage.setActionListener(listener);
         successfulPage = new SuccessfulPage("Binder Created!");
         successfulPage.setActionListener(listener);
     }

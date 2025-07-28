@@ -27,7 +27,6 @@ public class DeckController extends AbstractController {
                 System.out.println("View Decks executed");
             }
             case "Create Deck" -> {
-                System.out.println("Create Deck executed");
                 masterController.getController("CreateDeckController").goToPage();
             }
 

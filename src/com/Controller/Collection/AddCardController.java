@@ -26,17 +26,22 @@ public class AddCardController extends AbstractController {
     public void actionPerformed(ActionEvent e) {
         switch(e.getActionCommand()){
             case "Done" -> {
-                if (addCardsPage.getCardName() != null && addCardsPage.getCardPrice() != -1 && addCardsPage.getSelectedRarity() != -1
-                        && addCardsPage.getSelectedVariant() != -1) {
-                    storeCardInfo();
-                    this.masterView.getFrame().setPage(successfulPage);
-                }else {
-                    JOptionPane panel= new JOptionPane();
-                    JOptionPane.showMessageDialog(masterView.getFrame(),
-                            "Please fill all required fields!",
-                            "Incomplete Form",
-                            JOptionPane.ERROR_MESSAGE);
 
+                if(addCardsPage.getCardName() != null && validateCardInfo(addCardsPage.getSelectedRarity(), addCardsPage.getSelectedVariant(), addCardsPage.getCardPrice())) {
+                    int cardIndex = masterModel.getCardCollection().searchCard(addCardsPage.getCardName());
+                    if(cardIndex == -1) {
+                        storeCardInfo();
+                        this.masterView.getFrame().setPage(successfulPage);
+                    }
+                    else{
+                        System.out.println("Card already exists");
+                        //ask user to increase card count instead
+                    }
+                }else {
+                    JOptionPane.showMessageDialog(masterView.getFrame(),
+                            "Your input is invalid!\nPlease try again.",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE);
                 }
             }
             case "Back" -> {
@@ -54,12 +59,21 @@ public class AddCardController extends AbstractController {
         Card card = new Card(name, rarity, variant, price);
         masterModel.getCardCollection().addCard(card);
         System.out.println("Added card successfully to collection");
-        System.out.println(masterModel.getCardCollection().getCards().getFirst().getName());
-        System.out.println(masterModel.getCardCollection().getCards().getFirst().getRarity().getStringRep());
-        System.out.println(masterModel.getCardCollection().getCards().getFirst().getVariant().getStringRep());
-        System.out.println(masterModel.getCardCollection().getCards().getFirst().getOrigValue());
-        System.out.println(masterModel.getCardCollection().getCards().getFirst().getIncValue());
-        System.out.println(masterModel.getCardCollection().getCards().getFirst().getCount());
+        System.out.println(card.getName());
+        System.out.println(card.getRarity().getStringRep());
+        System.out.println(card.getVariant().getStringRep());
+        System.out.println(card.getOrigValue());
+        System.out.println(card.getIncValue());
+        System.out.println(card.getCount());
+    }
+
+    public boolean validateCardInfo(int rarity, int variant, double price){
+        if(rarity > 0 && variant > 0 && price > 0){
+            if(rarity <= 2)
+                return variant == 1;
+            return true;
+        }
+        return false;
     }
 
     @Override

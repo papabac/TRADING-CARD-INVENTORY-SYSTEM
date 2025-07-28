@@ -26,7 +26,6 @@ public class MainMenuController extends AbstractController {
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
             case "Add Card" -> {
-                System.out.println("Add Card executed");
                 AddCardController controller = (AddCardController)this.masterController.getController("AddCardController");
 
                 controller.goToPage(()->{
@@ -41,12 +40,10 @@ public class MainMenuController extends AbstractController {
                 });
             }
             case "Manage Cards" -> {
-                System.out.println("Manage Cards executed");
                 this.masterController.getController("CollectionController").goToPage();
             }
 
             case "Create Binder" -> {
-                System.out.println("Create Binder executed");
                 CreateBinderController controller = (CreateBinderController)this.masterController.getController("CreateBinderController");
 
                 controller.goToPage(()-> {
@@ -56,7 +53,6 @@ public class MainMenuController extends AbstractController {
                 });
             }
             case "Manage Binders" -> {
-                System.out.println("Manage Binders executed");
                 BinderController controller = (BinderController)this.masterController.getController("BinderController");
 
                 controller.goToPage(()->{
@@ -66,7 +62,6 @@ public class MainMenuController extends AbstractController {
                 });
             }
             case "Create Deck" -> {
-                System.out.println("Create Deck executed");
                 CreateDeckController controller = (CreateDeckController)this.masterController.getController("CreateDeckController");
 
                 controller.goToPage(() -> {
@@ -75,7 +70,6 @@ public class MainMenuController extends AbstractController {
                 });
             }
             case "Manage Decks" -> {
-                System.out.println("Manage Decks executed");
                 DeckController controller = (DeckController) this.masterController.getController("DeckController");
 
                 controller.goToPage(() -> {
