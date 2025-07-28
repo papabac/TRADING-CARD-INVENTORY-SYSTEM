@@ -4,7 +4,6 @@ import com.Controller.AbstractController;
 import com.Controller.MasterController;
 import com.Model.*;
 import com.View.Deck.CreateDeckPage;
-import com.View.ErrorPage;
 import com.View.MasterView;
 import com.View.SuccessfulPage;
 
@@ -28,6 +27,7 @@ public class CreateDeckController extends AbstractController {
                     Deck temp = createNewDeck(createDeckPage.getDeckName(), createDeckPage.getDeckType());
                     if(masterModel.getCardCollection().hasAvailableCards()){
                         //insert code for adding cards to deck
+                        this.masterView.getFrame().setPage(successfulPage); //to be removed
                     }
                     else {
                         this.masterView.getFrame().setPage(successfulPage);

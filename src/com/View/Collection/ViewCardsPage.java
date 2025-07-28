@@ -9,6 +9,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+/**
+ * Shows the list of cards in the collection.
+ * @author Adrian Bacolod
+ */
 public class ViewCardsPage extends AbstractPage {
     private JScrollPane scrollPanel;
     private JPanel viewPanel;
@@ -17,13 +21,22 @@ public class ViewCardsPage extends AbstractPage {
     private JPanel labelPanel;
     private ActionListener viewActionListener;
 
-
+    /**
+     * Creates the page.
+     * @param cards the list of cards
+     * @param pageTitle the title of the page
+     * @param buttonText the text on the button
+     */
     public ViewCardsPage(ArrayList<Card> cards, String pageTitle, String buttonText){
         this.cards = cards;
         this.init(pageTitle);
         displayCards(this.cards, buttonText);
     }
 
+    /**
+     * Initializes the layout.
+     * @param pageTitle the title of the page
+     */
     public void init(String pageTitle) {
         // Set layout for content panel
         this.contentPanel.setLayout(new BorderLayout());
@@ -44,6 +57,11 @@ public class ViewCardsPage extends AbstractPage {
         this.contentPanel.add(scrollPanel, BorderLayout.CENTER);
     }
 
+    /**
+     * Displays the cards.
+     * @param cards the list of cards
+     * @param buttonText the text on the button
+     */
     public void displayCards(ArrayList<Card> cards, String buttonText){
         for(Component c: viewPanel.getComponents()){
             if(c instanceof JPanel || c instanceof Box.Filler){
@@ -58,7 +76,8 @@ public class ViewCardsPage extends AbstractPage {
             cardNames.add(new JLabel(cards.get(i).getName()));
         }
 
-       for (int j = 0; j < cardNames.size(); j++){
+        //card panels
+        for (int j = 0; j < cardNames.size(); j++){
            labelPanel = new JPanel(new BorderLayout());
            labelPanel.setPreferredSize(new Dimension(300, 50));
            labelPanel.setMaximumSize(new Dimension(500, 50));
@@ -80,13 +99,16 @@ public class ViewCardsPage extends AbstractPage {
            labelPanel.add(viewButton, BorderLayout.EAST);
            labelPanel.setBackground(Color.decode("#d1d1d1"));
 
-
            viewPanel.add(labelPanel);
            viewPanel.add(Box.createVerticalStrut(15));
         }
 
     }
 
+    /**
+     * Sets the action listeners of the buttons.
+     * @param listener The action listener to be set
+     */
     public void setViewActionListener(ActionListener listener) {
         this.viewActionListener = listener;
     }

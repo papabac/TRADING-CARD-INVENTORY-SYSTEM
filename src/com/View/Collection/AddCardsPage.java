@@ -2,13 +2,17 @@ package com.View.Collection;
 
 import com.Model.Rarity;
 import com.View.AbstractPage;
+import com.View.RoundedButton;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
+/**
+ * Page for adding a card.
+ * @author Adrian Bacolod
+ */
 public class AddCardsPage extends AbstractPage {
-
     private JPanel inputCardPanel, rarityPanel, variantPanel, pricePanel;
     private JTextField inputCardName;
     private JTextField inputPriceValue;
@@ -24,10 +28,16 @@ public class AddCardsPage extends AbstractPage {
 
     private JButton enterButton;
 
+    /**
+     * Creates the page.
+     */
     public AddCardsPage(){
         this.init();
     }
 
+    /**
+     * Initializes layout
+     */
     public void init(){
         inputCardName = new JTextField(10);
         inputPriceValue = new JTextField(10);
@@ -51,6 +61,9 @@ public class AddCardsPage extends AbstractPage {
         createEnterButton();
     }
 
+    /**
+     * Creates the text field for name input.
+     */
     public void createInputCardName(){
         inputCardName.setMaximumSize(new Dimension(200, 25));
         inputCardNameLabel.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
@@ -61,6 +74,9 @@ public class AddCardsPage extends AbstractPage {
 
     }
 
+    /**
+     * Creates the text field for price input.
+     */
     public void createInputPrice(){
         pricePanel = new JPanel();
         pricePanel.setLayout(new BoxLayout(pricePanel, BoxLayout.X_AXIS));
@@ -74,6 +90,9 @@ public class AddCardsPage extends AbstractPage {
         inputCardPanel.add(Box.createVerticalStrut(20));
     }
 
+    /**
+     * Creates the button group for the rarity.
+     */
     public void createRarityOptions(){
         rarityPanel = new JPanel();
         rarityPanel.setLayout(new BoxLayout(rarityPanel, BoxLayout.X_AXIS));
@@ -113,6 +132,9 @@ public class AddCardsPage extends AbstractPage {
 
     }
 
+    /**
+     * Creates the button group for the variant.
+     */
     public void createVariantOptions(){
         variantPanel = new JPanel();
         variantPanel.setLayout(new BoxLayout(variantPanel, BoxLayout.X_AXIS));
@@ -152,9 +174,12 @@ public class AddCardsPage extends AbstractPage {
 
     }
 
+    /**
+     * Creates the enter button the user clicks when done.
+     */
     public void createEnterButton(){
         Dimension buttonSize = new Dimension(100, 50);
-        enterButton = new JButton("Done");
+        enterButton = new RoundedButton("Done", 10);
         enterButton.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
         enterButton.setMaximumSize(buttonSize);
         enterButton.setAlignmentX(JComponent.CENTER_ALIGNMENT);
@@ -164,22 +189,38 @@ public class AddCardsPage extends AbstractPage {
 
     }
 
+    /**
+     * Sets the <code>ActionListener</code> of the enter button.
+     * @param listener the action listener
+     */
     public void setActionListener(ActionListener listener){
         this.enterButton.addActionListener(listener);
     }
 
+    /**
+     * Gets the option selected for rarity.
+     * @return Integer representation of rarity
+     */
     public int getSelectedRarity(){
         if(rarityButtonGroup.getSelection() != null){
             return Integer.parseInt(rarityButtonGroup.getSelection().getActionCommand());
         } else return -1;
     }
 
+    /**
+     * Gets the option selected for variant.
+     * @return Integer representation of variant
+     */
     public int getSelectedVariant(){
         if(variantButtonGroup.getSelection() != null){
             return Integer.parseInt(variantButtonGroup.getSelection().getActionCommand());
         } else return -1;
     }
 
+    /**
+     * Gets the text in the card name text field.
+     * @return The text in the card name text field
+     */
     public String getCardName(){
         if (!inputCardName.getText().isEmpty())
             return inputCardName.getText();
@@ -187,6 +228,10 @@ public class AddCardsPage extends AbstractPage {
         return null;
     }
 
+    /**
+     * Gets the text in the price text field.
+     * @return The text in the price text field
+     */
     public double getCardPrice(){
         double price = -1;
         if (!inputPriceValue.getText().isEmpty()) {

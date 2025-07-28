@@ -38,6 +38,7 @@ public class CreateBinderController extends AbstractController {
                     }*/
                     if(masterModel.getCardCollection().hasAvailableCards()){
                         //insert code for adding cards to binder
+                        this.masterView.getFrame().setPage(successfulPage); // remove
                     }
                     else {
                         this.masterView.getFrame().setPage(successfulPage);

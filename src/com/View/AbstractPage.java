@@ -3,14 +3,26 @@ package com.View;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * The absract page that holds the
+ * properties of all pages in the system.
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public abstract class AbstractPage extends JPanel {
     protected JLabel pageTitle;
     protected JPanel contentPanel;
 
+    /**
+     * Creates the page
+     */
     public AbstractPage(){
         initializeLayout();
     }
 
+    /**
+     * Initializes the page
+     */
     private void initializeLayout() {
         // Use BoxLayout for vertical arrangement
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -20,6 +32,10 @@ public abstract class AbstractPage extends JPanel {
         contentPanel.setAlignmentX(CENTER_ALIGNMENT);
     }
 
+    /**
+     * Sets the title of the page
+     * @param title the title of the page
+     */
     public void setPageTitle(String title) {
         if (pageTitle != null) {
             this.remove(pageTitle);
