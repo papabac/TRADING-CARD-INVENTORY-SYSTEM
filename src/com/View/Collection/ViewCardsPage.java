@@ -23,14 +23,10 @@ public class ViewCardsPage extends AbstractPage {
 
     /**
      * Creates the page.
-     * @param cards the list of cards
      * @param pageTitle the title of the page
-     * @param buttonText the text on the button
      */
-    public ViewCardsPage(ArrayList<Card> cards, String pageTitle, String buttonText){
-        this.cards = cards;
+    public ViewCardsPage(String pageTitle){
         this.init(pageTitle);
-        displayCards(this.cards, buttonText);
     }
 
     /**
@@ -90,7 +86,7 @@ public class ViewCardsPage extends AbstractPage {
            viewButton.addActionListener(e -> {
                if (viewActionListener != null) {
                    viewActionListener.actionPerformed(
-                           new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, "View")
+                           new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, buttonText)
                    );
                }
            });

@@ -14,11 +14,12 @@ public class ViewBindersPage extends AbstractPage {
     private JPanel viewPanel;
     private ArrayList<Binder> binders;
     private ArrayList<JLabel> binderNames;
+    private JPanel labelPanel;
 
     public ViewBindersPage(/*ArrayList<Binder> binders*/String buttonText){
         this.binders = binders;
         this.init();
-        displayBinders(/*this.binders*/buttonText);
+        //displayBinders(/*this.binders*/buttonText);
     }
 
     public void init() {
@@ -41,7 +42,7 @@ public class ViewBindersPage extends AbstractPage {
         this.contentPanel.add(scrollPanel, BorderLayout.CENTER);
     }
 
-    public void displayBinders(/*ArrayList<Card> cards*/ String buttonText){
+    public void displayBinders(ArrayList<Binder> binders, String buttonText){
         for(Component c: viewPanel.getComponents()){
             if(c instanceof JPanel || c instanceof Box.Filler){
                 viewPanel.remove(c);
@@ -49,18 +50,14 @@ public class ViewBindersPage extends AbstractPage {
         }
 
         viewPanel.add(Box.createVerticalStrut(20));
-        /*cardNames = new ArrayList<JLabel>();
+        binderNames = new ArrayList<>();
 
-        for (int i = 0; i < cards.size(); i++){
-            cardNames.add(new JLabel(cards.get(i).getName()));
+        for (int i = 0; i < binders.size(); i++){
+            binderNames.add(new JLabel(binders.get(i).getName()));
         }
 
-       for (int j = 0; j < cardNames.size(); j++){
-           viewPanel.add(cardNames.get(j));
-        }*/
-
-        for (int j = 0; j < 20; j++){
-            JPanel labelPanel = new JPanel(new BorderLayout());
+        for (int j = 0; j < binderNames.size(); j++){
+            labelPanel = new JPanel(new BorderLayout());
             labelPanel.setPreferredSize(new Dimension(300, 50));
             labelPanel.setBorder(BorderFactory.createEmptyBorder(5,10,5,10));
 

@@ -30,7 +30,8 @@ public class CollectionController extends AbstractController {
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
             case "View Cards" -> {
-                viewCardsPage = new ViewCardsPage(masterModel.getCardCollection().getCards(), "View Cards",  "View");
+                viewCardsPage = new ViewCardsPage("View Cards");
+                viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "View");
                 viewCardsPage.setViewActionListener(v ->{
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
