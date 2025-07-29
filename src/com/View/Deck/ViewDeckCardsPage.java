@@ -17,6 +17,7 @@ public class ViewDeckCardsPage extends AbstractPage {
     private JPanel labelPanel;
     protected JPanel btnOptionPanel;
     protected JButton btnOption;
+    private JLabel priceLabel;
     private ArrayList<JLabel> cardNames;
     private ActionListener viewActionListener;
     private ActionListener removeActionListener;
@@ -51,7 +52,7 @@ public class ViewDeckCardsPage extends AbstractPage {
 
         // For Price
         if(deck instanceof SellableDeck){
-            JLabel priceLabel = new JLabel("Price: $" + ((SellableDeck)deck).getPrice());
+            priceLabel = new JLabel("Price: $" + ((SellableDeck)deck).getPrice());
             priceLabel.setFont(new Font("Verdana", Font.BOLD, 15));
             JPanel pricePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
             pricePanel.add(priceLabel);
@@ -88,6 +89,10 @@ public class ViewDeckCardsPage extends AbstractPage {
             if (c instanceof JPanel || c instanceof Box.Filler) {
                 viewPanel.remove(c);
             }
+        }
+
+        if(deck instanceof SellableDeck){
+            priceLabel.setText("Price: $" + ((SellableDeck) deck).getPrice());
         }
         viewPanel.add(Box.createVerticalStrut(20));
         cardNames = new ArrayList<>();

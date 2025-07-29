@@ -25,12 +25,7 @@ public class ViewBinderCardsController extends AbstractController {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() instanceof Card && e.getActionCommand().equals("View")) {
-            Card selectedCard = (Card) e.getSource();
-            viewCardDetails = new ViewCardDetails();
-            viewCardDetails.displayCard(selectedCard);
-            masterView.getFrame().setPage(viewCardDetails);
-        } else if (e.getActionCommand().equals("Back")) {
+        if (e.getActionCommand().equals("Back")) {
             masterView.getFrame().setPage(viewBinderCardsPage);
         } else if (e.getActionCommand().equals("Add Card")) {
             if(binder.getNumTotalCards() < 20){
@@ -48,6 +43,9 @@ public class ViewBinderCardsController extends AbstractController {
                                 "Success",
                                 JOptionPane.INFORMATION_MESSAGE);
                         viewBinderCardsPage.displayCards(binder);
+                        if(binder instanceof SellableBinder){
+                            System.out.println(((SellableBinder) binder).getPrice());
+                        }
                         masterView.getFrame().setPage(viewBinderCardsPage);
                     }
                 });
@@ -119,7 +117,13 @@ public class ViewBinderCardsController extends AbstractController {
         viewBinderCardsPage.setRemoveActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
-                System.out.println("Remove: " + selectedCard.getName());
+                int cardIndexBin = binder.searchCard(selectedCard.getName());
+                binder.removeCard(cardIndexBin, masterModel.getCardCollection());
+                JOptionPane.showMessageDialog(masterView.getFrame(),
+                        "Card Removed!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE);
+                viewBinderCardsPage.displayCards(binder);
             }
         });
         masterView.getFrame().setPage(viewBinderCardsPage);

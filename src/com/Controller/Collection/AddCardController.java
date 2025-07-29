@@ -58,13 +58,6 @@ public class AddCardController extends AbstractController {
 
         Card card = new Card(name, rarity, variant, price);
         masterModel.getCardCollection().addCard(card);
-        System.out.println("Added card successfully to collection");
-        System.out.println(card.getName());
-        System.out.println(card.getRarity().getStringRep());
-        System.out.println(card.getVariant().getStringRep());
-        System.out.println(card.getOrigValue());
-        System.out.println(card.getIncValue());
-        System.out.println(card.getCount());
     }
 
     public boolean validateCardInfo(int rarity, int variant, double price){

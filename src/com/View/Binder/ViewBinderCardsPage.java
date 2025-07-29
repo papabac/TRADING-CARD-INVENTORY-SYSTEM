@@ -17,6 +17,7 @@ public class ViewBinderCardsPage extends AbstractPage {
     private JPanel labelPanel;
     protected JPanel btnOptionPanel;
     protected JButton btnOption;
+    private JLabel priceLabel;
     private ArrayList<JLabel> cardNames;
     private ActionListener viewActionListener;
     private ActionListener tradeActionListener;
@@ -58,7 +59,7 @@ public class ViewBinderCardsPage extends AbstractPage {
 
         //place if statement for price when non-sellable
         if (binder instanceof SellableBinder) {// For Price
-            JLabel priceLabel = new JLabel("Price: $" + ((SellableBinder) binder).getPrice());
+            priceLabel = new JLabel("Price: $" + ((SellableBinder) binder).getPrice());
             priceLabel.setFont(new Font("Verdana", Font.BOLD, 15));
             JPanel pricePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
             pricePanel.add(priceLabel);
@@ -95,6 +96,10 @@ public class ViewBinderCardsPage extends AbstractPage {
             if (c instanceof JPanel || c instanceof Box.Filler) {
                 viewPanel.remove(c);
             }
+        }
+
+        if(binder instanceof SellableBinder){
+            priceLabel.setText("Price: $" + ((SellableBinder) binder).getPrice());
         }
         viewPanel.add(Box.createVerticalStrut(20));
         cardNames = new ArrayList<>();
