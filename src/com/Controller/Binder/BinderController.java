@@ -8,6 +8,7 @@ import com.Model.Card;
 import com.Model.CardSystem;
 import com.View.*;
 import com.View.Binder.ManageBindersPage;
+import com.View.Binder.SellBinderPage;
 import com.View.Binder.ViewBindersPage;
 import com.View.Collection.ViewCardDetails;
 import com.View.Collection.ViewCardsPage;
@@ -19,6 +20,7 @@ import java.util.ArrayList;
 public class BinderController extends AbstractController {
     private ManageBindersPage manageBindersPage;
     private ViewBindersPage viewBindersPage;
+    private SellBinderPage sellBinderPage;
 
     public BinderController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -49,6 +51,16 @@ public class BinderController extends AbstractController {
                 System.out.println("Delete Binder executed");
             }
             case "Sell Binder" -> {
+                viewBindersPage = new ViewBindersPage("Sell Binder");
+                viewBindersPage.displaySellableBinders(masterModel.getBinderCollection().getBinders(), "Sell");
+                viewBindersPage.setViewActionListener(v ->{
+                    if (v.getSource() instanceof Binder){
+                        Binder selectedBinder = (Binder) v.getSource();
+                        sellBinderPage = new SellBinderPage(selectedBinder, selectedBinder.getName());
+                        masterView.getFrame().setPage(sellBinderPage);
+                    }
+                });
+                masterView.getFrame().setPage(viewBindersPage);
                 System.out.println("Sell Binder executed");
             }
         }
