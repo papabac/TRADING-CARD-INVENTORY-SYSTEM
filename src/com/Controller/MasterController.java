@@ -8,10 +8,25 @@ import com.View.MasterView;
 
 import java.util.ArrayList;
 
+/**
+ * This class is the controller of all the controllers.
+ * Also contains the card systems and main frame
+ * @author JR Santiago
+ */
+
 public class MasterController {
     private CardSystem masterModel;
     private MasterView masterView;
     private ArrayList<AbstractController> controllers;
+
+    /**
+     * stores the card systems and main frame and
+     * creates the list of controllers to be used in the whole
+     * program, tbe main menu controller is then obtained
+     * to go to the main menu
+     * @param masterModel is the card system
+     * @param masterView is the main frame of the program
+     */
 
     public MasterController(CardSystem masterModel, MasterView masterView){
         this.masterModel = masterModel;
@@ -36,6 +51,11 @@ public class MasterController {
 
         this.getController("MainMenuController").goToPage();
     }
+
+    /**
+     * Gets a controller
+     * @param name is the name of controller to get
+     */
 
     public AbstractController getController(String name){
         for(AbstractController controller: controllers){

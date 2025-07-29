@@ -12,6 +12,13 @@ import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 import java.util.Objects;
 
+/**
+ * This class is the controller responsible for
+ * handling the cards and card collection functionalities
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
+
 public class CollectionController extends AbstractController {
     private ManageCardsPage manageCardsPage;
     private ViewCardsPage viewCardsPage;
@@ -21,11 +28,25 @@ public class CollectionController extends AbstractController {
     private DecreaseCardCountView decreaseCardCountView;
     private SuccessfulPage successfulPage;
 
+    /**
+     * Stores the master components and creates a new manage cards page
+     * which is the page for the card functionalities and sets an action
+     * listener for when buttons are clicked
+     * @param masterModel is the card system
+     * @param masterView is the main frame of the program
+     * @param masterController is the master controller of all the controllers
+     */
+
     public CollectionController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
         this.manageCardsPage = new ManageCardsPage();
         this.manageCardsPage.setActionListener(this);
     }
+
+    /**
+     * Performs the functionalities based on the button clicked
+     * @param e is the button clicked or the action event that occured
+     */
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -177,11 +198,19 @@ public class CollectionController extends AbstractController {
         }
     }
 
+    /**
+     * Gets the name of the controller
+     * @return "CollectionController" (name of the class controller)
+     */
+
     @Override
     public String getControllerName() {
         return "CollectionController";
     }
 
+    /**
+     * Goes to the page set
+     */
     @Override
     public void goToPage() {
         super.goToPage();
