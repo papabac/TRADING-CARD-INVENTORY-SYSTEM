@@ -1,6 +1,5 @@
 package com.Controller.Collection;
 import com.Controller.AbstractController;
-import com.Controller.MainMenuController;
 import com.Controller.MasterController;
 import com.Model.Card;
 import com.Model.CardSystem;
@@ -9,10 +8,7 @@ import com.View.*;
 import com.View.Collection.*;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.util.ArrayList;
 import java.util.Objects;
 
 public class CollectionController extends AbstractController {
@@ -36,7 +32,7 @@ public class CollectionController extends AbstractController {
             case "View Cards" -> {
                 viewCardsPage = new ViewCardsPage("View Cards");
                 viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "View");
-                viewCardsPage.setViewActionListener(v ->{
+                viewCardsPage.setButtonActionListener(v ->{
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
                         viewCardDetails = new ViewCardDetails();
@@ -50,7 +46,7 @@ public class CollectionController extends AbstractController {
                 viewCardsPage = new ViewCardsPage("Increase Card Count");
                 viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Select");
                 masterView.getFrame().setPage(viewCardsPage);
-                viewCardsPage.setViewActionListener(v -> {
+                viewCardsPage.setButtonActionListener(v -> {
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
                         increaseCardCountView = new IncreaseCardCountView();
@@ -86,7 +82,7 @@ public class CollectionController extends AbstractController {
                 viewCardsPage = new ViewCardsPage("Decrease Card Count");
                 viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Select");
                 masterView.getFrame().setPage(viewCardsPage);
-                viewCardsPage.setViewActionListener(a -> {
+                viewCardsPage.setButtonActionListener(a -> {
                     if (a.getSource() instanceof Card) {
                         Card selectedCard = (Card) a.getSource();
                         decreaseCardCountView = new DecreaseCardCountView();
@@ -121,7 +117,7 @@ public class CollectionController extends AbstractController {
                 viewCardsPage = new ViewCardsPage("View Cards");
                 viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Sell");
                 masterView.getFrame().setPage(viewCardsPage);
-                viewCardsPage.setViewActionListener(v ->{
+                viewCardsPage.setButtonActionListener(v ->{
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
                         viewCardOptionsPage = new ViewCardOptionsPage("Sell");

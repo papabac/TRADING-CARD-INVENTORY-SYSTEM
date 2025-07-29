@@ -155,6 +155,10 @@ public class ViewBinderCardsPage extends AbstractPage {
         }
     }
 
+    public void setBtnOptionActionListener(ActionListener listener){
+        this.btnOption.addActionListener(listener);
+    }
+
     public void setViewActionListener(ActionListener listener) {
         this.viewActionListener = listener;
     }

@@ -18,7 +18,7 @@ public class ViewCardsPage extends AbstractPage {
     private JPanel viewPanel;
     private JPanel labelPanel;
     private ArrayList<JLabel> cardNames;
-    private ActionListener viewActionListener;
+    private ActionListener buttonActionListener;
 
     /**
      * Creates the page.
@@ -83,8 +83,8 @@ public class ViewCardsPage extends AbstractPage {
            Card currentCard = cards.get(j);
 
            viewButton.addActionListener(e -> {
-               if (viewActionListener != null) {
-                   viewActionListener.actionPerformed(
+               if (buttonActionListener != null) {
+                   buttonActionListener.actionPerformed(
                            new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, buttonText)
                    );
                }
@@ -103,7 +103,7 @@ public class ViewCardsPage extends AbstractPage {
      * Sets the action listeners of the buttons.
      * @param listener The action listener to be set
      */
-    public void setViewActionListener(ActionListener listener) {
-        this.viewActionListener = listener;
+    public void setButtonActionListener(ActionListener listener) {
+        this.buttonActionListener = listener;
     }
 }

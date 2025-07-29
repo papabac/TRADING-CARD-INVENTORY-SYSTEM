@@ -2,20 +2,21 @@ package com.Controller.Binder;
 
 import com.Controller.AbstractController;
 import com.Controller.MasterController;
-import com.Model.Binder;
-import com.Model.Card;
-import com.Model.CardSystem;
+import com.Model.*;
 import com.View.Binder.ViewBinderCardsPage;
 import com.View.Binder.ViewBindersPage;
 import com.View.Collection.ViewCardDetails;
 import com.View.Collection.ViewCardsPage;
 import com.View.MasterView;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 
 public class ViewBinderCardsController extends AbstractController {
     private ViewBinderCardsPage viewBinderCardsPage;
     private ViewCardDetails viewCardDetails;
+    private ViewCardsPage viewCardsPage;
     private Binder binder;
 
     public ViewBinderCardsController(CardSystem masterModel, MasterView masterView, MasterController masterController){
@@ -31,7 +32,64 @@ public class ViewBinderCardsController extends AbstractController {
             masterView.getFrame().setPage(viewCardDetails);
         } else if (e.getActionCommand().equals("Back")) {
             masterView.getFrame().setPage(viewBinderCardsPage);
+        } else if (e.getActionCommand().equals("Add Card")) {
+            if(binder.getNumTotalCards() < 20){
+                viewCardsPage = new ViewCardsPage("Add Cards to Binder");
+                ArrayList<Card> cardsToAdd = getCardsToAdd();
+                viewCardsPage.displayCards(cardsToAdd, "Add");
+                masterView.getFrame().setPage(viewCardsPage);
+                viewCardsPage.setButtonActionListener(v -> {
+                    if (v.getSource() instanceof Card) {
+                        Card selectedCard = (Card) v.getSource();
+                        int cardIndexCol = masterModel.getCardCollection().searchCard(selectedCard.getName());
+                        masterModel.getCardCollection().transferToBinder(cardIndexCol, binder);
+                        JOptionPane.showMessageDialog(masterView.getFrame(),
+                                "Card Added!",
+                                "Success",
+                                JOptionPane.INFORMATION_MESSAGE);
+                        viewBinderCardsPage.displayCards(binder);
+                        masterView.getFrame().setPage(viewBinderCardsPage);
+                    }
+                });
+            }
+            else{
+                JOptionPane.showMessageDialog(masterView.getFrame(),
+                        "This binder is already full!",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
         }
+    }
+
+    public ArrayList<Card> getCardsToAdd(){
+        ArrayList<Card> cardsToAdd = new ArrayList<>();
+        if(this.binder instanceof CollectorBinder || this.binder instanceof LuxuryBinder){
+            for(Card card: masterModel.getCardCollection().getCards()){
+                if(card.getVariant().getIntRep() > 1 && card.getCount() > 0){
+                    cardsToAdd.add(card);
+                }
+            }
+        } else if (this.binder instanceof RaresBinder) {
+            for(Card card: masterModel.getCardCollection().getCards()){
+                if(card.getRarity().getIntRep() >= 3 && card.getCount() > 0){
+                    cardsToAdd.add(card);
+                }
+            }
+        } else if (this.binder instanceof PauperBinder) {
+            for(Card card: masterModel.getCardCollection().getCards()){
+                if(card.getRarity().getIntRep() <= 2 && card.getCount() > 0){
+                    cardsToAdd.add(card);
+                }
+            }
+        } else{
+            for(Card card: masterModel.getCardCollection().getCards()){
+                if(card.getCount() > 0){
+                    cardsToAdd.add(card);
+                }
+            }
+        }
+
+        return cardsToAdd;
     }
 
     @Override
@@ -41,9 +99,9 @@ public class ViewBinderCardsController extends AbstractController {
 
     public void goToPage(Binder binder) {
         super.goToPage();
-        System.out.println(" view binder cards executed");
         this.binder = binder;
         viewBinderCardsPage = new ViewBinderCardsPage(binder);
+        viewBinderCardsPage.setBtnOptionActionListener(this);
         viewBinderCardsPage.setViewActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
