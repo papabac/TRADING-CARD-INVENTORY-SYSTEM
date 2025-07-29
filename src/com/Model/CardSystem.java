@@ -11,6 +11,11 @@ public class CardSystem {
         cardCollection = new CardCollection();
         binderCollection = new BinderCollection();
         deckCollection = new DeckCollection();
+
+        //for testing
+        Deck deck = new SellableDeck("lol");
+        deck.addCard(new Card("lol", 1,1,1));
+        deckCollection.addDeck(deck);
     }
 
     public MainMenu getMainMenu() {

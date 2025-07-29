@@ -32,6 +32,7 @@ public class MasterController {
         //Deck related controllers
         controllers.add(new DeckController(masterModel, masterView, this));
         controllers.add(new CreateDeckController(masterModel, masterView, this));
+        controllers.add(new ViewDeckCardsController(masterModel, masterView, this));
 
         this.getController("MainMenuController").goToPage();
     }

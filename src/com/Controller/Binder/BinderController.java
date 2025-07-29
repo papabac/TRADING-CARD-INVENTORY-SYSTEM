@@ -30,7 +30,6 @@ public class BinderController extends AbstractController {
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
             case "View Binders" -> {
-                System.out.println("View Binders executed");
                 viewBindersPage = new ViewBindersPage("View Binders");
                 viewBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "View");
                 ViewBinderCardsController controller = (ViewBinderCardsController) masterController.getController("ViewBinderCardsController");

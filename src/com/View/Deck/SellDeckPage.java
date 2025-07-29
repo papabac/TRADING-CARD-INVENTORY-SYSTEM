@@ -5,10 +5,11 @@ import com.View.RoundedButton;
 import javax.swing.*;
 import java.awt.*;
 
+/*
 public class SellDeckPage extends ViewDeckCardsPage{
     JButton btnCancel;
 
-    public SellDeckPage(/*Deck deck*/ String deckName){
+    public SellDeckPage(/*Deck deck String deckName){
         super(deckName);
         this.init();
     }
@@ -40,3 +41,5 @@ public class SellDeckPage extends ViewDeckCardsPage{
         }
     }
 }
+
+ */

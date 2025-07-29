@@ -103,7 +103,6 @@ public class ViewBinderCardsPage extends AbstractPage {
             cardNames.add(new JLabel(binder.getCards()[i].getName()));
         }
 
-
         for (int j = 0; j < cardNames.size(); j++) {
             labelPanel = new JPanel(new BorderLayout());
             labelPanel.setPreferredSize(new Dimension(300, 50));

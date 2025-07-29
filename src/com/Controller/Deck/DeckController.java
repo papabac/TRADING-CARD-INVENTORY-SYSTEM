@@ -1,10 +1,15 @@
 package com.Controller.Deck;
 
 import com.Controller.AbstractController;
+import com.Controller.Binder.ViewBinderCardsController;
 import com.Controller.MainMenuController;
 import com.Controller.MasterController;
+import com.Model.Binder;
 import com.Model.CardSystem;
+import com.Model.Deck;
+import com.View.Binder.ViewBindersPage;
 import com.View.Deck.ManageDecksPage;
+import com.View.Deck.ViewDecksPage;
 import com.View.MasterView;
 
 import java.awt.event.ActionEvent;
@@ -13,6 +18,7 @@ import java.util.ArrayList;
 
 public class DeckController extends AbstractController {
     private ManageDecksPage manageDecksPage;
+    private ViewDecksPage viewDecksPage;
 
     public DeckController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
@@ -25,6 +31,16 @@ public class DeckController extends AbstractController {
         switch (e.getActionCommand()) {
             case "View Decks" -> {
                 System.out.println("View Decks executed");
+                viewDecksPage = new ViewDecksPage("View Decks");
+                viewDecksPage.displayDecks(masterModel.getDeckCollection().getDecks(), "View");
+                ViewDeckCardsController controller = (ViewDeckCardsController) masterController.getController("ViewDeckCardsController");
+                viewDecksPage.setViewActionListener(v ->{
+                    if (v.getSource() instanceof Deck){
+                        Deck selectedDeck = (Deck) v.getSource();
+                        controller.goToPage(selectedDeck);
+                    }
+                });
+                masterView.getFrame().setPage(viewDecksPage);
             }
             case "Create Deck" -> {
                 masterController.getController("CreateDeckController").goToPage();
