@@ -12,7 +12,6 @@ public class ViewCardOptionsPage extends ViewCardDetails {
     JPanel buttonPanel;
     private ActionListener optionListener;
 
-
     public ViewCardOptionsPage(String option){
         super();
         this.init(option);

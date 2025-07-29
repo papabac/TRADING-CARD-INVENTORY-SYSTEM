@@ -91,7 +91,7 @@ public class ViewBinderCardsPage extends AbstractPage {
         btnOptionPanel.add(btnOption);
 
         //Set Price Option
-        if(binder instanceof LuxuryBinder){
+        if(binder instanceof LuxuryBinder && btnOption.getText().equals("Add Card")){
             btnOption2 = new RoundedButton("Set Price", 10);
             btnOption2.setFont(new Font("Arial", Font.BOLD, 15));
             btnOptionPanel.add(btnOption2);

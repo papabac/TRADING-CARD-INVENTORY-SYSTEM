@@ -10,15 +10,19 @@ import com.View.*;
 import com.View.Binder.ManageBindersPage;
 import com.View.Binder.ViewBindersPage;
 import com.View.Collection.ViewCardDetails;
+import com.View.Collection.ViewCardOptionsPage;
 import com.View.Collection.ViewCardsPage;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class BinderController extends AbstractController {
     private ManageBindersPage manageBindersPage;
     private ViewBindersPage viewBindersPage;
+    private ViewBindersPage deleteBindersPage;
 
     public BinderController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -46,7 +50,31 @@ public class BinderController extends AbstractController {
             }
 
             case "Delete Binder" -> {
-                System.out.println("Delete Binder executed");
+                deleteBindersPage = new ViewBindersPage("Delete Binder");
+                deleteBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "Delete");
+                deleteBindersPage.setViewActionListener(v ->{
+                    if (v.getSource() instanceof Binder){
+                        String binderName = ((Binder) v.getSource()).getName();
+                        int result = JOptionPane.showConfirmDialog(
+                                masterView.getFrame(),
+                                "Are you sure you want to delete " + binderName + " Binder?",
+                                "Confirm Delete",
+                                JOptionPane.OK_CANCEL_OPTION);
+                        if(result == JOptionPane.OK_OPTION){
+                            int binderIndex = masterModel.getBinderCollection().searchBinder(binderName);
+                            masterModel.getBinderCollection().deleteBinder(binderIndex, masterModel.getCardCollection());
+                            JOptionPane.showMessageDialog(
+                                    masterView.getFrame(),
+                                    binderName + " Binder deleted.\nCards have been added back to your collection.",
+                                    "Delete Successful",
+                                    JOptionPane.INFORMATION_MESSAGE
+                            );
+                            System.out.println("Num Binders: "+masterModel.getBinderCollection().getNumBinders());
+                            deleteBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "Delete");
+                        }
+                    }
+                });
+                masterView.getFrame().setPage(deleteBindersPage);
             }
             case "Sell Binder" -> {
                 System.out.println("Sell Binder executed");
