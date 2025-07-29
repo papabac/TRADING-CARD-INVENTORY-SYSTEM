@@ -76,7 +76,7 @@ public class ViewBindersPage extends AbstractPage {
             });
 
             labelPanel.add(binderNames.get(j), BorderLayout.WEST);
-            labelPanel.add(new RoundedButton(buttonText, 10), BorderLayout.EAST);
+            labelPanel.add(viewButton, BorderLayout.EAST);
             labelPanel.setBackground(Color.decode("#d1d1d1"));
 
             viewPanel.add(labelPanel);

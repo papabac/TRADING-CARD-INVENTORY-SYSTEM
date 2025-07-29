@@ -33,12 +33,14 @@ public class BinderController extends AbstractController {
                 System.out.println("View Binders executed");
                 viewBindersPage = new ViewBindersPage("View Binders");
                 viewBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "View");
+                ViewBinderCardsController controller = (ViewBinderCardsController) masterController.getController("ViewBinderCardsController");
                 viewBindersPage.setViewActionListener(v ->{
-                    if (v.getSource() instanceof Binder) {
+                    if (v.getSource() instanceof Binder){
                         Binder selectedBinder = (Binder) v.getSource();
-                        masterController.getController("ViewBinderCardsPage").goToPage();
+                        controller.goToPage(selectedBinder);
                     }
                 });
+                masterView.getFrame().setPage(viewBindersPage);
             }
             case "Create Binder" -> {
                 masterController.getController("CreateBinderController").goToPage();

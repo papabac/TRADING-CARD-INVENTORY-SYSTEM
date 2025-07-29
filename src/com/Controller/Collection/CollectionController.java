@@ -118,7 +118,8 @@ public class CollectionController extends AbstractController {
                 });
             }
             case "Sell Card" -> {
-                viewCardsPage = new ViewCardsPage(masterModel.getCardCollection().getCards(), "View Cards",  "Sell");
+                viewCardsPage = new ViewCardsPage("View Cards");
+                viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Sell");
                 masterView.getFrame().setPage(viewCardsPage);
                 viewCardsPage.setViewActionListener(v ->{
                     if (v.getSource() instanceof Card) {
@@ -129,7 +130,7 @@ public class CollectionController extends AbstractController {
                         viewCardOptionsPage.setOptionActionListener(z ->{
                             if (Objects.equals(z.getActionCommand(), "Sell")){
                                 masterModel.getCardCollection().removeCard(selectedCard.getName());
-                                successfulPage = new SuccessfulPage("Card sold successfully");
+                                successfulPage = new SuccessfulPage("Card Sold Successfully!");
                                 masterView.getFrame().setPage(successfulPage);
                                 Seller.sellCard(selectedCard);
                                 masterView.getFrame().updateMoney();

@@ -22,9 +22,9 @@ public class ViewBinderCardsPage extends AbstractPage {
     private ActionListener tradeActionListener;
     private ActionListener removeActionListener;
 
-    public ViewBinderCardsPage(Binder binder){
+    public ViewBinderCardsPage(Binder binder) {
         String binderType;
-        if(binder instanceof PauperBinder){
+        if (binder instanceof PauperBinder) {
             binderType = "Pauper";
         } else if (binder instanceof RaresBinder) {
             binderType = "Rares";
@@ -47,7 +47,7 @@ public class ViewBinderCardsPage extends AbstractPage {
 
         // For Info
         infoPanel = new JPanel(new BorderLayout());
-        infoPanel.setBorder(BorderFactory.createEmptyBorder(5,30,5,30));
+        infoPanel.setBorder(BorderFactory.createEmptyBorder(5, 30, 5, 30));
 
         // For Type
         JLabel typeLabel = new JLabel("Type: " + binderType);
@@ -57,8 +57,8 @@ public class ViewBinderCardsPage extends AbstractPage {
         infoPanel.add(typeLabel, BorderLayout.WEST);
 
         //place if statement for price when non-sellable
-        if(binder instanceof SellableBinder){// For Price
-            JLabel priceLabel = new JLabel("Price: $" + ((SellableBinder)binder).getPrice());
+        if (binder instanceof SellableBinder) {// For Price
+            JLabel priceLabel = new JLabel("Price: $" + ((SellableBinder) binder).getPrice());
             priceLabel.setFont(new Font("Verdana", Font.BOLD, 15));
             JPanel pricePanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
             pricePanel.add(priceLabel);
@@ -70,7 +70,7 @@ public class ViewBinderCardsPage extends AbstractPage {
         // Create the panel that will hold cards
         viewPanel = new JPanel();
         viewPanel.setLayout(new BoxLayout(viewPanel, BoxLayout.Y_AXIS));
-        viewPanel.setBorder(BorderFactory.createEmptyBorder(10,30,10,30));
+        viewPanel.setBorder(BorderFactory.createEmptyBorder(10, 30, 10, 30));
         contentPanel.add(viewPanel);
 
         // Create scroll pane with viewPanel as its view
@@ -90,53 +90,81 @@ public class ViewBinderCardsPage extends AbstractPage {
         this.contentPanel.add(btnOptionPanel, BorderLayout.SOUTH);
     }
 
-    public void displayCards(Binder binder){
-        for(Component c: viewPanel.getComponents()){
-            if(c instanceof JPanel || c instanceof Box.Filler){
+    public void displayCards(Binder binder) {
+        for (Component c : viewPanel.getComponents()) {
+            if (c instanceof JPanel || c instanceof Box.Filler) {
                 viewPanel.remove(c);
             }
         }
         viewPanel.add(Box.createVerticalStrut(20));
         cardNames = new ArrayList<>();
 
-        for (int i = 0; i < binder.getNumTotalCards(); i++){
+        for (int i = 0; i < binder.getNumTotalCards(); i++) {
             cardNames.add(new JLabel(binder.getCards()[i].getName()));
         }
 
 
-        for (int j = 0; j < cardNames.size(); j++){
+        for (int j = 0; j < cardNames.size(); j++) {
             labelPanel = new JPanel(new BorderLayout());
             labelPanel.setPreferredSize(new Dimension(300, 50));
             labelPanel.setMaximumSize(new Dimension(500, 50));
-            labelPanel.setBorder(BorderFactory.createEmptyBorder(5,10,5,10));
+            labelPanel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
             cardNames.get(j).setFont(new Font("Comic Sans MS", Font.BOLD, 20));
 
             JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+            Card currentCard = binder.getCards()[j];
 
             // place if statement for trade button when binder is sellable
             JButton btnView = new RoundedButton("View", 10);
             btnView.addActionListener(e -> {
                 if (viewActionListener != null) {
                     viewActionListener.actionPerformed(
-                            new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, buttonText)
+                            new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, "View")
                     );
                 }
             });
             JButton btnTrade = new RoundedButton("Trade", 10);
+            btnTrade.addActionListener(e -> {
+                if (tradeActionListener != null) {
+                    tradeActionListener.actionPerformed(
+                            new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, "Trade")
+                    );
+                }
+            });
             JButton btnRemove = new RoundedButton("Remove", 10);
+            btnRemove.addActionListener(e -> {
+                if (removeActionListener != null) {
+                    removeActionListener.actionPerformed(
+                            new ActionEvent(currentCard, ActionEvent.ACTION_PERFORMED, "Remove")
+                    );
+                }
+            });
 
             buttonPanel.add(btnView);
-            if(!(binder instanceof SellableBinder)){
+            if (!(binder instanceof SellableBinder)) {
                 buttonPanel.add(btnTrade);
             }
             buttonPanel.add(btnRemove);
             buttonPanel.setBackground(Color.decode("#d1d1d1"));
 
+            labelPanel.add(cardNames.get(j), BorderLayout.WEST);
             labelPanel.add(buttonPanel, BorderLayout.EAST);
-
             labelPanel.setBackground(Color.decode("#d1d1d1"));
+
             viewPanel.add(labelPanel);
             viewPanel.add(Box.createVerticalStrut(15));
         }
+    }
+
+    public void setViewActionListener(ActionListener listener) {
+        this.viewActionListener = listener;
+    }
+
+    public void setTradeActionListener(ActionListener listener) {
+        this.tradeActionListener = listener;
+    }
+
+    public void setRemoveActionListener(ActionListener listener) {
+        this.removeActionListener = listener;
     }
 }
