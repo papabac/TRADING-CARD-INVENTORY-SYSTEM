@@ -92,9 +92,10 @@ public class DeckController extends AbstractController {
         masterView.getFrame().setPage(manageDecksPage);
         ActionListener listener = e -> {
             if(e.getActionCommand().equalsIgnoreCase("Back")){
-                masterController.getController("MainMenu").goToPage();
+                masterController.getController("MainMenuController").goToPage();
                 runnable.run();
             }
         };
+        masterView.getFrame().setBackButtonActionListener(listener);
     }
 }

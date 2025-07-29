@@ -1,24 +1,17 @@
 package com.Controller.Binder;
 
 import com.Controller.AbstractController;
-import com.Controller.MainMenuController;
 import com.Controller.MasterController;
 import com.Model.Binder;
-import com.Model.Card;
 import com.Model.CardSystem;
 import com.View.*;
 import com.View.Binder.ManageBindersPage;
 import com.View.Binder.SellBinderPage;
 import com.View.Binder.ViewBindersPage;
-import com.View.Collection.ViewCardDetails;
-import com.View.Collection.ViewCardOptionsPage;
-import com.View.Collection.ViewCardsPage;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.ArrayList;
-import java.util.Arrays;
 
 public class BinderController extends AbstractController {
     private ManageBindersPage manageBindersPage;
@@ -105,9 +98,10 @@ public class BinderController extends AbstractController {
 
         ActionListener listener = e -> {
             if(e.getActionCommand().equalsIgnoreCase("Back")){
-                masterController.getController("MainMenu").goToPage();
+                masterController.getController("MainMenuController").goToPage();
                 runnable.run();
             }
         };
+        masterView.getFrame().setBackButtonActionListener(listener);
     }
 }
