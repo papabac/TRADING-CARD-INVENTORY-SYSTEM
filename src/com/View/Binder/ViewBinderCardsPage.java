@@ -17,6 +17,7 @@ public class ViewBinderCardsPage extends AbstractPage {
     private JPanel labelPanel;
     protected JPanel btnOptionPanel;
     protected JButton btnOption;
+    protected JButton btnOption2;
     private JLabel priceLabel;
     private ArrayList<JLabel> cardNames;
     private ActionListener viewActionListener;
@@ -82,12 +83,20 @@ public class ViewBinderCardsPage extends AbstractPage {
         // Add scroll panel to content panel
         this.contentPanel.add(scrollPanel, BorderLayout.CENTER);
 
+        btnOptionPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+
         // Add Card Button
         btnOption = new RoundedButton("Add Card", 10);
         btnOption.setFont(new Font("Arial", Font.BOLD, 15));
-
-        btnOptionPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
         btnOptionPanel.add(btnOption);
+
+        //Set Price Option
+        if(binder instanceof LuxuryBinder){
+            btnOption2 = new RoundedButton("Set Price", 10);
+            btnOption2.setFont(new Font("Arial", Font.BOLD, 15));
+            btnOptionPanel.add(btnOption2);
+        }
+
         this.contentPanel.add(btnOptionPanel, BorderLayout.SOUTH);
     }
 
@@ -162,6 +171,9 @@ public class ViewBinderCardsPage extends AbstractPage {
 
     public void setBtnOptionActionListener(ActionListener listener){
         this.btnOption.addActionListener(listener);
+        if(btnOption2 != null){
+            this.btnOption2.addActionListener(listener);
+        }
     }
 
     public void setViewActionListener(ActionListener listener) {

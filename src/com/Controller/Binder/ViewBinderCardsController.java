@@ -56,6 +56,8 @@ public class ViewBinderCardsController extends AbstractController {
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
             }
+        } else if (e.getActionCommand().equals("Set Price")) {
+            System.out.println("Set Price " + binder.getName());
         }
     }
 
