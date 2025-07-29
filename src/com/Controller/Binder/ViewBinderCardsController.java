@@ -178,7 +178,7 @@ public class ViewBinderCardsController extends AbstractController {
                                String.format("Name: %s\n", binder.getTrader().getIncomingCard().getName()) +
                                String.format("Rarity: %s\n", binder.getTrader().getIncomingCard().getRarity().getStringRep()) +
                                String.format("Variant: %s\n", binder.getTrader().getIncomingCard().getVariant().getStringRep()) +
-                               String.format("Price: $%.2f\n\n", binder.getTrader().getIncomingCard().getIncValue()) +
+                               String.format("Price: $%.2f\n", binder.getTrader().getIncomingCard().getIncValue()) +
                                              "=================================\n" +
                                              "OUTGOING CARD:\n" +
                                String.format("Name: %s\n", binder.getTrader().getOutgoingCard().getName()) +

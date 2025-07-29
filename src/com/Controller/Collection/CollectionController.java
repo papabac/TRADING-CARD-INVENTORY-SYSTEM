@@ -9,6 +9,7 @@ import com.View.Collection.*;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class CollectionController extends AbstractController {
@@ -30,8 +31,14 @@ public class CollectionController extends AbstractController {
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
             case "View Cards" -> {
+                ArrayList<Card> availableCards = new ArrayList<>();
+                for(Card card: masterModel.getCardCollection().getCards()){
+                    if(card.getCount() > 0){
+                        availableCards.add(card);
+                    }
+                }
                 viewCardsPage = new ViewCardsPage("View Cards");
-                viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "View");
+                viewCardsPage.displayCards(availableCards, "View");
                 viewCardsPage.setButtonActionListener(v ->{
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
@@ -51,27 +58,31 @@ public class CollectionController extends AbstractController {
                         Card selectedCard = (Card) v.getSource();
                         increaseCardCountView = new IncreaseCardCountView();
                         masterView.getFrame().setPage(increaseCardCountView);
-
                         increaseCardCountView.setActionListener(i -> {
                             if ("Done".equals(i.getActionCommand())) {
-                                try {
-                                    int count = increaseCardCountView.getIncreasedCount();
-                                        selectedCard.increaseCount(count);
+                                int count = increaseCardCountView.getCount();
+                                if(count < 0){
+                                    JOptionPane.showMessageDialog(
+                                            masterView.getFrame(),
+                                            "Invalid input.\nPlease try again.",
+                                            "Error",
+                                            JOptionPane.ERROR_MESSAGE
+                                    );
+                                } else{
+                                    selectedCard.increaseCount(count);
+                                    String message = "Increase Card Count Successful!\n" +
+                                       String.format("Previous card count: %d\n", selectedCard.getCount() - count) +
+                                       String.format("New card count: %d\n", selectedCard.getCount());
 
-                                        successfulPage = new SuccessfulPage("Card count increased!");
-                                        successfulPage.setActionListener(j -> {
-                                            if ("Proceed".equals(j.getActionCommand())) {
-                                                masterController.getController("MainMenuController").goToPage();
-                                            }
-                                        });
-                                        masterView.getFrame().setPage(successfulPage);
-
-                                } catch (NumberFormatException c) {
-                                    JOptionPane.showMessageDialog(masterView.getFrame(),
-                                            "Invalid",
-                                            "Invalid Input",
-                                            JOptionPane.ERROR_MESSAGE);
+                                    JOptionPane.showMessageDialog(
+                                            masterView.getFrame(),
+                                            message,
+                                            "Successful",
+                                            JOptionPane.INFORMATION_MESSAGE
+                                    );
                                 }
+                                viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Select");
+                                masterView.getFrame().setPage(viewCardsPage);
                             }
                         });
                     }
@@ -79,35 +90,53 @@ public class CollectionController extends AbstractController {
             }
 
             case "Decrease Card Count" -> {
+                ArrayList<Card> availableCards = new ArrayList<>();
+                for(Card card: masterModel.getCardCollection().getCards()){
+                    if(card.getCount() > 0){
+                        availableCards.add(card);
+                    }
+                }
                 viewCardsPage = new ViewCardsPage("Decrease Card Count");
-                viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Select");
+                viewCardsPage.displayCards(availableCards, "Select");
                 masterView.getFrame().setPage(viewCardsPage);
                 viewCardsPage.setButtonActionListener(a -> {
                     if (a.getSource() instanceof Card) {
                         Card selectedCard = (Card) a.getSource();
                         decreaseCardCountView = new DecreaseCardCountView();
                         masterView.getFrame().setPage(decreaseCardCountView);
-
                         decreaseCardCountView.setActionListener(b -> {
                             if ("Done".equals(b.getActionCommand())) {
-                                try {
-                                    int count = decreaseCardCountView.getDecreasedCount();
+                                int count = decreaseCardCountView.getCount();
+                                if(count < 0){
+                                    JOptionPane.showMessageDialog(
+                                            masterView.getFrame(),
+                                            "Invalid input.\nPlease try again.",
+                                            "Error",
+                                            JOptionPane.ERROR_MESSAGE
+                                    );
+                                } else if (count > selectedCard.getCount()) {
+                                    JOptionPane.showMessageDialog(
+                                            masterView.getFrame(),
+                                            "Count inputted is greater than the card count.\n" +
+                                                     "Current Card Count: " + selectedCard.getCount(),
+                                            "Error",
+                                            JOptionPane.ERROR_MESSAGE
+                                    );
+                                } else{
                                     selectedCard.decreaseCount(count);
+                                    String message = "Decrease Card Count Successful!\n" +
+                                       String.format("Previous card count: %d\n", selectedCard.getCount() + count) +
+                                       String.format("New card count: %d\n", selectedCard.getCount());
 
-                                    successfulPage = new SuccessfulPage("Card count decreased!");
-                                    successfulPage.setActionListener(d -> {
-                                        if ("Proceed".equals(d.getActionCommand())) {
-                                            masterController.getController("MainMenuController").goToPage();
-                                        }
-                                    });
-                                    masterView.getFrame().setPage(successfulPage);
-
-                                } catch (NumberFormatException c) {
-                                    JOptionPane.showMessageDialog(masterView.getFrame(),
-                                            "Invalid",
-                                            "Invalid Input",
-                                            JOptionPane.ERROR_MESSAGE);
+                                    JOptionPane.showMessageDialog(
+                                            masterView.getFrame(),
+                                            message,
+                                            "Successful",
+                                            JOptionPane.INFORMATION_MESSAGE
+                                    );
                                 }
+                                viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Select");
+                                masterView.getFrame().setPage(viewCardsPage);
                             }
                         });
                     }

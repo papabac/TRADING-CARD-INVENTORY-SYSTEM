@@ -60,12 +60,14 @@ public class IncreaseCardCountView extends AbstractPage {
 
     }
 
-    public int getIncreasedCount(){
-        if (!inputCount.getText().isEmpty())
-            return Integer.parseInt(inputCount.getText());
-
-        return -1;
-
+    public int getCount(){
+        int count = -1;
+        if (!inputCount.getText().isEmpty()) {
+            try {
+                count = Integer.parseInt(inputCount.getText());
+            }catch (Exception _){}
+        }
+        return count;
     }
 
     public void setActionListener(ActionListener listener){
