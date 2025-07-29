@@ -22,7 +22,6 @@ public class BinderController extends AbstractController {
     private ViewBindersPage viewBindersPage;
     private SellBinderPage sellBinderPage;
     private ViewBindersPage deleteBindersPage;
-    private SuccessfulPage successfulPage;
 
     public BinderController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -88,22 +87,22 @@ public class BinderController extends AbstractController {
                 viewBindersPage.setViewActionListener(v -> {
                     if (v.getSource() instanceof SellableBinder) {
                         SellableBinder selectedBinder = (SellableBinder) v.getSource();
-                        sellBinderPage = new SellBinderPage(selectedBinder, selectedBinder.getName());
+                        sellBinderPage = new SellBinderPage(selectedBinder);
                         masterView.getFrame().setPage(sellBinderPage);
                         sellBinderPage.setSellActionListener(z -> {
                             if (Objects.equals(z.getActionCommand(), "Sell")) {
                                 double moneyReceived = Seller.sellBinder(masterModel.getBinderCollection(), selectedBinder);
                                 masterView.getFrame().updateMoney();
                                 String message = "Binder sold successfully!\n" +
-                                                 String.format("Binder Value: $%.2f\n", selectedBinder.getPrice()) +
-                                                 String.format("Handling fee: $%.2f * %.2f = $%.2f\n",
-                                                         selectedBinder.getPrice(), selectedBinder.getTax(),
-                                                         selectedBinder.getPrice() * selectedBinder.getTax()) +
-                                                 String.format("Total Received: $%.2f", moneyReceived);
+                                   String.format("Binder Value: $%.2f\n", selectedBinder.getPrice()) +
+                                   String.format("Handling fee: $%.2f * %.2f = $%.2f\n",
+                                                 selectedBinder.getPrice(), selectedBinder.getTax(),
+                                                 selectedBinder.getPrice() * selectedBinder.getTax()) +
+                                   String.format("Amount Received: $%.2f", moneyReceived);
                                 JOptionPane.showMessageDialog(
                                         masterView.getFrame(),
                                         message,
-                                        "Successful",
+                                        "Binder Sold",
                                         JOptionPane.INFORMATION_MESSAGE
                                 );
                                 masterController.getController("MainMenuController").goToPage();
@@ -115,7 +114,6 @@ public class BinderController extends AbstractController {
                     }
                 });
                 masterView.getFrame().setPage(viewBindersPage);
-                System.out.println("Sell Binder executed");
             }
         }
     }

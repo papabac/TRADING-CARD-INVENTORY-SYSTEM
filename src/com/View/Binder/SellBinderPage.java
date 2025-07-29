@@ -12,9 +12,7 @@ public class SellBinderPage extends ViewBinderCardsPage {
     JButton btnCancel;
     private ActionListener listener;
 
-
-
-    public SellBinderPage(Binder binder, String binderName){
+    public SellBinderPage(Binder binder){
         super(binder);
         this.init();
     }
