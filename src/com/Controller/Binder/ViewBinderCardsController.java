@@ -194,6 +194,9 @@ public class ViewBinderCardsController extends AbstractController {
                                 "Trade Successful",
                                 JOptionPane.INFORMATION_MESSAGE
                         );
+                    } else{
+                        int cardInd = masterModel.getCardCollection().searchCard(incomingCard.getName());
+                        masterModel.getCardCollection().getCards().get(cardInd).decreaseCount(1);
                     }
                     masterView.getFrame().setPage(viewBinderCardsPage);
                     viewBinderCardsPage.displayCards(binder);
