@@ -4,6 +4,8 @@ import com.Controller.AbstractController;
 import com.Controller.MasterController;
 import com.Model.Binder;
 import com.Model.CardSystem;
+import com.Model.SellableBinder;
+import com.Model.Seller;
 import com.View.*;
 import com.View.Binder.ManageBindersPage;
 import com.View.Binder.SellBinderPage;
@@ -12,12 +14,14 @@ import com.View.Binder.ViewBindersPage;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Objects;
 
 public class BinderController extends AbstractController {
     private ManageBindersPage manageBindersPage;
     private ViewBindersPage viewBindersPage;
     private SellBinderPage sellBinderPage;
     private ViewBindersPage deleteBindersPage;
+    private SuccessfulPage successfulPage;
 
     public BinderController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -74,11 +78,32 @@ public class BinderController extends AbstractController {
             case "Sell Binder" -> {
                 viewBindersPage = new ViewBindersPage("Sell Binder");
                 viewBindersPage.displaySellableBinders(masterModel.getBinderCollection().getBinders(), "Sell");
-                viewBindersPage.setViewActionListener(v ->{
-                    if (v.getSource() instanceof Binder){
-                        Binder selectedBinder = (Binder) v.getSource();
+                viewBindersPage.setViewActionListener(v -> {
+                    if (v.getSource() instanceof Binder) {
+                        SellableBinder selectedBinder = (SellableBinder) v.getSource();
                         sellBinderPage = new SellBinderPage(selectedBinder, selectedBinder.getName());
                         masterView.getFrame().setPage(sellBinderPage);
+                        sellBinderPage.setSellActionListener(z -> {
+                            if (Objects.equals(z.getActionCommand(), "Sell")) {
+                                masterModel.getBinderCollection().deleteBinder(
+                                        masterModel.getBinderCollection().searchBinder(selectedBinder.getName()),
+                                        masterModel.getCardCollection()
+                                );
+
+                                successfulPage = new SuccessfulPage("Binder Sold Successfully!");
+                                masterView.getFrame().setPage(successfulPage);
+                                Seller.sellBinder(selectedBinder);
+                                masterView.getFrame().updateMoney();
+                                successfulPage.setActionListener(d -> {
+                                    if ("Proceed".equals(d.getActionCommand())) {
+                                        masterController.getController("MainMenuController").goToPage();
+                                    }
+                                });
+                            }
+                            else if (Objects.equals(z.getActionCommand(), "Cancel")) {
+                                masterController.getController("MainMenuController").goToPage();
+                            }
+                        });
                     }
                 });
                 masterView.getFrame().setPage(viewBindersPage);
@@ -86,6 +111,8 @@ public class BinderController extends AbstractController {
             }
         }
     }
+
+
 
     @Override
     public String getControllerName() {

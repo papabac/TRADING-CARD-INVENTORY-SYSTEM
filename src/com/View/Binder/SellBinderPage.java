@@ -6,9 +6,12 @@ import com.View.RoundedButton;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
 
 public class SellBinderPage extends ViewBinderCardsPage {
     JButton btnCancel;
+    private ActionListener listener;
+
 
 
     public SellBinderPage(Binder binder, String binderName){
@@ -21,6 +24,24 @@ public class SellBinderPage extends ViewBinderCardsPage {
         btnOption.setText("Sell");
         btnCancel = new RoundedButton("Cancel", 10);
         btnCancel.setFont(new Font("Arial", Font.BOLD, 15));
+
+        btnOption.setActionCommand("Sell");
+        btnCancel.setActionCommand("Cancel");
+
+        btnOption.addActionListener(listener);
+        btnCancel.addActionListener(listener);
+
+        btnOption.addActionListener(e -> {
+            if (listener != null) {
+                listener.actionPerformed(e);
+            }
+        });
+
+        btnCancel.addActionListener(e -> {
+            if (listener != null) {
+                listener.actionPerformed(e);
+            }
+        });
 
         btnOptionPanel.add(btnCancel);
     }
@@ -41,6 +62,11 @@ public class SellBinderPage extends ViewBinderCardsPage {
                 }
             }
         }
+    }
+
+    public void setSellActionListener(ActionListener listener){
+        this.listener = listener;
+
     }
 }
 
