@@ -14,6 +14,7 @@ import com.View.Binder.ViewBindersPage;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 import java.util.Objects;
 
 public class BinderController extends AbstractController {
@@ -77,28 +78,35 @@ public class BinderController extends AbstractController {
             }
             case "Sell Binder" -> {
                 viewBindersPage = new ViewBindersPage("Sell Binder");
-                viewBindersPage.displaySellableBinders(masterModel.getBinderCollection().getBinders(), "Sell");
+                ArrayList<Binder> sellableBinders = new ArrayList<>();
+                for(Binder binder: masterModel.getBinderCollection().getBinders()){
+                    if(binder instanceof SellableBinder){
+                        sellableBinders.add(binder);
+                    }
+                }
+                viewBindersPage.displayBinders(sellableBinders, "Sell");
                 viewBindersPage.setViewActionListener(v -> {
-                    if (v.getSource() instanceof Binder) {
+                    if (v.getSource() instanceof SellableBinder) {
                         SellableBinder selectedBinder = (SellableBinder) v.getSource();
                         sellBinderPage = new SellBinderPage(selectedBinder, selectedBinder.getName());
                         masterView.getFrame().setPage(sellBinderPage);
                         sellBinderPage.setSellActionListener(z -> {
                             if (Objects.equals(z.getActionCommand(), "Sell")) {
-                                masterModel.getBinderCollection().deleteBinder(
-                                        masterModel.getBinderCollection().searchBinder(selectedBinder.getName()),
-                                        masterModel.getCardCollection()
-                                );
-
-                                successfulPage = new SuccessfulPage("Binder Sold Successfully!");
-                                masterView.getFrame().setPage(successfulPage);
-                                Seller.sellBinder(selectedBinder);
+                                double moneyReceived = Seller.sellBinder(masterModel.getBinderCollection(), selectedBinder);
                                 masterView.getFrame().updateMoney();
-                                successfulPage.setActionListener(d -> {
-                                    if ("Proceed".equals(d.getActionCommand())) {
-                                        masterController.getController("MainMenuController").goToPage();
-                                    }
-                                });
+                                String message = "Binder sold successfully!\n" +
+                                                 String.format("Binder Value: $%.2f\n", selectedBinder.getPrice()) +
+                                                 String.format("Handling fee: $%.2f * %.2f = $%.2f\n",
+                                                         selectedBinder.getPrice(), selectedBinder.getTax(),
+                                                         selectedBinder.getPrice() * selectedBinder.getTax()) +
+                                                 String.format("Total Received: $%.2f", moneyReceived);
+                                JOptionPane.showMessageDialog(
+                                        masterView.getFrame(),
+                                        message,
+                                        "Successful",
+                                        JOptionPane.INFORMATION_MESSAGE
+                                );
+                                masterController.getController("MainMenuController").goToPage();
                             }
                             else if (Objects.equals(z.getActionCommand(), "Cancel")) {
                                 masterController.getController("MainMenuController").goToPage();

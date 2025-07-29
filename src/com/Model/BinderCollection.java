@@ -48,6 +48,16 @@ public class BinderCollection {
     public void addBinder(Binder binder){
         this.binders.add(binder);
         numBinders++;
+        Sorter.sortBinders(this.binders);
+    }
+
+    /**
+     * Removes a binder from the collection.
+     * @param binder The binder to be removed
+     */
+    public void removeBinder(Binder binder){
+        this.binders.remove(binder);
+        this.numBinders--;
     }
 
     /**

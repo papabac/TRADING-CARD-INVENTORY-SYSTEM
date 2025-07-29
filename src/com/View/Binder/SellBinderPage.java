@@ -53,7 +53,8 @@ public class SellBinderPage extends ViewBinderCardsPage {
                     if(d instanceof JPanel){
                         for(Component e: ((JPanel) d).getComponents()){
                             if(e instanceof JButton){
-                                if(((JButton) e).getText().equals("Remove")){
+                                if(((JButton) e).getText().equals("Remove") ||
+                                   ((JButton) e).getText().equals("View")){
                                     ((JPanel) d).remove(e);
                                 }
                             }
@@ -62,11 +63,17 @@ public class SellBinderPage extends ViewBinderCardsPage {
                 }
             }
         }
+        for(Component c: this.btnOptionPanel.getComponents()){
+            if(c instanceof JButton){
+                if(((JButton) c).getText().equals("Set Price")){
+                    btnOptionPanel.remove(c);
+                }
+            }
+        }
     }
 
     public void setSellActionListener(ActionListener listener){
         this.listener = listener;
-
     }
 }
 

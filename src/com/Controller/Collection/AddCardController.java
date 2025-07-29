@@ -26,7 +26,6 @@ public class AddCardController extends AbstractController {
     public void actionPerformed(ActionEvent e) {
         switch(e.getActionCommand()){
             case "Done" -> {
-
                 if(addCardsPage.getCardName() != null && validateCardInfo(addCardsPage.getSelectedRarity(), addCardsPage.getSelectedVariant(), addCardsPage.getCardPrice())) {
                     int cardIndex = masterModel.getCardCollection().searchCard(addCardsPage.getCardName());
                     if(cardIndex == -1) {
@@ -34,8 +33,17 @@ public class AddCardController extends AbstractController {
                         this.masterView.getFrame().setPage(successfulPage);
                     }
                     else{
-                        System.out.println("Card already exists");
-                        //ask user to increase card count instead
+                        int result = JOptionPane.showConfirmDialog(
+                                masterView.getFrame(),
+                                "A card with this name already exists in your collection.\n" +
+                                        "Would you like to increase its count instead?",
+                                "Warning",
+                                JOptionPane.YES_NO_OPTION
+                        );
+                        if(result == JOptionPane.YES_OPTION){
+                            masterModel.getCardCollection().getCards().get(cardIndex).increaseCount(1);
+                            this.masterView.getFrame().setPage(successfulPage);
+                        }
                     }
                 }else {
                     JOptionPane.showMessageDialog(masterView.getFrame(),

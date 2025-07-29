@@ -39,6 +39,7 @@ public class DeckCollection {
     public void createDeck(String name) {
         this.decks.add(new Deck(name));
         numDecks++;
+        Sorter.sortDecks(this.decks);
     }
 
     /**
@@ -48,6 +49,16 @@ public class DeckCollection {
     public void addDeck(Deck deck) {
         this.decks.add(deck);
         numDecks++;
+        Sorter.sortDecks(this.decks);
+    }
+
+    /**
+     * Removes a deck from the collection.
+     * @param deck The deck to be removed
+     */
+    public void removeDeck(Deck deck){
+        this.decks.remove(deck);
+        this.numDecks--;
     }
 
     /**
