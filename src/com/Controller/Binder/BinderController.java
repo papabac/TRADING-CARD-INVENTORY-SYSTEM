@@ -23,8 +23,8 @@ public class BinderController extends AbstractController {
     private SellBinderPage sellBinderPage;
     private ViewBindersPage deleteBindersPage;
 
-    public BinderController(CardSystem model, MasterView view, MasterController masterController){
-        super(model, view, masterController);
+    public BinderController(CardSystem masterModel, MasterView masterView, MasterController masterController){
+        super(masterModel, masterView, masterController);
         this.manageBindersPage = new ManageBindersPage();
         this.manageBindersPage.setActionListener(this);
     }
@@ -117,8 +117,6 @@ public class BinderController extends AbstractController {
             }
         }
     }
-
-
 
     @Override
     public String getControllerName() {

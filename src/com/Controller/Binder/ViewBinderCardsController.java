@@ -3,8 +3,8 @@ package com.Controller.Binder;
 import com.Controller.AbstractController;
 import com.Controller.MasterController;
 import com.Model.*;
+import com.View.Binder.EnterIncomingCardPage;
 import com.View.Binder.ViewBinderCardsPage;
-import com.View.Binder.ViewBindersPage;
 import com.View.Collection.ViewCardDetails;
 import com.View.Collection.ViewCardsPage;
 import com.View.MasterView;
@@ -17,6 +17,7 @@ public class ViewBinderCardsController extends AbstractController {
     private ViewBinderCardsPage viewBinderCardsPage;
     private ViewCardDetails viewCardDetails;
     private ViewCardsPage viewCardsPage;
+    private EnterIncomingCardPage enterIncomingCardPage;
     private Binder binder;
 
     public ViewBinderCardsController(CardSystem masterModel, MasterView masterView, MasterController masterController){
@@ -117,6 +118,135 @@ public class ViewBinderCardsController extends AbstractController {
         return cardsToAdd;
     }
 
+    public void tradeCard(Card outgoingCard){
+        enterIncomingCardPage = new EnterIncomingCardPage();
+        masterView.getFrame().setPage(enterIncomingCardPage);
+        enterIncomingCardPage.setActionListener(e -> {
+            int result = JOptionPane.YES_OPTION;
+            int cardValid = validateCardInfo(enterIncomingCardPage.getSelectedRarity(),
+                                             enterIncomingCardPage.getSelectedVariant(),
+                                             enterIncomingCardPage.getCardPrice());
+            Card incomingCard = null;
+            if(enterIncomingCardPage.getCardName() != null && cardValid == 0) {
+                int cardIndex = masterModel.getCardCollection().searchCard(enterIncomingCardPage.getCardName());
+                if(cardIndex == -1) {
+                    incomingCard = storeCardInfo();
+                }
+                else{
+                    result = JOptionPane.showConfirmDialog(
+                            masterView.getFrame(),
+                            "A card with this name already exists in your collection.\n" +
+                                    "Would you like to increase its count instead?\n" +
+                                    "Note: Selecting \"No\" will cancel the trade.",
+                            "Warning",
+                            JOptionPane.YES_NO_OPTION
+                    );
+                    if(result == JOptionPane.YES_OPTION){
+                        masterModel.getCardCollection().getCards().get(cardIndex).increaseCount(1);
+                        incomingCard = new Card (masterModel.getCardCollection().getCards().get(cardIndex).getName(),
+                                                 masterModel.getCardCollection().getCards().get(cardIndex).getRarity().getIntRep(),
+                                                 masterModel.getCardCollection().getCards().get(cardIndex).getVariant().getIntRep(),
+                                                 masterModel.getCardCollection().getCards().get(cardIndex).getOrigValue());
+                    }
+                    else{
+                        result = JOptionPane.NO_OPTION;
+                        masterView.getFrame().setPage(viewBinderCardsPage);
+                    }
+                }
+                if(result == JOptionPane.YES_OPTION && incomingCard != null){
+                    int answer = JOptionPane.YES_OPTION;
+                    binder.makeTrade(incomingCard, outgoingCard);
+                    if(binder.getTrader().compareValue()) {
+                        String message = "The difference of the values of the\n" +
+                                "two cards is greater than $1.\n" +
+                                String.format("INCOMING CARD VALUE: $%.2f\n", binder.getTrader().getIncomingCard().getIncValue()) +
+                                String.format("OUTGOING CARD VALUE: $%.2f\n", binder.getTrader().getOutgoingCard().getIncValue()) +
+                                String.format("VALUE DIFFERENCE: $%.2f\n", binder.getTrader().getValueDifference()) +
+                                "Would you still like to proceed with the trade?";
+                        answer = JOptionPane.showConfirmDialog(
+                                masterView.getFrame(),
+                                message,
+                                "Warning",
+                                JOptionPane.YES_NO_OPTION
+                        );
+                    }
+                    if(answer == JOptionPane.YES_OPTION){
+                        binder.getTrader().switchCards(masterModel.getCardCollection(), binder);
+                        String tradeResult = "         TRADE RESULTS:\n" +
+                                             "=================================\n" +
+                                             "INCOMING CARD:\n" +
+                               String.format("Name: %s\n", binder.getTrader().getIncomingCard().getName()) +
+                               String.format("Rarity: %s\n", binder.getTrader().getIncomingCard().getRarity().getStringRep()) +
+                               String.format("Variant: %s\n", binder.getTrader().getIncomingCard().getVariant().getStringRep()) +
+                               String.format("Price: $%.2f\n\n", binder.getTrader().getIncomingCard().getIncValue()) +
+                                             "=================================\n" +
+                                             "OUTGOING CARD:\n" +
+                               String.format("Name: %s\n", binder.getTrader().getOutgoingCard().getName()) +
+                               String.format("Rarity: %s\n", binder.getTrader().getOutgoingCard().getRarity().getStringRep()) +
+                               String.format("Variant: %s\n", binder.getTrader().getOutgoingCard().getVariant().getStringRep()) +
+                               String.format("Price: $%.2f\n", binder.getTrader().getOutgoingCard().getIncValue()) +
+                                             "=================================\n" +
+                               String.format("VALUE DIFFERENCE: $%.2f", binder.getTrader().getValueDifference());
+
+                        JOptionPane.showMessageDialog(
+                                masterView.getFrame(),
+                                tradeResult,
+                                "Trade Successful",
+                                JOptionPane.INFORMATION_MESSAGE
+                        );
+                    }
+                    masterView.getFrame().setPage(viewBinderCardsPage);
+                    viewBinderCardsPage.displayCards(binder);
+                }
+            }else if(cardValid == 1) {
+                JOptionPane.showMessageDialog(masterView.getFrame(),
+                        "Your input is invalid!\nPlease try again.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }else if(cardValid == 2){
+                JOptionPane.showMessageDialog(masterView.getFrame(),
+                        """
+                                This Collector Binder can only store rare and
+                                legendary cards whose variant is not normal!
+                                Please enter a different card.""",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        });
+    }
+
+    public Card storeCardInfo(){
+        int rarity = enterIncomingCardPage.getSelectedRarity();
+        int variant = enterIncomingCardPage.getSelectedVariant();
+        double price = enterIncomingCardPage.getCardPrice();
+        String name = enterIncomingCardPage.getCardName();
+
+        Card incomingCard = new Card(name, rarity, variant, price);
+        masterModel.getCardCollection().addCard(new Card(name, rarity, variant, price));
+
+        return incomingCard;
+    }
+
+    /**
+     * Validates the incoming card info.
+     * @param rarity The integer representation of the rarity
+     * @param variant The integer representation of the variant
+     * @param price The price of the card
+     * @return 0 if the card is valid, 1 if the card is invalid, or 2 if the card is illegal
+     */
+    public int validateCardInfo(int rarity, int variant, double price){
+        int cardValid = 1;
+
+        if(rarity > 0 && variant > 0 && price > 0){
+            if(rarity > 2 || variant == 1){
+                cardValid = 0;
+                if(binder instanceof CollectorBinder && variant == 1)
+                    cardValid = 2;
+            }
+        }
+        return cardValid;
+    }
+
     @Override
     public String getControllerName() {
         return "ViewBinderCardsController";
@@ -139,6 +269,7 @@ public class ViewBinderCardsController extends AbstractController {
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
                 System.out.println("Trade: " + selectedCard.getName());
+                this.tradeCard(selectedCard);
             }
         });
         viewBinderCardsPage.setRemoveActionListener(e->{
