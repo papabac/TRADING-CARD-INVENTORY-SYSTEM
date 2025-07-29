@@ -2,18 +2,20 @@ package com.Controller.Deck;
 
 import com.Controller.AbstractController;
 import com.Controller.MasterController;
-import com.Model.Deck;
-import com.Model.Card;
-import com.Model.CardSystem;
+import com.Model.*;
+import com.View.Collection.ViewCardsPage;
 import com.View.Deck.ViewDeckCardsPage;
 import com.View.Collection.ViewCardDetails;
 import com.View.MasterView;
 
+import javax.swing.*;
 import java.awt.event.ActionEvent;
+import java.util.ArrayList;
 
 public class ViewDeckCardsController extends AbstractController {
     private ViewDeckCardsPage viewDeckCardsPage;
     private ViewCardDetails viewCardDetails;
+    private ViewCardsPage viewCardsPage;
     private Deck deck;
 
     public ViewDeckCardsController(CardSystem masterModel, MasterView masterView, MasterController masterController){
@@ -22,14 +24,54 @@ public class ViewDeckCardsController extends AbstractController {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() instanceof Card && e.getActionCommand().equals("View")) {
-            Card selectedCard = (Card) e.getSource();
-            viewCardDetails = new ViewCardDetails();
-            viewCardDetails.displayCard(selectedCard);
-            masterView.getFrame().setPage(viewCardDetails);
-        } else if (e.getActionCommand().equals("Back")) {
+        if (e.getActionCommand().equals("Back")) {
             masterView.getFrame().setPage(viewDeckCardsPage);
+        }else if (e.getActionCommand().equals("Add Card")) {
+            if (deck.getNumTotalCards() < 10) {
+                viewCardsPage = new ViewCardsPage("Add Cards to Deck");
+                ArrayList<Card> cardsToAdd = getCardsToAdd();
+                viewCardsPage.displayCards(cardsToAdd, "Add");
+                masterView.getFrame().setPage(viewCardsPage);
+                viewCardsPage.setButtonActionListener(v -> {
+                    if (v.getSource() instanceof Card) {
+                        Card selectedCard = (Card) v.getSource();
+                        if(deck.searchCard(selectedCard.getName()) == -1){
+                            int cardIndexCol = masterModel.getCardCollection().searchCard(selectedCard.getName());
+                            masterModel.getCardCollection().transferToDeck(cardIndexCol, deck);
+                            JOptionPane.showMessageDialog(masterView.getFrame(),
+                                    "Card Added!",
+                                    "Success",
+                                    JOptionPane.INFORMATION_MESSAGE);
+                            viewDeckCardsPage.displayCards(deck);
+                        }
+                        else {
+                            JOptionPane.showMessageDialog(masterView.getFrame(),
+                                    "This card is already in this deck.\nPlease select a different card.",
+                                    "Error",
+                                    JOptionPane.ERROR_MESSAGE);
+                        }
+                        masterView.getFrame().setPage(viewDeckCardsPage);
+                    }
+                });
+            }
+            else{
+                JOptionPane.showMessageDialog(masterView.getFrame(),
+                        "This deck is already full!",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+            }
         }
+    }
+
+    public ArrayList<Card> getCardsToAdd(){
+        ArrayList<Card> cardsToAdd = new ArrayList<>();
+        for(Card card: masterModel.getCardCollection().getCards()){
+            if(card.getCount() > 0){
+                cardsToAdd.add(card);
+            }
+        }
+
+        return cardsToAdd;
     }
 
     @Override
@@ -42,6 +84,7 @@ public class ViewDeckCardsController extends AbstractController {
         System.out.println(" view deck cards executed");
         this.deck = deck;
         viewDeckCardsPage = new ViewDeckCardsPage(deck);
+        viewDeckCardsPage.setBtnOptionActionListener(this);
         viewDeckCardsPage.setViewActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
@@ -53,7 +96,13 @@ public class ViewDeckCardsController extends AbstractController {
         viewDeckCardsPage.setRemoveActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
-                System.out.println("Remove: " + selectedCard.getName());
+                int cardIndexDeck = deck.searchCard(selectedCard.getName());
+                deck.removeCard(cardIndexDeck, masterModel.getCardCollection());
+                JOptionPane.showMessageDialog(masterView.getFrame(),
+                        "Card Removed!",
+                        "Success",
+                        JOptionPane.INFORMATION_MESSAGE);
+                viewDeckCardsPage.displayCards(deck);
             }
         });
         masterView.getFrame().setPage(viewDeckCardsPage);

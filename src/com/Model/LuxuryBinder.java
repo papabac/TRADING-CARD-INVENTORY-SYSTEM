@@ -16,8 +16,6 @@ public class LuxuryBinder extends SellableBinder{
     }
 
     public void setPrice(double price){
-        if(price >= this.price){
-            this.price = price;
-        }
+        this.price = price;
     }
 }
