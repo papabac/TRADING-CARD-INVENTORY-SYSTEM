@@ -43,9 +43,6 @@ public class ViewBinderCardsController extends AbstractController {
                                 "Success",
                                 JOptionPane.INFORMATION_MESSAGE);
                         viewBinderCardsPage.displayCards(binder);
-                        if(binder instanceof SellableBinder){
-                            System.out.println(((SellableBinder) binder).getPrice());
-                        }
                         masterView.getFrame().setPage(viewBinderCardsPage);
                     }
                 });
