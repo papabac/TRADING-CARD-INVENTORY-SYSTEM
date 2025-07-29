@@ -57,7 +57,35 @@ public class ViewBinderCardsController extends AbstractController {
                         JOptionPane.ERROR_MESSAGE);
             }
         } else if (e.getActionCommand().equals("Set Price")) {
-            System.out.println("Set Price " + binder.getName());
+            if(binder instanceof LuxuryBinder){
+                String strPrice = JOptionPane.showInputDialog(masterView.getFrame(), "Input New Price");
+                double price;
+                System.out.println("Set Price " + binder.getName());
+                if (strPrice != null) {
+                    try {
+                        price = Double.parseDouble(strPrice);
+                        double binderPrice = 0;
+                        for(int i = 0; i < binder.getNumTotalCards(); i++){
+                            binderPrice += binder.getCards()[i].getIncValue();
+                        }
+                        if (price >= binderPrice){
+                            ((LuxuryBinder) binder).setPrice(price);
+                            viewBinderCardsPage.displayCards(binder);
+                        } else{
+                            JOptionPane.showMessageDialog(masterView.getFrame(),
+                                    "Price is less than the total real value of the cards.\nPlease input a higher price.",
+                                    "Warning",
+                                    JOptionPane.WARNING_MESSAGE);
+                        }
+                    } catch (Exception exception) {
+                        price = -1;
+                        JOptionPane.showMessageDialog(masterView.getFrame(),
+                                "Your input is invalid.\n Please try again.",
+                                "Error",
+                                JOptionPane.ERROR_MESSAGE);
+                    }
+                }
+            }
         }
     }
 
