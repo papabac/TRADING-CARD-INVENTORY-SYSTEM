@@ -158,36 +158,45 @@ public class CollectionController extends AbstractController {
                 });
             }
             case "Sell Card" -> {
-                viewCardsPage = new ViewCardsPage("View Cards");
-                viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Sell");
+                ArrayList<Card> availableCards = getAvailableCards();
+                viewCardsPage = new ViewCardsPage("Sell Cards");
+                viewCardsPage.displayCards(availableCards, "Sell");
                 masterView.getFrame().setPage(viewCardsPage);
                 viewCardsPage.setButtonActionListener(v ->{
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
-                        viewCardOptionsPage = new ViewCardOptionsPage("Sell");
-                        viewCardOptionsPage.displayCard(selectedCard);
-                        masterView.getFrame().setPage(viewCardOptionsPage);
-                        viewCardOptionsPage.setOptionActionListener(z ->{
-                            if (Objects.equals(z.getActionCommand(), "Sell")){
-                                masterModel.getCardCollection().removeCard(selectedCard.getName());
-                                successfulPage = new SuccessfulPage("Card Sold Successfully!");
-                                masterView.getFrame().setPage(successfulPage);
-                                Seller.sellCard(selectedCard);
-                                masterView.getFrame().updateMoney();
-                                successfulPage.setActionListener(d -> {
-                                    if ("Proceed".equals(d.getActionCommand())) {
-                                        masterController.getController("MainMenuController").goToPage();
-                                    }
-                                });
-                            }
-
-                            else if (Objects.equals(z.getActionCommand(), "Cancel")){
-                                masterController.getController("MainMenuController").goToPage();
-                            }
-                        });
+                        String message = "Sell one copy of this card?\n" +
+                                         "============================\n" +
+                           String.format("Name: %s\n", selectedCard.getName()) +
+                           String.format("Rarity: %s\n", selectedCard.getRarity().getStringRep()) +
+                           String.format("Variant: %s\n", selectedCard.getVariant().getStringRep()) +
+                           String.format("Original Value: $%.2f\n", selectedCard.getOrigValue()) +
+                           String.format("Real Value: $%.2f\n", selectedCard.getIncValue()) +
+                                         "============================";
+                        int result = JOptionPane.showConfirmDialog(
+                                masterView.getFrame(),
+                                message,
+                                "Confirm",
+                                JOptionPane.YES_NO_OPTION
+                        );
+                        if(result == JOptionPane.YES_OPTION){
+                            double amountReceived = Seller.sellCard(masterModel.getCardCollection(), selectedCard);
+                            masterView.getFrame().updateMoney();
+                            message = selectedCard.getName() + " sold!\n" +
+                                    String.format("Original Value: $%.2f\n", selectedCard.getOrigValue()) +
+                                    String.format("Real Value: $%.2f\n", selectedCard.getIncValue()) +
+                                    String.format("Amount Received: $%.2f", amountReceived);
+                            JOptionPane.showMessageDialog(
+                                    masterView.getFrame(),
+                                    message,
+                                    "Card Sold Successfully",
+                                    JOptionPane.INFORMATION_MESSAGE
+                            );
+                            ArrayList<Card> newAvailableCards = getAvailableCards();
+                            viewCardsPage.displayCards(newAvailableCards, "Sell");
+                        }
                     }
                 });
-                System.out.println("Sell Card executed");
             }
         }
     }

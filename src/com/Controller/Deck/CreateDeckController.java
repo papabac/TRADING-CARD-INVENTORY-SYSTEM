@@ -5,11 +5,9 @@ import com.Controller.MasterController;
 import com.Model.*;
 import com.View.Deck.CreateDeckPage;
 import com.View.MasterView;
-import com.View.SuccessfulPage;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 public class CreateDeckController extends AbstractController {
     private CreateDeckPage createDeckPage;

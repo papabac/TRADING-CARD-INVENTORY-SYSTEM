@@ -11,7 +11,7 @@ import com.ViewCLI.Display;
  * @author JR Santiago
  */
 
-public class Main {
+public class DriverCLI {
     public static void main(String[] args) {
         int mainMenuOption;
 

@@ -5,7 +5,6 @@ import com.Controller.MasterController;
 import com.Model.*;
 import com.View.Binder.CreateBinderPage;
 import com.View.MasterView;
-import com.View.SuccessfulPage;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;

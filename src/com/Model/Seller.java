@@ -21,8 +21,10 @@ public class Seller {
      * selling a card.
      * @param card is the card to be sold
      */
-    public static void sellCard(Card card){
+    public static double sellCard(CardCollection cardCollection, Card card){
+        cardCollection.removeCard(card.getName());
         totalMoney += card.getIncValue();
+        return card.getIncValue();
     }
 
     /**

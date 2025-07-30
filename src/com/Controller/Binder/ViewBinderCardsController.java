@@ -177,37 +177,14 @@ public class ViewBinderCardsController extends AbstractController {
             }
         }
 
-        /*
-        if(this.binder instanceof CollectorBinder || this.binder instanceof LuxuryBinder){
-            for(Card card: masterModel.getCardCollection().getCards()){
-                if(card.getVariant().getIntRep() > 1 && card.getCount() > 0){
-                    cardsToAdd.add(card);
-                }
-            }
-        } else if (this.binder instanceof RaresBinder) {
-            for(Card card: masterModel.getCardCollection().getCards()){
-                if(card.getRarity().getIntRep() >= 3 && card.getCount() > 0){
-                    cardsToAdd.add(card);
-                }
-            }
-        } else if (this.binder instanceof PauperBinder) {
-            for(Card card: masterModel.getCardCollection().getCards()){
-                if(card.getRarity().getIntRep() <= 2 && card.getCount() > 0){
-                    cardsToAdd.add(card);
-                }
-            }
-        } else{
-            for(Card card: masterModel.getCardCollection().getCards()){
-                if(card.getCount() > 0){
-                    cardsToAdd.add(card);
-                }
-            }
-        }
-         */
-
         return cardsToAdd;
     }
 
+    /**
+     * Checks if a card can be added to a binder based on its type.
+     * @param card The card being added to the binder
+     * @return true if valid, false if invalid
+     */
     public boolean isValidAddedCard(Card card){
         if(binder instanceof LuxuryBinder || binder instanceof CollectorBinder){
             return card.getVariant().getIntRep() != 1;

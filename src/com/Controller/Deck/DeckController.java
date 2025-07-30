@@ -1,16 +1,12 @@
 package com.Controller.Deck;
 
 import com.Controller.AbstractController;
-import com.Controller.Deck.ViewDeckCardsController;
-import com.Controller.MainMenuController;
 import com.Controller.MasterController;
 import com.Model.*;
 import com.Model.Deck;
 import com.View.Deck.SellDeckPage;
 import com.View.Deck.ViewDecksPage;
-import com.View.Deck.ViewDecksPage;
 import com.View.Deck.ManageDecksPage;
-import com.View.Deck.ViewDecksPage;
 import com.View.MasterView;
 
 import javax.swing.*;
