@@ -46,21 +46,28 @@ public class ViewBinderCardsController extends AbstractController {
             masterView.getFrame().setPage(viewBinderCardsPage);
         } else if (e.getActionCommand().equals("Add Card")) {
             if(binder.getNumTotalCards() < 20){
+                //get available cards
+                ArrayList<Card> cardsToAdd = getAvailableCards();
                 viewCardsPage = new ViewCardsPage("Add Cards to Binder");
-                ArrayList<Card> cardsToAdd = getCardsToAdd();
                 viewCardsPage.displayCards(cardsToAdd, "Add");
                 masterView.getFrame().setPage(viewCardsPage);
                 viewCardsPage.setButtonActionListener(v -> {
+                    //adding to binder
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
-                        int cardIndexCol = masterModel.getCardCollection().searchCard(selectedCard.getName());
-                        masterModel.getCardCollection().transferToBinder(cardIndexCol, binder);
-                        JOptionPane.showMessageDialog(masterView.getFrame(),
-                                "Card Added!",
-                                "Success",
-                                JOptionPane.INFORMATION_MESSAGE);
-                        viewBinderCardsPage.displayCards(binder);
-                        masterView.getFrame().setPage(viewBinderCardsPage);
+
+
+
+                        {
+                            int cardIndexCol = masterModel.getCardCollection().searchCard(selectedCard.getName());
+                            masterModel.getCardCollection().transferToBinder(cardIndexCol, binder);
+                            JOptionPane.showMessageDialog(masterView.getFrame(),
+                                    "Card Added!",
+                                    "Success",
+                                    JOptionPane.INFORMATION_MESSAGE);
+                            viewBinderCardsPage.displayCards(binder);
+                            masterView.getFrame().setPage(viewBinderCardsPage);
+                        }
                     }
                 });
             }
@@ -107,8 +114,16 @@ public class ViewBinderCardsController extends AbstractController {
      * Gets the cards that are allowed to be added to a certain binder type.
      * @return the array list of valid cards
      */
-    public ArrayList<Card> getCardsToAdd(){
+    public ArrayList<Card> getAvailableCards(){
         ArrayList<Card> cardsToAdd = new ArrayList<>();
+
+        for(Card card: masterModel.getCardCollection().getCards()){
+            if(card.getCount() > 0){
+                cardsToAdd.add(card);
+            }
+        }
+
+        /*
         if(this.binder instanceof CollectorBinder || this.binder instanceof LuxuryBinder){
             for(Card card: masterModel.getCardCollection().getCards()){
                 if(card.getVariant().getIntRep() > 1 && card.getCount() > 0){
@@ -134,8 +149,19 @@ public class ViewBinderCardsController extends AbstractController {
                 }
             }
         }
+         */
 
         return cardsToAdd;
+    }
+
+    public boolean isValidAddedCard(Card card){
+        if(binder instanceof LuxuryBinder || binder instanceof CollectorBinder){
+            return card.getVariant().getIntRep() != 1;
+        } else if (binder instanceof RaresBinder) {
+            return card.getRarity().getIntRep() >= 3;
+        } else if (binder instanceof PauperBinder) {
+            return card.getRarity().getIntRep() <= 2;
+        } else return true;
     }
 
     /**

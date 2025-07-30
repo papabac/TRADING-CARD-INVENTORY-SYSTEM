@@ -11,6 +11,7 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * This class is the controller responsible for
@@ -18,7 +19,6 @@ import java.util.Objects;
  * @author JR Santiago
  * @author Adrian Bacolod
  */
-
 public class CollectionController extends AbstractController {
     private ManageCardsPage manageCardsPage;
     private ViewCardsPage viewCardsPage;
@@ -36,7 +36,6 @@ public class CollectionController extends AbstractController {
      * @param masterView is the main frame of the program
      * @param masterController is the master controller of all the controllers
      */
-
     public CollectionController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
         this.manageCardsPage = new ManageCardsPage();
@@ -47,7 +46,6 @@ public class CollectionController extends AbstractController {
      * Performs the functionalities based on the button clicked
      * @param e is the button clicked or the action event that occured
      */
-
     @Override
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
@@ -111,12 +109,7 @@ public class CollectionController extends AbstractController {
             }
 
             case "Decrease Card Count" -> {
-                ArrayList<Card> availableCards = new ArrayList<>();
-                for(Card card: masterModel.getCardCollection().getCards()){
-                    if(card.getCount() > 0){
-                        availableCards.add(card);
-                    }
-                }
+                ArrayList<Card> availableCards = getAvailableCards();
                 viewCardsPage = new ViewCardsPage("Decrease Card Count");
                 viewCardsPage.displayCards(availableCards, "Select");
                 masterView.getFrame().setPage(viewCardsPage);
@@ -156,7 +149,8 @@ public class CollectionController extends AbstractController {
                                             JOptionPane.INFORMATION_MESSAGE
                                     );
                                 }
-                                viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Select");
+                                ArrayList<Card> newAvailableCards = this.getAvailableCards();
+                                viewCardsPage.displayCards(newAvailableCards, "Select");
                                 masterView.getFrame().setPage(viewCardsPage);
                             }
                         });
@@ -199,10 +193,23 @@ public class CollectionController extends AbstractController {
     }
 
     /**
+     * Gets cards from the collection whose card count is greater than 0.
+     * @return The Array List of available cards
+     */
+    public ArrayList<Card> getAvailableCards(){
+        ArrayList<Card> availableCards = new ArrayList<>();
+        for(Card card: masterModel.getCardCollection().getCards()){
+            if(card.getCount() > 0){
+                availableCards.add(card);
+            }
+        }
+        return availableCards;
+    }
+
+    /**
      * Gets the name of the controller
      * @return "CollectionController" (name of the class controller)
      */
-
     @Override
     public String getControllerName() {
         return "CollectionController";

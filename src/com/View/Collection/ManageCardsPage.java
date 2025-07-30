@@ -38,10 +38,10 @@ public class ManageCardsPage extends AbstractPage {
     public void setButtons(){
         buttons = new ArrayList<>();
         buttons.add(new RoundedButton("View Cards", 20));
-        //buttons.add(new RoundedButton("<html><center>Increase Card Count</center></html>", 20));
-        //buttons.add(new RoundedButton("<html><center>Decrease Card Count</center></html>", 20));
-        buttons.add(new RoundedButton("Increase Count", 20));
-        buttons.add(new RoundedButton("Decrease Count", 20));
+        buttons.add(new RoundedButton("<html><center>Increase Card Count</center></html>", 20));
+        buttons.getLast().setActionCommand("Increase Card Count");
+        buttons.add(new RoundedButton("<html><center>Decrease Card Count</center></html>", 20));
+        buttons.getLast().setActionCommand("Decrease Card Count");
         buttons.add(new RoundedButton("Sell Card", 20));
 
         Dimension buttonSize = new Dimension(200, 75);
