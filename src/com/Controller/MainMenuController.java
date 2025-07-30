@@ -10,9 +10,25 @@ import com.View.*;
 
 import java.awt.event.ActionEvent;
 
+/**
+ * This class is the controller responsible for
+ * handling the main menu
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
+
 public class MainMenuController extends AbstractController {
     private MainMenuPage mainMenuPage;
     private MainMenu mainMenu;
+
+    /**
+     * Stores the master components and creates a new main menu page and
+     * stores the main menu model. An action listener for when buttons are clicked
+     * is also set.
+     * @param masterModel is the card system
+     * @param masterView is the main frame of the program
+     * @param masterController is the master controller of all the controllers
+     */
 
     public MainMenuController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
@@ -21,6 +37,11 @@ public class MainMenuController extends AbstractController {
 
         mainMenuPage.setActionListener(this);
     }
+
+    /**
+     * Performs the functionalities of the main menu based on the button clicked
+     * @param e is the button clicked or the action event that occured
+     */
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -80,20 +101,39 @@ public class MainMenuController extends AbstractController {
         }
     }
 
+    /**
+     * The binder option changes from "create binder" to
+     * "manage binders" when a binder is created in the system
+     */
+
     public void changeBinderOption(){
         mainMenu.changeBinderOption();
         mainMenuPage.changeBinderOption();
     }
+
+    /**
+     * The deck option changes from "create deck" to
+     * "manage decks" when a deck is created in the system
+     */
 
     public void changeDeckOption(){
         mainMenu.changeDeckOption();
         mainMenuPage.changeDeckOption();
     }
 
+    /**
+     * Gets the name of the controller
+     * @return "MainMenuController" (name of the class controller)
+     */
+
     @Override
     public String getControllerName() {
         return "MainMenuController";
     }
+
+    /**
+     * Goes to the page set (main menu page)
+     */
 
     public void goToPage() {
         masterView.getFrame().setPage(mainMenuPage);

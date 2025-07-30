@@ -10,13 +10,33 @@ import com.View.MasterView;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
+/**
+ * This class is the controller responsible for
+ * adding a card to the system
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
+
 public class AddCardController extends AbstractController {
     private AddCardsPage addCardsPage;
     private Runnable proceedRunnable;
 
+    /**
+     * Stores the master components
+     * @param model is the card system
+     * @param view is the main frame of the program
+     * @param masterController is the master controller of all the controllers
+     */
+
     public AddCardController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
     }
+
+    /**
+     * Performs the functionalities based on the cases of
+     * which button is clicked
+     * @param e is the button clicked or the action event that occured
+     */
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -58,6 +78,11 @@ public class AddCardController extends AbstractController {
         }
     }
 
+    /**
+     * Stores the card information the user inputs
+     * @return the card that the user inputted
+     */
+
     public Card storeCardInfo(){
         int rarity = addCardsPage.getSelectedRarity();
         int variant = addCardsPage.getSelectedVariant();
@@ -68,6 +93,10 @@ public class AddCardController extends AbstractController {
         masterModel.getCardCollection().addCard(card);
         return card;
     }
+    /**
+     * Shows a panel that gives a message that card is successfully added
+     * @param card is the card added to the system
+     */
 
     public void showAddCardSuccessful(Card card){
         String message = "CARD ADDED:\n" +
@@ -87,6 +116,12 @@ public class AddCardController extends AbstractController {
         );
     }
 
+    /**
+     * Checks if the card rarity matches the variant assigned
+     * @return true if values are greater than and if common and uncommon
+     * rarity have a variant of normal
+     */
+
     public boolean validateCardInfo(int rarity, int variant, double price){
         if(rarity > 0 && variant > 0 && price > 0){
             if(rarity <= 2)
@@ -96,10 +131,20 @@ public class AddCardController extends AbstractController {
         return false;
     }
 
+    /**
+     * Gets the name of the controller
+     * @return "AddCardController" (name of the class controller)
+     */
+
     @Override
     public String getControllerName() {
         return "AddCardController";
     }
+
+    /**
+     * Sets the page to the add cards page.
+     * @param runnable The code to be run when the back button is clicked
+     */
 
     public void goToPage(Runnable runnable) {
         super.goToPage();

@@ -43,7 +43,7 @@ public class CollectionController extends AbstractController {
     }
 
     /**
-     * Performs the functionalities based on the button clicked
+     * Performs the card functionalities based on the button clicked
      * @param e is the button clicked or the action event that occured
      */
     @Override
@@ -216,7 +216,7 @@ public class CollectionController extends AbstractController {
     }
 
     /**
-     * Goes to the page set
+     * Goes to the page set (manage cards page)
      */
     @Override
     public void goToPage() {
