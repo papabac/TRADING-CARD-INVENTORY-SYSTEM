@@ -9,14 +9,31 @@ import com.View.MasterView;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
+/**
+ * The controller for creating a deck and
+ * performing input validation on user input.
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public class CreateDeckController extends AbstractController {
     private CreateDeckPage createDeckPage;
     private Runnable proceedRunnable;
 
-    public CreateDeckController(CardSystem model, MasterView view, MasterController masterController){
-        super(model, view, masterController);
+    /**
+     * Creates the create deck controller.
+     * @param masterModel The model that holds all collection objects
+     * @param masterView The view of the system
+     * @param masterController The controller that holds all other controllers
+     */
+    public CreateDeckController(CardSystem masterModel, MasterView masterView, MasterController masterController){
+        super(masterModel, masterView, masterController);
     }
 
+    /**
+     * Performs input validation when the user clicks enter
+     * and creates a deck when input is valid.
+     * @param e the event to be processed
+     */
     @Override
     public void actionPerformed(ActionEvent e){
         if(e.getActionCommand().equals("Enter")){
@@ -44,10 +61,21 @@ public class CreateDeckController extends AbstractController {
         }
     }
 
+    /**
+     * Validates the type of the deck.
+     * @param deckName The name of the deck
+     * @param deckType The type of deck
+     * @return true when the input is valid, false when it is not
+     */
     public boolean isValidDeckType(String deckName, int deckType){
         return deckName != null && deckType != -1;
     }
 
+    /**
+     * Creates a new deck and stores it in the deck collection
+     * with the name and type inputted by the user.
+     * @return a new deck
+     */
     public Deck storeDeck(){
         Deck temp = null;
         switch (createDeckPage.getDeckType()){
@@ -71,7 +99,7 @@ public class CreateDeckController extends AbstractController {
             deckType = "Non-sellable";
         }
 
-        String message = "BINDER Created:\n" +
+        String message = "DECK CREATED!\n" +
                 "=============================\n" +
                 String.format("Name: %s\n", deck.getName()) +
                 String.format("Type: %s\n", deckType) +
@@ -87,23 +115,36 @@ public class CreateDeckController extends AbstractController {
         );
     }
 
+    /**
+     * Gets the name of the controller.
+     * @return The name of the controller
+     */
     @Override
     public String getControllerName() {
         return "CreateDeckController";
     }
 
+    /**
+     * Sets the page to the create deck
+     * page when coming from the main menu.
+     * @param runnable The code to be run when the back button is clicked
+     */
     public void goToPage(Runnable runnable) {
         super.goToPage();
         this.createDeckPage = new CreateDeckPage();
         this.masterView.getFrame().setPage(createDeckPage);
         this.createDeckPage.setActionListener(this);
-
+        //for changing the option in the main menu when a deck is created
         this.proceedRunnable = () -> {
             masterController.getController("MainMenuController").goToPage();
             runnable.run();
         };
     }
 
+    /**
+     * Sets the page to the create deck page
+     * when coming from the manage decks page.
+     */
     @Override
     public void goToPage() {
         super.goToPage();

@@ -12,16 +12,32 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
+/**
+ * The controller for viewing cards inside a deck.
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public class ViewDeckCardsController extends AbstractController {
     private ViewDeckCardsPage viewDeckCardsPage;
     private ViewCardDetails viewCardDetails;
     private ViewCardsPage viewCardsPage;
     private Deck deck;
 
+    /**
+     * Creates the view deck controller.
+     * @param masterModel The model that holds all collection objects
+     * @param masterView The view of the system
+     * @param masterController The controller that holds all other controllers
+     */
     public ViewDeckCardsController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
     }
 
+    /**
+     * Controls actions for adding a card to the deck
+     * and validation if the card cannot be added
+     * @param e the event to be processed
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("Back")) {
@@ -35,22 +51,37 @@ public class ViewDeckCardsController extends AbstractController {
                 viewCardsPage.setButtonActionListener(v -> {
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
-                        if(deck.searchCard(selectedCard.getName()) == -1){
-                            int cardIndexCol = masterModel.getCardCollection().searchCard(selectedCard.getName());
-                            masterModel.getCardCollection().transferToDeck(cardIndexCol, deck);
-                            JOptionPane.showMessageDialog(masterView.getFrame(),
-                                    "Card Added!",
-                                    "Success",
-                                    JOptionPane.INFORMATION_MESSAGE);
-                            viewDeckCardsPage.displayCards(deck);
+                        String message = "Add this card to deck?\n" +
+                                "============================\n" +
+                                String.format("Name: %s\n", selectedCard.getName()) +
+                                String.format("Rarity: %s\n", selectedCard.getRarity().getStringRep()) +
+                                String.format("Variant: %s\n", selectedCard.getVariant().getStringRep()) +
+                                String.format("Original Value: $%.2f\n", selectedCard.getOrigValue()) +
+                                String.format("Real Value: $%.2f\n", selectedCard.getIncValue()) +
+                                "============================";
+                        int result = JOptionPane.showConfirmDialog(
+                                masterView.getFrame(),
+                                message,
+                                "Confirm",
+                                JOptionPane.YES_NO_OPTION
+                        );
+                        if(result == JOptionPane.YES_OPTION){
+                            if (deck.searchCard(selectedCard.getName()) == -1) {
+                                int cardIndexCol = masterModel.getCardCollection().searchCard(selectedCard.getName());
+                                masterModel.getCardCollection().transferToDeck(cardIndexCol, deck);
+                                JOptionPane.showMessageDialog(masterView.getFrame(),
+                                        selectedCard.getName() + " added to deck!",
+                                        "Success",
+                                        JOptionPane.INFORMATION_MESSAGE);
+                                viewDeckCardsPage.displayCards(deck);
+                                masterView.getFrame().setPage(viewDeckCardsPage);
+                            } else {
+                                JOptionPane.showMessageDialog(masterView.getFrame(),
+                                        "This card is already in this deck.\nPlease select a different card.",
+                                        "Error",
+                                        JOptionPane.ERROR_MESSAGE);
+                            }
                         }
-                        else {
-                            JOptionPane.showMessageDialog(masterView.getFrame(),
-                                    "This card is already in this deck.\nPlease select a different card.",
-                                    "Error",
-                                    JOptionPane.ERROR_MESSAGE);
-                        }
-                        masterView.getFrame().setPage(viewDeckCardsPage);
                     }
                 });
             }
@@ -81,7 +112,6 @@ public class ViewDeckCardsController extends AbstractController {
 
     public void goToPage(Deck deck) {
         super.goToPage();
-        System.out.println(" view deck cards executed");
         this.deck = deck;
         viewDeckCardsPage = new ViewDeckCardsPage(deck);
         viewDeckCardsPage.setBtnOptionActionListener(this);

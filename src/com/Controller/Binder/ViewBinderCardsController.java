@@ -14,7 +14,7 @@ import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
 /**
- * The controller for viewing cards inside a binder
+ * The controller for viewing cards inside a binder.
  * @author JR Santiago
  * @author Adrian Bacolod
  */
@@ -52,7 +52,7 @@ public class ViewBinderCardsController extends AbstractController {
                 viewCardsPage.displayCards(cardsToAdd, "Add");
                 masterView.getFrame().setPage(viewCardsPage);
                 viewCardsPage.setButtonActionListener(v -> {
-                    //adding to binder
+                    //confirm adding to binder
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
                         String message = "Add this card to binder?\n" +
@@ -79,6 +79,7 @@ public class ViewBinderCardsController extends AbstractController {
                                         JOptionPane.INFORMATION_MESSAGE);
                                 viewBinderCardsPage.displayCards(binder);
                                 masterView.getFrame().setPage(viewBinderCardsPage);
+                            //cases for when an illegal card is added
                             } else if (binder instanceof LuxuryBinder) {
                                 JOptionPane.showMessageDialog(
                                         masterView.getFrame(),
@@ -135,7 +136,6 @@ public class ViewBinderCardsController extends AbstractController {
             if(binder instanceof LuxuryBinder){
                 String strPrice = JOptionPane.showInputDialog(masterView.getFrame(), "Input New Price");
                 double price;
-                System.out.println("Set Price " + binder.getName());
                 if (strPrice != null) {
                     try {
                         price = Double.parseDouble(strPrice);
@@ -368,7 +368,6 @@ public class ViewBinderCardsController extends AbstractController {
         viewBinderCardsPage.setTradeActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
-                System.out.println("Trade: " + selectedCard.getName());
                 this.tradeCard(selectedCard);
             }
         });

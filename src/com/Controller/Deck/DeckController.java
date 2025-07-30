@@ -15,23 +15,37 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Objects;
 
+/**
+ * Controls all deck related actions in the system.
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public class DeckController extends AbstractController {
     private ManageDecksPage manageDecksPage;
     private ViewDecksPage viewDecksPage;
     private SellDeckPage sellDeckPage;
     private ViewDecksPage deleteDecksPage;
 
+    /**
+     * Creates the deck controller.
+     * @param masterModel The model that holds all collection objects
+     * @param masterView The view of the system
+     * @param masterController The controller that holds all other controllers
+     */
     public DeckController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
         this.manageDecksPage = new ManageDecksPage();
         this.manageDecksPage.setActionListener(this);
     }
 
+    /**
+     * Processes actions in the manage decks menu.
+     * @param e The event to be processed
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
             case "View Decks" -> {
-                System.out.println("View Decks executed");
                 viewDecksPage = new ViewDecksPage("View Decks");
                 viewDecksPage.displayDecks(masterModel.getDeckCollection().getDecks(), "View");
                 ViewDeckCardsController controller = (ViewDeckCardsController) masterController.getController("ViewDeckCardsController");
@@ -48,7 +62,6 @@ public class DeckController extends AbstractController {
             }
 
             case "Delete Deck" -> {
-                System.out.println("Delete Deck executed");
                 deleteDecksPage = new ViewDecksPage("Delete Deck");
                 deleteDecksPage.displayDecks(masterModel.getDeckCollection().getDecks(), "Delete");
                 deleteDecksPage.setViewActionListener(v ->{
@@ -68,7 +81,6 @@ public class DeckController extends AbstractController {
                                     "Delete Successful",
                                     JOptionPane.INFORMATION_MESSAGE
                             );
-                            System.out.println("Num Decks: "+masterModel.getDeckCollection().getNumDecks());
                             deleteDecksPage.displayDecks(masterModel.getDeckCollection().getDecks(), "Delete");
                         }
                     }
@@ -76,7 +88,6 @@ public class DeckController extends AbstractController {
                 masterView.getFrame().setPage(deleteDecksPage);
             }
             case "Sell Deck" -> {
-                System.out.println("Sell Deck executed");
                 viewDecksPage = new ViewDecksPage("Sell Deck");
                 ArrayList<Deck> sellableDecks = new ArrayList<>();
                 for(Deck deck: masterModel.getDeckCollection().getDecks()){
@@ -116,11 +127,19 @@ public class DeckController extends AbstractController {
         }
     }
 
+    /**
+     * Gets the name of the controller.
+     * @return The name of the controller
+     */
     @Override
     public String getControllerName() {
         return "DeckController";
     }
 
+    /**
+     * Sets the page to the manage deck menu page.
+     * @param runnable The code to be run when the back button is clicked
+     */
     public void goToPage(Runnable runnable) {
         super.goToPage();
         masterView.getFrame().setPage(manageDecksPage);

@@ -108,7 +108,7 @@ public class CreateBinderController extends AbstractController {
             default -> "Non-curated";
         };
 
-        String message = "BINDER Created:\n" +
+        String message = "BINDER CREATED!\n" +
                          "=============================\n" +
            String.format("Name: %s\n", binder.getName()) +
            String.format("Type: %s\n", binderType) +
@@ -143,7 +143,7 @@ public class CreateBinderController extends AbstractController {
         this.createBinderPage = new CreateBinderPage();
         this.masterView.getFrame().setPage(createBinderPage);
         this.createBinderPage.setActionListener(this);
-
+        //for changing the option in the main menu when a binder is created
         this.proceedRunnable = () -> {
             masterController.getController("MainMenuController").goToPage();
             runnable.run();

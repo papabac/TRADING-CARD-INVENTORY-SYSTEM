@@ -23,10 +23,8 @@ public class CollectionController extends AbstractController {
     private ManageCardsPage manageCardsPage;
     private ViewCardsPage viewCardsPage;
     private ViewCardDetails viewCardDetails;
-    private ViewCardOptionsPage viewCardOptionsPage;
     private IncreaseCardCountView increaseCardCountView;
     private DecreaseCardCountView decreaseCardCountView;
-    private SuccessfulPage successfulPage;
 
     /**
      * Stores the master components and creates a new manage cards page
