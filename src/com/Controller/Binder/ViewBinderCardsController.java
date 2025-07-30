@@ -165,8 +165,8 @@ public class ViewBinderCardsController extends AbstractController {
     }
 
     /**
-     * Gets the cards that are allowed to be added to a certain binder type.
-     * @return the array list of valid cards
+     * Gets the cards that have a count greater than 0.
+     * @return the array list of available cards
      */
     public ArrayList<Card> getAvailableCards(){
         ArrayList<Card> cardsToAdd = new ArrayList<>();
@@ -345,7 +345,8 @@ public class ViewBinderCardsController extends AbstractController {
     }
 
     /**
-     * Sets the current page to the view binder page.
+     * Sets the current page to the view binder page and
+     * sets the action listeners fot he buttons.
      * @param binder The selected binder for viewing.
      */
     public void goToPage(Binder binder) {

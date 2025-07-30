@@ -35,7 +35,7 @@ public class ViewDeckCardsController extends AbstractController {
 
     /**
      * Controls actions for adding a card to the deck
-     * and validation if the card cannot be added
+     * and validation if the card cannot be added.
      * @param e the event to be processed
      */
     @Override
@@ -94,6 +94,10 @@ public class ViewDeckCardsController extends AbstractController {
         }
     }
 
+    /**
+     * Gets the cards that have a count greater than 0.
+     * @return the array list of available cards
+     */
     public ArrayList<Card> getCardsToAdd(){
         ArrayList<Card> cardsToAdd = new ArrayList<>();
         for(Card card: masterModel.getCardCollection().getCards()){
@@ -105,16 +109,26 @@ public class ViewDeckCardsController extends AbstractController {
         return cardsToAdd;
     }
 
+    /**
+     * Gets the name of the controller.
+     * @return The name of the controller
+     */
     @Override
     public String getControllerName() {
         return "ViewDeckCardsController";
     }
 
+    /**
+     * Sets the current page to the view deck page and
+     * sets the action listeners fot he buttons.
+     * @param deck The selected deck for viewing.
+     */
     public void goToPage(Deck deck) {
         super.goToPage();
         this.deck = deck;
         viewDeckCardsPage = new ViewDeckCardsPage(deck);
         viewDeckCardsPage.setBtnOptionActionListener(this);
+        //action listener for viewing card from the deck
         viewDeckCardsPage.setViewActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
@@ -123,6 +137,8 @@ public class ViewDeckCardsController extends AbstractController {
                 masterView.getFrame().setPage(viewCardDetails);
             }
         });
+
+        //action listener for removing card deck
         viewDeckCardsPage.setRemoveActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();

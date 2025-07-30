@@ -6,7 +6,8 @@ import com.Model.*;
 import com.ViewCLI.Display;
 
 /**
- * This main class will run the whole trading card inventory system
+ * This driver class will run the whole trading card inventory system
+ * with Command Line Interface.
  * @author Adrian Bacolod
  * @author JR Santiago
  */

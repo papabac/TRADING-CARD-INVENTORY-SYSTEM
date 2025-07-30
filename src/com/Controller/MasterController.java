@@ -13,7 +13,6 @@ import java.util.ArrayList;
  * Also contains the card systems and main frame
  * @author JR Santiago
  */
-
 public class MasterController {
     private CardSystem masterModel;
     private MasterView masterView;
@@ -27,7 +26,6 @@ public class MasterController {
      * @param masterModel is the card system
      * @param masterView is the main frame of the program
      */
-
     public MasterController(CardSystem masterModel, MasterView masterView){
         this.masterModel = masterModel;
         this.masterView = masterView;
@@ -56,7 +54,6 @@ public class MasterController {
      * Gets a controller
      * @param name is the name of controller to get
      */
-
     public AbstractController getController(String name){
         for(AbstractController controller: controllers){
             if(controller.getControllerName().equalsIgnoreCase(name)){

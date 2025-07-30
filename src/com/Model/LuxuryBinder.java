@@ -5,7 +5,7 @@ package com.Model;
  * and only contain variant cards that are not
  * normal. There is an additional 10% handling fee in this binder.
  * User can also set the price of this binder as long as it is
- * not lower than the total real value of cards inside the binder
+ * not lower than the total real value of cards inside the binder.
  * @author JR Santiago
  */
 public class LuxuryBinder extends SellableBinder{

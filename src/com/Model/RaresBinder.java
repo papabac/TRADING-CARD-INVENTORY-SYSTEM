@@ -23,6 +23,7 @@ public class RaresBinder extends SellableBinder{
      * or legendary and adds to the price of the binder
      * @param card is the card to be added to the binder
      */
+    @Override
     public void addCard(Card card){
         if(card.getRarity().getIntRep() >= 3){
             super.addCard(card);

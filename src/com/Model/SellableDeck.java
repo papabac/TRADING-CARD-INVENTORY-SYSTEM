@@ -24,6 +24,7 @@ public class SellableDeck extends Deck{
      * of the deck
      * @param card is the card to be added to the deck
      */
+    @Override
     public void addCard(Card card){
         super.addCard(card);
         this.price += card.getIncValue();
@@ -35,6 +36,7 @@ public class SellableDeck extends Deck{
      * @param cardIndexDeck index of the card to be removed
      * @param cardCollection is the collection of cards
      */
+    @Override
     public void removeCard(int cardIndexDeck, CardCollection cardCollection){
         this.price -= this.cards[cardIndexDeck].getIncValue();
         super.removeCard(cardIndexDeck, cardCollection);

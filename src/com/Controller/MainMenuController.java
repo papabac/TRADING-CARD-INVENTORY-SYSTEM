@@ -16,7 +16,6 @@ import java.awt.event.ActionEvent;
  * @author JR Santiago
  * @author Adrian Bacolod
  */
-
 public class MainMenuController extends AbstractController {
     private MainMenuPage mainMenuPage;
     private MainMenu mainMenu;
@@ -29,7 +28,6 @@ public class MainMenuController extends AbstractController {
      * @param masterView is the main frame of the program
      * @param masterController is the master controller of all the controllers
      */
-
     public MainMenuController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
         this.mainMenu = masterModel.getMainMenu();
@@ -42,7 +40,6 @@ public class MainMenuController extends AbstractController {
      * Performs the functionalities of the main menu based on the button clicked
      * @param e is the button clicked or the action event that occured
      */
-
     @Override
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
@@ -105,7 +102,6 @@ public class MainMenuController extends AbstractController {
      * The binder option changes from "create binder" to
      * "manage binders" when a binder is created in the system
      */
-
     public void changeBinderOption(){
         mainMenu.changeBinderOption();
         mainMenuPage.changeBinderOption();
@@ -115,7 +111,6 @@ public class MainMenuController extends AbstractController {
      * The deck option changes from "create deck" to
      * "manage decks" when a deck is created in the system
      */
-
     public void changeDeckOption(){
         mainMenu.changeDeckOption();
         mainMenuPage.changeDeckOption();
@@ -125,7 +120,6 @@ public class MainMenuController extends AbstractController {
      * Gets the name of the controller
      * @return "MainMenuController" (name of the class controller)
      */
-
     @Override
     public String getControllerName() {
         return "MainMenuController";
@@ -134,7 +128,6 @@ public class MainMenuController extends AbstractController {
     /**
      * Goes to the page set (main menu page)
      */
-
     public void goToPage() {
         masterView.getFrame().setPage(mainMenuPage);
         masterView.getFrame().removeBackButton();

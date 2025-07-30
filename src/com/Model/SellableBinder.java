@@ -26,6 +26,7 @@ public abstract class SellableBinder extends Binder{
      * @param cardIndexBin index of the card to be removed
      * @param cardCollection is the collection of cards
      */
+    @Override
     public void removeCard(int cardIndexBin, CardCollection cardCollection){
         this.price -= this.cards[cardIndexBin].getIncValue();
         super.removeCard(cardIndexBin, cardCollection);
