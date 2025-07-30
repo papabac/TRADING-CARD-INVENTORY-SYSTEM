@@ -55,18 +55,72 @@ public class ViewBinderCardsController extends AbstractController {
                     //adding to binder
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
-
-
-
-                        {
-                            int cardIndexCol = masterModel.getCardCollection().searchCard(selectedCard.getName());
-                            masterModel.getCardCollection().transferToBinder(cardIndexCol, binder);
-                            JOptionPane.showMessageDialog(masterView.getFrame(),
-                                    "Card Added!",
-                                    "Success",
-                                    JOptionPane.INFORMATION_MESSAGE);
-                            viewBinderCardsPage.displayCards(binder);
-                            masterView.getFrame().setPage(viewBinderCardsPage);
+                        String message = "Add this card to binder?\n" +
+                                         "============================\n" +
+                           String.format("Name: %s\n", selectedCard.getName()) +
+                           String.format("Rarity: %s\n", selectedCard.getRarity().getStringRep()) +
+                           String.format("Variant: %s\n", selectedCard.getVariant().getStringRep()) +
+                           String.format("Original Value: $%.2f\n", selectedCard.getOrigValue()) +
+                           String.format("Real Value: $%.2f\n", selectedCard.getIncValue()) +
+                                         "============================";
+                        int result = JOptionPane.showConfirmDialog(
+                                masterView.getFrame(),
+                                message,
+                                "Confirm",
+                                JOptionPane.YES_NO_OPTION
+                        );
+                        if(result == JOptionPane.YES_OPTION){
+                            if (isValidAddedCard(selectedCard)) {
+                                int cardIndexCol = masterModel.getCardCollection().searchCard(selectedCard.getName());
+                                masterModel.getCardCollection().transferToBinder(cardIndexCol, binder);
+                                JOptionPane.showMessageDialog(masterView.getFrame(),
+                                        selectedCard.getName() + " added to binder!",
+                                        "Success",
+                                        JOptionPane.INFORMATION_MESSAGE);
+                                viewBinderCardsPage.displayCards(binder);
+                                masterView.getFrame().setPage(viewBinderCardsPage);
+                            } else if (binder instanceof LuxuryBinder) {
+                                JOptionPane.showMessageDialog(
+                                        masterView.getFrame(),
+                                        """
+                                                Cannot add this card.
+                                                Luxury binders can only store cards whose VARIANT IS NOT NORMAL.
+                                                Please select a different card.""",
+                                        "Error",
+                                        JOptionPane.ERROR_MESSAGE
+                                );
+                            } else if (binder instanceof RaresBinder) {
+                                JOptionPane.showMessageDialog(
+                                        masterView.getFrame(),
+                                        """
+                                                Cannot add this card.
+                                                Rares binders can only store RARE AND LEGENDARY CARDS.
+                                                Please select a different card.""",
+                                        "Error",
+                                        JOptionPane.ERROR_MESSAGE
+                                );
+                            } else if (binder instanceof PauperBinder) {
+                                JOptionPane.showMessageDialog(
+                                        masterView.getFrame(),
+                                        """
+                                                Cannot add this card.
+                                                Pauper binders can only store COMMON AND UNCOMMON CARDS.
+                                                Please select a different card.""",
+                                        "Error",
+                                        JOptionPane.ERROR_MESSAGE
+                                );
+                            } else if (binder instanceof CollectorBinder){
+                                JOptionPane.showMessageDialog(
+                                        masterView.getFrame(),
+                                        """
+                                                Cannot add this card.
+                                                Collector binders can only store RARE AND
+                                                LEGENDARY CARDS whose VARIANT IS NOT NORMAL.
+                                                Please select a different card.""",
+                                        "Error",
+                                        JOptionPane.ERROR_MESSAGE
+                                );
+                            }
                         }
                     }
                 });
