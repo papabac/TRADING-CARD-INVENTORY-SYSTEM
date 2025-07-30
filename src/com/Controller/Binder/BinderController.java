@@ -17,18 +17,33 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Objects;
 
+/**
+ * Controls all binder related actions in the system.
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public class BinderController extends AbstractController {
     private ManageBindersPage manageBindersPage;
     private ViewBindersPage viewBindersPage;
     private SellBinderPage sellBinderPage;
     private ViewBindersPage deleteBindersPage;
 
+    /**
+     * Creates the binder controller.
+     * @param masterModel The model that holds all collection objects
+     * @param masterView The view of the system
+     * @param masterController The controller that holds all other controllers
+     */
     public BinderController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
         this.manageBindersPage = new ManageBindersPage();
         this.manageBindersPage.setActionListener(this);
     }
 
+    /**
+     * Processes actions in the manage binders menu.
+     * @param e The event to be processed
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
@@ -36,6 +51,7 @@ public class BinderController extends AbstractController {
                 viewBindersPage = new ViewBindersPage("View Binders");
                 viewBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "View");
                 ViewBinderCardsController controller = (ViewBinderCardsController) masterController.getController("ViewBinderCardsController");
+                //get the selected binder and pass it to the view binder controller
                 viewBindersPage.setViewActionListener(v ->{
                     if (v.getSource() instanceof Binder){
                         Binder selectedBinder = (Binder) v.getSource();
@@ -47,16 +63,16 @@ public class BinderController extends AbstractController {
             case "Create Binder" -> {
                 masterController.getController("CreateBinderController").goToPage();
             }
-
             case "Delete Binder" -> {
                 deleteBindersPage = new ViewBindersPage("Delete Binder");
                 deleteBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "Delete");
+                //confirming deletion of selected binder
                 deleteBindersPage.setViewActionListener(v ->{
                     if (v.getSource() instanceof Binder){
                         String binderName = ((Binder) v.getSource()).getName();
                         int result = JOptionPane.showConfirmDialog(
                                 masterView.getFrame(),
-                                "Are you sure you want to delete " + binderName + " Binder?",
+                                "Delete " + binderName + " Binder?",
                                 "Confirm Delete",
                                 JOptionPane.OK_CANCEL_OPTION);
                         if(result == JOptionPane.OK_OPTION){
@@ -118,11 +134,19 @@ public class BinderController extends AbstractController {
         }
     }
 
+    /**
+     * Gets the name of the controller.
+     * @return The name of the controller
+     */
     @Override
     public String getControllerName() {
         return "BinderController";
     }
 
+    /**
+     * Sets the page to the manage binder menu page.
+     * @param runnable The code to be run when the back button is clicked
+     */
     public void goToPage(Runnable runnable) {
         super.goToPage();
         masterView.getFrame().setPage(manageBindersPage);

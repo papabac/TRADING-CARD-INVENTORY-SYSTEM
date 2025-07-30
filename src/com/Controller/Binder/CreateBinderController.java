@@ -1,27 +1,40 @@
 package com.Controller.Binder;
 
 import com.Controller.AbstractController;
-import com.Controller.MainMenuController;
 import com.Controller.MasterController;
 import com.Model.*;
 import com.View.Binder.CreateBinderPage;
-import com.View.ErrorPage;
 import com.View.MasterView;
 import com.View.SuccessfulPage;
-import com.ViewCLI.Display;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * The controller for creating a binder and
+ * performing input validation on user input.
+ * @author JR Santiago
+ */
 public class CreateBinderController extends AbstractController {
     private CreateBinderPage createBinderPage;
     private SuccessfulPage successfulPage;
 
-    public CreateBinderController(CardSystem model, MasterView view, MasterController masterController){
-        super(model, view, masterController);
+    /**
+     * Creates the create binder controller.
+     * @param masterModel The model that holds all collection objects
+     * @param masterView The view of the system
+     * @param masterController The controller that holds all other controllers
+     */
+    public CreateBinderController(CardSystem masterModel, MasterView masterView, MasterController masterController){
+        super(masterModel, masterView, masterController);
     }
 
+    /**
+     * Performs input validation when the user clicks enter
+     * and creates a binder when input is valid.
+     * @param e the event to be processed
+     */
     @Override
     public void actionPerformed(ActionEvent e){
         if(e.getActionCommand().equals("Enter")){
@@ -65,6 +78,13 @@ public class CreateBinderController extends AbstractController {
         }
     }
 
+    /**
+     * Validates the type of the binder.
+     * @param binderName The name of the binder
+     * @param binderSellable Whether the binder is sellable or not
+     * @param binderType The type of binder
+     * @return true when the input is valid, false when it is not
+     */
     public boolean isValidBinderType(String binderName, int binderSellable, int binderType){
         if(binderName != null && binderSellable != -1 && binderType != -1){
             if (binderSellable == 1) {
@@ -75,6 +95,12 @@ public class CreateBinderController extends AbstractController {
         else return false;
     }
 
+    /**
+     * Creates a new binder.
+     * @param binderName The name of the binder
+     * @param binderType The type of the binder
+     * @return a new binder
+     */
     public Binder createNewBinder(String binderName, int binderType){
         Binder temp = null;
         switch (binderType){
@@ -87,11 +113,20 @@ public class CreateBinderController extends AbstractController {
         return temp;
     }
 
+    /**
+     * Gets the name of the controller.
+     * @return The name of the controller
+     */
     @Override
     public String getControllerName() {
         return "CreateBinderController";
     }
 
+    /**
+     * Sets the page to the create binder
+     * page when coming from the main menu.
+     * @param runnable The code to be run when the back button is clicked
+     */
     public void goToPage(Runnable runnable) {
         super.goToPage();
         this.createBinderPage = new CreateBinderPage();
@@ -110,6 +145,10 @@ public class CreateBinderController extends AbstractController {
         successfulPage.setActionListener(listener);
     }
 
+    /**
+     * Sets the page to the create binder page
+     * when coming from the manage binders page.
+     */
     @Override
     public void goToPage() {
         super.goToPage();

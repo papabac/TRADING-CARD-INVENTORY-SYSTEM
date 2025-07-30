@@ -13,6 +13,11 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.util.ArrayList;
 
+/**
+ * The controller for viewing cards inside a binder
+ * @author JR Santiago
+ * @author Adrian Bacolod
+ */
 public class ViewBinderCardsController extends AbstractController {
     private ViewBinderCardsPage viewBinderCardsPage;
     private ViewCardDetails viewCardDetails;
@@ -20,10 +25,21 @@ public class ViewBinderCardsController extends AbstractController {
     private EnterIncomingCardPage enterIncomingCardPage;
     private Binder binder;
 
+    /**
+     * Creates the view binder controller.
+     * @param masterModel The model that holds all collection objects
+     * @param masterView The view of the system
+     * @param masterController The controller that holds all other controllers
+     */
     public ViewBinderCardsController(CardSystem masterModel, MasterView masterView, MasterController masterController){
         super(masterModel, masterView, masterController);
     }
 
+    /**
+     * Controls actions for adding a card to the binder and
+     * setting the price of a binder if it is luxury.
+     * @param e the event to be processed
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("Back")) {
@@ -87,6 +103,10 @@ public class ViewBinderCardsController extends AbstractController {
         }
     }
 
+    /**
+     * Gets the cards that are allowed to be added to a certain binder type.
+     * @return the array list of valid cards
+     */
     public ArrayList<Card> getCardsToAdd(){
         ArrayList<Card> cardsToAdd = new ArrayList<>();
         if(this.binder instanceof CollectorBinder || this.binder instanceof LuxuryBinder){
@@ -118,6 +138,10 @@ public class ViewBinderCardsController extends AbstractController {
         return cardsToAdd;
     }
 
+    /**
+     * Controls card trading related actions.
+     * @param outgoingCard the outgoing card in the binder
+     */
     public void tradeCard(Card outgoingCard){
         enterIncomingCardPage = new EnterIncomingCardPage();
         masterView.getFrame().setPage(enterIncomingCardPage);
@@ -218,6 +242,10 @@ public class ViewBinderCardsController extends AbstractController {
         });
     }
 
+    /**
+     * Stores information of the incoming card.
+     * @return The incoming card as a new object
+     */
     public Card storeCardInfo(){
         int rarity = enterIncomingCardPage.getSelectedRarity();
         int variant = enterIncomingCardPage.getSelectedVariant();
@@ -250,16 +278,26 @@ public class ViewBinderCardsController extends AbstractController {
         return cardValid;
     }
 
+    /**
+     * Gets the name of the controller.
+     * @return The name of the controller
+     */
     @Override
     public String getControllerName() {
         return "ViewBinderCardsController";
     }
 
+    /**
+     * Sets the current page to the view binder page.
+     * @param binder The selected binder for viewing.
+     */
     public void goToPage(Binder binder) {
         super.goToPage();
         this.binder = binder;
         viewBinderCardsPage = new ViewBinderCardsPage(binder);
         viewBinderCardsPage.setBtnOptionActionListener(this);
+
+        //viewing a card in the binder
         viewBinderCardsPage.setViewActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
@@ -268,6 +306,8 @@ public class ViewBinderCardsController extends AbstractController {
                 masterView.getFrame().setPage(viewCardDetails);
             }
         });
+
+        //trading a card
         viewBinderCardsPage.setTradeActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
@@ -275,6 +315,8 @@ public class ViewBinderCardsController extends AbstractController {
                 this.tradeCard(selectedCard);
             }
         });
+
+        //removing a card from the binder
         viewBinderCardsPage.setRemoveActionListener(e->{
             if (e.getSource() instanceof Card) {
                 Card selectedCard = (Card) e.getSource();
