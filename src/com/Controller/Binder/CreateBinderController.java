@@ -9,7 +9,6 @@ import com.View.SuccessfulPage;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 /**
  * The controller for creating a binder and
@@ -18,8 +17,7 @@ import java.awt.event.ActionListener;
  */
 public class CreateBinderController extends AbstractController {
     private CreateBinderPage createBinderPage;
-    private SuccessfulPage successfulPage;
-    private Runnable changeMenuOption;
+    private Runnable proceedRunnable;
 
     /**
      * Creates the create binder controller.
@@ -41,24 +39,8 @@ public class CreateBinderController extends AbstractController {
         if(e.getActionCommand().equals("Enter")){
             if(this.masterModel.getBinderCollection().searchBinder(createBinderPage.getBinderName()) == -1){
                 if (isValidBinderType(createBinderPage.getBinderName(), createBinderPage.getBinderSellable(), createBinderPage.getBinderType())) {
-                    Binder temp = createNewBinder(createBinderPage.getBinderName(), createBinderPage.getBinderType());
-                    /*
-                    switch (temp) {
-                        case CollectorBinder collectorBinder -> System.out.println("Type: Collector Binder");
-                        case PauperBinder pauperBinder -> System.out.println("Type: Pauper Binder");
-                        case RaresBinder raresBinder -> System.out.println("Type: Rares Binder");
-                        case LuxuryBinder luxuryBinder -> System.out.println("Type: Luxury Binder");
-                        default -> System.out.println("Type: Non-Curated Binder");
-                    }*/
-                    if(masterModel.getCardCollection().hasAvailableCards()){
-                        //insert code for adding cards to binder
-                        this.masterView.getFrame().setPage(successfulPage); // remove
-                    }
-                    else {
-                        this.masterView.getFrame().setPage(successfulPage);
-                    }
-                    masterModel.getBinderCollection().addBinder(temp);
-                    Sorter.sortBinders(masterModel.getBinderCollection().getBinders());
+                    showCreateBinderSuccessful(storeBinder());
+                    proceedRunnable.run();
                 }
                 else {
                     JOptionPane.showMessageDialog(masterView.getFrame(),
@@ -97,21 +79,50 @@ public class CreateBinderController extends AbstractController {
     }
 
     /**
-     * Creates a new binder.
-     * @param binderName The name of the binder
-     * @param binderType The type of the binder
+     * Creates a new binder and stores it in the binder collection
+     * with the name and type inputted by the user.
      * @return a new binder
      */
-    public Binder createNewBinder(String binderName, int binderType){
+    public Binder storeBinder(){
         Binder temp = null;
-        switch (binderType){
-            case 1 -> temp = new Binder(binderName);
-            case 2 -> temp = new CollectorBinder(binderName);
-            case 3 -> temp = new PauperBinder(binderName);
-            case 4 -> temp = new RaresBinder(binderName);
-            case 5 -> temp = new LuxuryBinder(binderName);
+        switch (createBinderPage.getBinderType()){
+            case 1 -> temp = new Binder(createBinderPage.getBinderName());
+            case 2 -> temp = new CollectorBinder(createBinderPage.getBinderName());
+            case 3 -> temp = new PauperBinder(createBinderPage.getBinderName());
+            case 4 -> temp = new RaresBinder(createBinderPage.getBinderName());
+            case 5 -> temp = new LuxuryBinder(createBinderPage.getBinderName());
         }
+        masterModel.getBinderCollection().addBinder(temp);
         return temp;
+    }
+
+    /**
+     * Displays a pop-up notifying the user that the binder was created.
+     * @param binder The created binder
+     */
+    public void showCreateBinderSuccessful(Binder binder){
+        String binderType = switch (binder) {
+            case LuxuryBinder luxuryBinder -> "Luxury";
+            case RaresBinder raresBinder -> "Rares";
+            case PauperBinder pauperBinder -> "Pauper";
+            case CollectorBinder collectorBinder -> "Collector";
+            default -> "Non-curated";
+        };
+
+        String message = "BINDER Created:\n" +
+                         "=============================\n" +
+           String.format("Name: %s\n", binder.getName()) +
+           String.format("Type: %s\n", binderType) +
+                         "=============================\n" +
+                         "View this binder in Manage Binders\n" +
+                         "menu to add cards.";
+
+        JOptionPane.showMessageDialog(
+                masterView.getFrame(),
+                message,
+                "Binder Created Successfully",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }
 
     /**
@@ -134,15 +145,10 @@ public class CreateBinderController extends AbstractController {
         this.masterView.getFrame().setPage(createBinderPage);
         this.createBinderPage.setActionListener(this);
 
-        ActionListener listener = e -> {
-            if(e.getActionCommand().equals("Proceed")){
-                masterController.getController("MainMenuController").goToPage();
-                successfulPage = null;
-                runnable.run();
-            }
+        this.proceedRunnable = () -> {
+            masterController.getController("MainMenuController").goToPage();
+            runnable.run();
         };
-        successfulPage = new SuccessfulPage("Binder Created!");
-        successfulPage.setActionListener(listener);
     }
 
     /**
@@ -156,13 +162,6 @@ public class CreateBinderController extends AbstractController {
         this.masterView.getFrame().setPage(createBinderPage);
         this.createBinderPage.setActionListener(this);
 
-        ActionListener listener = e -> {
-            if(e.getActionCommand().equals("Proceed")){
-                masterController.getController("MainMenuController").goToPage();
-                successfulPage = null;
-            }
-        };
-        successfulPage = new SuccessfulPage("Binder Created!");
-        successfulPage.setActionListener(listener);
+        this.proceedRunnable = () -> masterController.getController("MainMenuController").goToPage();
     }
 }

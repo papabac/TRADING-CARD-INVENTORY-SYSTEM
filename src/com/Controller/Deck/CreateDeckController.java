@@ -13,7 +13,7 @@ import java.awt.event.ActionListener;
 
 public class CreateDeckController extends AbstractController {
     private CreateDeckPage createDeckPage;
-    private SuccessfulPage successfulPage;
+    private Runnable proceedRunnable;
 
     public CreateDeckController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -24,16 +24,8 @@ public class CreateDeckController extends AbstractController {
         if(e.getActionCommand().equals("Enter")){
             if(this.masterModel.getDeckCollection().searchDeck(createDeckPage.getDeckName()) == -1){
                 if (isValidDeckType(createDeckPage.getDeckName(), createDeckPage.getDeckType())) {
-                    Deck temp = createNewDeck(createDeckPage.getDeckName(), createDeckPage.getDeckType());
-                    if(masterModel.getCardCollection().hasAvailableCards()){
-                        //insert code for adding cards to deck
-                        this.masterView.getFrame().setPage(successfulPage); //to be removed
-                    }
-                    else {
-                        this.masterView.getFrame().setPage(successfulPage);
-                    }
-                    masterModel.getDeckCollection().addDeck(temp);
-                    Sorter.sortDecks(masterModel.getDeckCollection().getDecks());
+                    showCreateDeckSuccessful(storeDeck());
+                    proceedRunnable.run();
                 }
                 else {
                     JOptionPane.showMessageDialog(masterView.getFrame(),
@@ -58,13 +50,43 @@ public class CreateDeckController extends AbstractController {
         return deckName != null && deckType != -1;
     }
 
-    public Deck createNewDeck(String deckName, int deckType){
+    public Deck storeDeck(){
         Deck temp = null;
-        switch (deckType){
-            case 0 -> temp = new Deck(deckName);
-            case 1 -> temp = new SellableDeck(deckName);
+        switch (createDeckPage.getDeckType()){
+            case 0 -> temp = new Deck(createDeckPage.getDeckName());
+            case 1 -> temp = new SellableDeck(createDeckPage.getDeckName());
         }
+        masterModel.getDeckCollection().addDeck(temp);
         return temp;
+    }
+
+    /**
+     * Displays a pop-up notifying the user that the deck was created.
+     * @param deck The created deck
+     */
+    public void showCreateDeckSuccessful(Deck deck){
+        String deckType;
+
+        if(deck instanceof SellableDeck){
+            deckType = "Sellable";
+        } else {
+            deckType = "Non-sellable";
+        }
+
+        String message = "BINDER Created:\n" +
+                "=============================\n" +
+                String.format("Name: %s\n", deck.getName()) +
+                String.format("Type: %s\n", deckType) +
+                "=============================\n" +
+                "View this deck in Manage Decks\n" +
+                "menu to add cards.";
+
+        JOptionPane.showMessageDialog(
+                masterView.getFrame(),
+                message,
+                "Deck Created Successfully",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }
 
     @Override
@@ -78,16 +100,10 @@ public class CreateDeckController extends AbstractController {
         this.masterView.getFrame().setPage(createDeckPage);
         this.createDeckPage.setActionListener(this);
 
-        ActionListener listener = e -> {
-            if(e.getActionCommand().equals("Proceed")){
-                masterController.getController("MainMenuController").goToPage();
-                createDeckPage = null;
-                successfulPage = null;
-                runnable.run();
-            }
+        this.proceedRunnable = () -> {
+            masterController.getController("MainMenuController").goToPage();
+            runnable.run();
         };
-        successfulPage = new SuccessfulPage("Deck Created!");
-        successfulPage.setActionListener(listener);
     }
 
     @Override
@@ -97,14 +113,6 @@ public class CreateDeckController extends AbstractController {
         this.masterView.getFrame().setPage(createDeckPage);
         this.createDeckPage.setActionListener(this);
 
-        ActionListener listener = e -> {
-            if(e.getActionCommand().equals("Proceed")){
-                masterController.getController("MainMenuController").goToPage();
-                createDeckPage = null;
-                successfulPage = null;
-            }
-        };
-        successfulPage = new SuccessfulPage("Deck Created!");
-        successfulPage.setActionListener(listener);
+        this.proceedRunnable = () -> masterController.getController("MainMenuController").goToPage();
     }
 }

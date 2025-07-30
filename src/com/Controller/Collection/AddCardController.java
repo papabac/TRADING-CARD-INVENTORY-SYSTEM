@@ -1,22 +1,18 @@
 package com.Controller.Collection;
 
 import com.Controller.AbstractController;
-import com.Controller.MainMenuController;
 import com.Controller.MasterController;
 import com.Model.Card;
 import com.Model.CardSystem;
 import com.View.Collection.AddCardsPage;
 import com.View.MasterView;
-import com.View.SuccessfulPage;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.io.File;
 
 public class AddCardController extends AbstractController {
     private AddCardsPage addCardsPage;
-    private Runnable changeMenuOption;
+    private Runnable proceedRunnable;
 
     public AddCardController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -31,8 +27,7 @@ public class AddCardController extends AbstractController {
                     if(cardIndex == -1) {
                         showAddCardSuccessful(storeCardInfo());
                         masterController.getController("MainMenuController").goToPage();
-                        changeMenuOption.run();
-                        //this.masterView.getFrame().setPage(successfulPage);
+                        proceedRunnable.run();
                     }
                     else{
                         int result = JOptionPane.showConfirmDialog(
@@ -47,8 +42,7 @@ public class AddCardController extends AbstractController {
                             card.increaseCount(1);
                             showAddCardSuccessful(card);
                             masterController.getController("MainMenuController").goToPage();
-                            changeMenuOption.run();
-                            //this.masterView.getFrame().setPage(successfulPage);
+                            proceedRunnable.run();
                         }
                     }
                 }else {
@@ -77,11 +71,13 @@ public class AddCardController extends AbstractController {
 
     public void showAddCardSuccessful(Card card){
         String message = "CARD ADDED:\n" +
+                         "============================\n" +
            String.format("Name: %s\n", card.getName()) +
            String.format("Rarity: %s\n", card.getRarity().getStringRep()) +
            String.format("Variant: %s\n", card.getVariant().getStringRep()) +
            String.format("Original Value: $%.2f\n", card.getOrigValue()) +
-           String.format("Real Value: $%.2f", card.getIncValue());
+           String.format("Real Value: $%.2f\n", card.getIncValue()) +
+                         "============================";
 
         JOptionPane.showMessageDialog(
                 masterView.getFrame(),
@@ -110,17 +106,6 @@ public class AddCardController extends AbstractController {
         addCardsPage = new AddCardsPage();
         masterView.getFrame().setPage(addCardsPage);
         this.addCardsPage.setActionListener(this);
-        this.changeMenuOption = runnable;
-        /*
-        ActionListener proceedListener = e -> {
-            if (e.getActionCommand().equalsIgnoreCase("Proceed")) {
-                masterController.getController("MainMenuController").goToPage();
-                runnable.run();
-            }
-        };
-        successfulPage = new SuccessfulPage("Card Added!");
-        successfulPage.setActionListener(proceedListener);
-
-         */
+        this.proceedRunnable = runnable;
     }
 }
