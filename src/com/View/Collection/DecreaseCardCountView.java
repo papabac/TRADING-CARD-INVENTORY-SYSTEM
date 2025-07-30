@@ -1,7 +1,6 @@
 package com.View.Collection;
 
 public class DecreaseCardCountView extends IncreaseCardCountView{
-
     public DecreaseCardCountView(){
         super();
     }

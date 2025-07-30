@@ -16,7 +16,6 @@ import java.io.File;
 
 public class AddCardController extends AbstractController {
     private AddCardsPage addCardsPage;
-    private SuccessfulPage successfulPage;
     private Runnable changeMenuOption;
 
     public AddCardController(CardSystem model, MasterView view, MasterController masterController){

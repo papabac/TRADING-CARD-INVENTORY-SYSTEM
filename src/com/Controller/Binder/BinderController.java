@@ -84,7 +84,6 @@ public class BinderController extends AbstractController {
                                     "Delete Successful",
                                     JOptionPane.INFORMATION_MESSAGE
                             );
-                            System.out.println("Num Binders: "+masterModel.getBinderCollection().getNumBinders());
                             deleteBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "Delete");
                         }
                     }

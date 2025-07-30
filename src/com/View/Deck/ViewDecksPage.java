@@ -81,6 +81,8 @@ public class ViewDecksPage extends AbstractPage {
             viewPanel.add(labelPanel);
             viewPanel.add(Box.createVerticalStrut(15));
         }
+        viewPanel.revalidate();
+        viewPanel.repaint();
     }
 
     /**

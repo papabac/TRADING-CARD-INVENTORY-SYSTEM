@@ -19,6 +19,7 @@ import java.awt.event.ActionListener;
 public class CreateBinderController extends AbstractController {
     private CreateBinderPage createBinderPage;
     private SuccessfulPage successfulPage;
+    private Runnable changeMenuOption;
 
     /**
      * Creates the create binder controller.
@@ -136,7 +137,6 @@ public class CreateBinderController extends AbstractController {
         ActionListener listener = e -> {
             if(e.getActionCommand().equals("Proceed")){
                 masterController.getController("MainMenuController").goToPage();
-                createBinderPage = null;
                 successfulPage = null;
                 runnable.run();
             }
@@ -159,7 +159,6 @@ public class CreateBinderController extends AbstractController {
         ActionListener listener = e -> {
             if(e.getActionCommand().equals("Proceed")){
                 masterController.getController("MainMenuController").goToPage();
-                createBinderPage = null;
                 successfulPage = null;
             }
         };
