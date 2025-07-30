@@ -47,7 +47,7 @@ public class MainMenuPage extends AbstractPage{
         this.contentPanel.add(Box.createVerticalStrut(10));
         //center align and add
         for(RoundedButton button: buttons){
-            button.setFont(new Font("Arial", Font.PLAIN, 20));
+            button.setFont(new Font("Arial", Font.BOLD, 20));
             button.setMaximumSize(buttonSize);
             button.setAlignmentX(JComponent.CENTER_ALIGNMENT);
             button.setBackground(Color.decode("#e9a07c"));

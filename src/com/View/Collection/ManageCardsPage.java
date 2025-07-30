@@ -38,15 +38,17 @@ public class ManageCardsPage extends AbstractPage {
     public void setButtons(){
         buttons = new ArrayList<>();
         buttons.add(new RoundedButton("View Cards", 20));
-        buttons.add(new RoundedButton("Increase Card Count", 20));
-        buttons.add(new RoundedButton("Decrease Card Count", 20));
+        //buttons.add(new RoundedButton("<html><center>Increase Card Count</center></html>", 20));
+        //buttons.add(new RoundedButton("<html><center>Decrease Card Count</center></html>", 20));
+        buttons.add(new RoundedButton("Increase Count", 20));
+        buttons.add(new RoundedButton("Decrease Count", 20));
         buttons.add(new RoundedButton("Sell Card", 20));
 
         Dimension buttonSize = new Dimension(200, 75);
         this.contentPanel.add(Box.createVerticalStrut(10));
         //center align and add
         for(RoundedButton button: buttons){
-            button.setFont(new Font("Arial", Font.PLAIN, 20));
+            button.setFont(new Font("Arial", Font.BOLD, 20));
             button.setMaximumSize(buttonSize);
             button.setAlignmentX(JComponent.CENTER_ALIGNMENT);
             button.setBackground(Color.decode("#e9a07c"));

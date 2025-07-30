@@ -9,12 +9,10 @@ import com.View.*;
  */
 
 public class Driver {
-
     /**
      * This function will run the whole trading card inventory
      * through the master controller and creates a new card system
      * and master view
-     *
      */
     public static void main(String[] args) {
         CardSystem model = new CardSystem();

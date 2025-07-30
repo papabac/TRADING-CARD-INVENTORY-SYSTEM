@@ -17,6 +17,7 @@ import java.io.File;
 public class AddCardController extends AbstractController {
     private AddCardsPage addCardsPage;
     private SuccessfulPage successfulPage;
+    private Runnable changeMenuOption;
 
     public AddCardController(CardSystem model, MasterView view, MasterController masterController){
         super(model, view, masterController);
@@ -29,8 +30,10 @@ public class AddCardController extends AbstractController {
                 if(addCardsPage.getCardName() != null && validateCardInfo(addCardsPage.getSelectedRarity(), addCardsPage.getSelectedVariant(), addCardsPage.getCardPrice())) {
                     int cardIndex = masterModel.getCardCollection().searchCard(addCardsPage.getCardName());
                     if(cardIndex == -1) {
-                        storeCardInfo();
-                        this.masterView.getFrame().setPage(successfulPage);
+                        showAddCardSuccessful(storeCardInfo());
+                        masterController.getController("MainMenuController").goToPage();
+                        changeMenuOption.run();
+                        //this.masterView.getFrame().setPage(successfulPage);
                     }
                     else{
                         int result = JOptionPane.showConfirmDialog(
@@ -41,8 +44,12 @@ public class AddCardController extends AbstractController {
                                 JOptionPane.YES_NO_OPTION
                         );
                         if(result == JOptionPane.YES_OPTION){
-                            masterModel.getCardCollection().getCards().get(cardIndex).increaseCount(1);
-                            this.masterView.getFrame().setPage(successfulPage);
+                            Card card = masterModel.getCardCollection().getCards().get(cardIndex);
+                            card.increaseCount(1);
+                            showAddCardSuccessful(card);
+                            masterController.getController("MainMenuController").goToPage();
+                            changeMenuOption.run();
+                            //this.masterView.getFrame().setPage(successfulPage);
                         }
                     }
                 }else {
@@ -58,7 +65,7 @@ public class AddCardController extends AbstractController {
         }
     }
 
-    public void storeCardInfo(){
+    public Card storeCardInfo(){
         int rarity = addCardsPage.getSelectedRarity();
         int variant = addCardsPage.getSelectedVariant();
         double price = addCardsPage.getCardPrice();
@@ -66,6 +73,23 @@ public class AddCardController extends AbstractController {
 
         Card card = new Card(name, rarity, variant, price);
         masterModel.getCardCollection().addCard(card);
+        return card;
+    }
+
+    public void showAddCardSuccessful(Card card){
+        String message = "CARD ADDED:\n" +
+           String.format("Name: %s\n", card.getName()) +
+           String.format("Rarity: %s\n", card.getRarity().getStringRep()) +
+           String.format("Variant: %s\n", card.getVariant().getStringRep()) +
+           String.format("Original Value: $%.2f\n", card.getOrigValue()) +
+           String.format("Real Value: $%.2f", card.getIncValue());
+
+        JOptionPane.showMessageDialog(
+                masterView.getFrame(),
+                message,
+                "Card Added Successfully",
+                JOptionPane.INFORMATION_MESSAGE
+        );
     }
 
     public boolean validateCardInfo(int rarity, int variant, double price){
@@ -87,7 +111,8 @@ public class AddCardController extends AbstractController {
         addCardsPage = new AddCardsPage();
         masterView.getFrame().setPage(addCardsPage);
         this.addCardsPage.setActionListener(this);
-
+        this.changeMenuOption = runnable;
+        /*
         ActionListener proceedListener = e -> {
             if (e.getActionCommand().equalsIgnoreCase("Proceed")) {
                 masterController.getController("MainMenuController").goToPage();
@@ -96,5 +121,7 @@ public class AddCardController extends AbstractController {
         };
         successfulPage = new SuccessfulPage("Card Added!");
         successfulPage.setActionListener(proceedListener);
+
+         */
     }
 }
