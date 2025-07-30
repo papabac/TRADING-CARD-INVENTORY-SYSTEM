@@ -6,7 +6,6 @@ package com.Model;
  * There is no handling fee in this binder.
  * @author JR Santiago
  */
-
 public class PauperBinder extends SellableBinder{
 
     /**
@@ -22,7 +21,6 @@ public class PauperBinder extends SellableBinder{
      * or uncommon and adds to the price of the binder
      * @param card is the card to be added to the binder
      */
-
     public void addCard(Card card){
         if(card.getRarity().getIntRep() <= 2){
             super.addCard(card);

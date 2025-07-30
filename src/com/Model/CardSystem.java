@@ -5,7 +5,6 @@ package com.Model;
  * and the main menu
  * @author JR Santiago
  */
-
 public class CardSystem {
     private MainMenu mainMenu;
     private CardCollection cardCollection;
@@ -14,9 +13,8 @@ public class CardSystem {
 
     /**
      * Creates a card system and initializes the
-     * collections and the main menu model
+     * collections and the main menu model.
      */
-
     public CardSystem(){
         mainMenu = new MainMenu();
         cardCollection = new CardCollection();
@@ -28,7 +26,6 @@ public class CardSystem {
      * Gets the main menu model.
      * @return MainMenu model
      */
-
     public MainMenu getMainMenu() {
         return mainMenu;
     }
@@ -37,7 +34,6 @@ public class CardSystem {
      * Gets the card collection.
      * @return CardCollection model
      */
-
     public CardCollection getCardCollection() {
         return cardCollection;
     }
@@ -46,7 +42,6 @@ public class CardSystem {
      * Gets the binder collection
      * @return BinderCollection model
      */
-
     public BinderCollection getBinderCollection() {
         return binderCollection;
     }
@@ -55,7 +50,6 @@ public class CardSystem {
      * Gets the deck collection.
      * @return DeckCollection model
      */
-
     public DeckCollection getDeckCollection() {
         return deckCollection;
     }

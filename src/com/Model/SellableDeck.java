@@ -5,7 +5,6 @@ package com.Model;
  * and is an extension of the Deck model
  * @author Adrian Bacolod
  */
-
 public class SellableDeck extends Deck{
 
     private double price;
@@ -15,7 +14,6 @@ public class SellableDeck extends Deck{
      * and the price of the deck is set to 0
      * @param name is the name of the deck
      */
-
     public SellableDeck(String name){
         super(name);
         this.price = 0;
@@ -26,7 +24,6 @@ public class SellableDeck extends Deck{
      * of the deck
      * @param card is the card to be added to the deck
      */
-
     public void addCard(Card card){
         super.addCard(card);
         this.price += card.getIncValue();
@@ -38,7 +35,6 @@ public class SellableDeck extends Deck{
      * @param cardIndexDeck index of the card to be removed
      * @param cardCollection is the collection of cards
      */
-
     public void removeCard(int cardIndexDeck, CardCollection cardCollection){
         this.price -= this.cards[cardIndexDeck].getIncValue();
         super.removeCard(cardIndexDeck, cardCollection);
@@ -48,7 +44,6 @@ public class SellableDeck extends Deck{
      * Gets the price of the deck
      * @return price
      */
-
     public double getPrice() {
         return this.price;
     }

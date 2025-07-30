@@ -8,7 +8,6 @@ package com.Model;
  * not lower than the total real value of cards inside the binder
  * @author JR Santiago
  */
-
 public class LuxuryBinder extends SellableBinder{
 
     /**
@@ -16,7 +15,6 @@ public class LuxuryBinder extends SellableBinder{
      * tax is set to 0.10
      * @param name is the name of binder
      */
-
     public LuxuryBinder(String name){
         super(name);
         this.tax = 0.10;
@@ -27,7 +25,6 @@ public class LuxuryBinder extends SellableBinder{
      * normal and adds to the price of the binder
      * @param card is the card to be added to the binder
      */
-
     public void addCard(Card card){
         if(card.getVariant().getIntRep() > 1){
             super.addCard(card);
@@ -41,7 +38,6 @@ public class LuxuryBinder extends SellableBinder{
      * Sets the price of the binder
      * @param price is the price to be given to the binder
      */
-
     public void setPrice(double price){
         this.price = price;
     }

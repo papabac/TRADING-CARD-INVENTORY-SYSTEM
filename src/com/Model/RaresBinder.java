@@ -6,7 +6,6 @@ package com.Model;
  * variant. There is an additional 10% handling fee in this binder.
  * @author JR Santiago
  */
-
 public class RaresBinder extends SellableBinder{
 
     /**
@@ -14,7 +13,6 @@ public class RaresBinder extends SellableBinder{
      * tax is set to 0.10
      * @param name is the name of binder
      */
-
     public RaresBinder(String name){
         super(name);
         this.tax = 0.10;
@@ -25,7 +23,6 @@ public class RaresBinder extends SellableBinder{
      * or legendary and adds to the price of the binder
      * @param card is the card to be added to the binder
      */
-
     public void addCard(Card card){
         if(card.getRarity().getIntRep() >= 3){
             super.addCard(card);

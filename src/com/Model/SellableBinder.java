@@ -5,7 +5,6 @@ package com.Model;
  * and is an extension of the Binder model
  * @author JR Santiago
  */
-
 public abstract class SellableBinder extends Binder{
     protected double price;
     protected double tax;
@@ -15,7 +14,6 @@ public abstract class SellableBinder extends Binder{
      * and the price and tax of the deck is set to 0
      * @param name is the name of the sellable binder
      */
-
     public SellableBinder(String name){
         super(name);
         this.price = 0;
@@ -28,7 +26,6 @@ public abstract class SellableBinder extends Binder{
      * @param cardIndexBin index of the card to be removed
      * @param cardCollection is the collection of cards
      */
-
     public void removeCard(int cardIndexBin, CardCollection cardCollection){
         this.price -= this.cards[cardIndexBin].getIncValue();
         super.removeCard(cardIndexBin, cardCollection);
@@ -38,7 +35,6 @@ public abstract class SellableBinder extends Binder{
      * Gets the price of the binder
      * @return price
      */
-
     public double getPrice() {
         return price;
     }
@@ -47,7 +43,6 @@ public abstract class SellableBinder extends Binder{
      * Gets the tax of the binder
      * @return tax
      */
-
     public double getTax() {
         return tax;
     }

@@ -5,15 +5,12 @@ package com.Model;
  * incoming and outgoing card.
  * @author JR Santiago
  */
-
 public class EnhancedTrader extends Trader{
-
     /**
      * Creates a trader object given the incoming and outgoing card.
      * @param incomingCard the incoming card
      * @param outgoingCard the outgoing card
      */
-
     public EnhancedTrader(Card incomingCard, Card outgoingCard){
         super(incomingCard, outgoingCard);
     }
