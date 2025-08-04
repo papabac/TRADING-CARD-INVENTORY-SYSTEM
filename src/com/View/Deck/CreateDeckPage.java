@@ -27,7 +27,7 @@ public class CreateDeckPage extends AbstractPage {
     public CreateDeckPage(){
         inputNameField = new JTextField(10);
         inputNameLabel = new JLabel("Enter Deck Name");
-        enterTypeLabel = new JLabel("Type");
+        enterTypeLabel = new JLabel("Deck Type");
         typeButtonGroup = new ButtonGroup();
         this.init();
     }
@@ -63,7 +63,7 @@ public class CreateDeckPage extends AbstractPage {
      */
     public void createTypeOptions(){
         typePanel = new JPanel();
-        typePanel.setLayout(new BoxLayout(typePanel, BoxLayout.X_AXIS));
+        typePanel.setLayout(new BoxLayout(typePanel, BoxLayout.Y_AXIS));
         typePanel.setAlignmentX(CENTER_ALIGNMENT);
 
         //Assign integer representations

@@ -14,13 +14,10 @@ import java.awt.event.ActionListener;
  */
 public class CreateBinderPage extends AbstractPage {
     private JPanel inputNamePanel,
-                   sellablePanel,
                    typePanel;
     private JTextField inputNameField;
     private JLabel inputNameLabel;
-    private JLabel enterSellable;
     private JLabel enterType;
-    private ButtonGroup sellableButtonGroup;
     private ButtonGroup typeButtonGroup ;
     private JButton enterButton;
 
@@ -30,10 +27,8 @@ public class CreateBinderPage extends AbstractPage {
     public CreateBinderPage(){
         inputNameField = new JTextField(10);
         inputNameLabel = new JLabel("Enter Binder Name");
-        enterSellable = new JLabel("Sellable");
         enterType = new JLabel("Binder Type");
 
-        sellableButtonGroup = new ButtonGroup();
         typeButtonGroup = new ButtonGroup();
         this.init();
     }
@@ -48,7 +43,6 @@ public class CreateBinderPage extends AbstractPage {
         inputNamePanel.setAlignmentX(CENTER_ALIGNMENT);
         this.contentPanel.add(inputNamePanel);
         createInputName();
-        createSellableOptions();
         createTypeOptions();
         createEnterButton();
     }
@@ -66,56 +60,23 @@ public class CreateBinderPage extends AbstractPage {
     }
 
     /**
-     * Creates the button group for the sellable type.
-     */
-    public void createSellableOptions(){
-        sellablePanel = new JPanel();
-        sellablePanel.setLayout(new BoxLayout(sellablePanel, BoxLayout.X_AXIS));
-        sellablePanel.setAlignmentX(CENTER_ALIGNMENT);
-
-        //Assign integer representations
-        JRadioButton btnYes = new JRadioButton("Yes");
-        btnYes.setActionCommand("1");
-        JRadioButton btnNo = new JRadioButton("No");
-        btnNo.setActionCommand("0");
-
-        Font radioFont = new Font("Comic Sans MS", Font.PLAIN, 14);
-        btnYes.setFont(radioFont);
-        btnNo.setFont(radioFont);
-
-        sellableButtonGroup.add(btnYes);
-        sellableButtonGroup.add(btnNo);
-
-        sellablePanel.add(btnYes);
-        sellablePanel.add(btnNo);
-
-        enterSellable.setFont(new Font("Comic Sans MS", Font.BOLD, 15));
-        enterSellable.setAlignmentX(CENTER_ALIGNMENT);
-
-        inputNamePanel.add(enterSellable);
-        inputNamePanel.add(sellablePanel);
-        inputNamePanel.add(Box.createVerticalStrut(10));
-
-    }
-
-    /**
      * Creates the button group for the binder type
      */
     public void createTypeOptions(){
         typePanel = new JPanel();
-        typePanel.setLayout(new BoxLayout(typePanel, BoxLayout.X_AXIS));
+        typePanel.setLayout(new BoxLayout(typePanel, BoxLayout.Y_AXIS));
         typePanel.setAlignmentX(CENTER_ALIGNMENT);
 
         //Assign integer representations
-        JRadioButton btnNonCurated = new JRadioButton("Non-Curated");
+        JRadioButton btnNonCurated = new JRadioButton("Non-Curated (Non-Sellable)");
         btnNonCurated.setActionCommand("1");
-        JRadioButton btnCollector = new JRadioButton("Collector");
+        JRadioButton btnCollector = new JRadioButton("Collector (Non-Sellable)");
         btnCollector.setActionCommand("2");
-        JRadioButton btnPauper = new JRadioButton("Pauper");
+        JRadioButton btnPauper = new JRadioButton("Pauper (Sellable)");
         btnPauper.setActionCommand("3");
-        JRadioButton btnRares = new JRadioButton("Rares");
+        JRadioButton btnRares = new JRadioButton("Rares (Sellable)");
         btnRares.setActionCommand("4");
-        JRadioButton btnLuxury = new JRadioButton("Luxury");
+        JRadioButton btnLuxury = new JRadioButton("Luxury (Sellable)");
         btnLuxury.setActionCommand("5");
 
         Font radioFont = new Font("Comic Sans MS", Font.PLAIN, 14);
@@ -173,16 +134,6 @@ public class CreateBinderPage extends AbstractPage {
      */
     public String getBinderName(){
         return inputNameField.getText();
-    }
-
-    /**
-     * Gets the option selected for sellable.
-     * @return Integer representation of sellable
-     */
-    public int getBinderSellable(){
-        if(sellableButtonGroup.getSelection() != null){
-            return Integer.parseInt(sellableButtonGroup.getSelection().getActionCommand());
-        } else return -1;
     }
 
     /**

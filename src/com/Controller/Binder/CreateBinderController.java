@@ -37,7 +37,7 @@ public class CreateBinderController extends AbstractController {
     public void actionPerformed(ActionEvent e){
         if(e.getActionCommand().equals("Enter")){
             if(this.masterModel.getBinderCollection().searchBinder(createBinderPage.getBinderName()) == -1){
-                if (isValidBinderType(createBinderPage.getBinderName(), createBinderPage.getBinderSellable(), createBinderPage.getBinderType())) {
+                if (isValidBinderType(createBinderPage.getBinderName(), createBinderPage.getBinderType())) {
                     showCreateBinderSuccessful(storeBinder());
                     proceedRunnable.run();
                 }
@@ -63,18 +63,11 @@ public class CreateBinderController extends AbstractController {
     /**
      * Validates the type of the binder.
      * @param binderName The name of the binder
-     * @param binderSellable Whether the binder is sellable or not
      * @param binderType The type of binder
      * @return true when the input is valid, false when it is not
      */
-    public boolean isValidBinderType(String binderName, int binderSellable, int binderType){
-        if(binderName != null && binderSellable != -1 && binderType != -1){
-            if (binderSellable == 1) {
-                return binderType > 2;
-            } else
-                return binderType <= 2;
-        }
-        else return false;
+    public boolean isValidBinderType(String binderName, int binderType){
+        return binderName != null && binderType != -1;
     }
 
     /**
