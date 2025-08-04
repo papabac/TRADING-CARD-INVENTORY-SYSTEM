@@ -17,7 +17,6 @@ import java.awt.event.ActionEvent;
  */
 public class CreateDeckController extends AbstractController {
     private CreateDeckPage createDeckPage;
-    private Runnable proceedRunnable;
 
     /**
      * Creates the create deck controller.
@@ -40,7 +39,7 @@ public class CreateDeckController extends AbstractController {
             if(this.masterModel.getDeckCollection().searchDeck(createDeckPage.getDeckName()) == -1){
                 if (isValidDeckType(createDeckPage.getDeckName(), createDeckPage.getDeckType())) {
                     showCreateDeckSuccessful(storeDeck());
-                    proceedRunnable.run();
+                    this.masterController.getController("MainMenuController").goToPage();
                 }
                 else {
                     JOptionPane.showMessageDialog(masterView.getFrame(),
@@ -125,23 +124,6 @@ public class CreateDeckController extends AbstractController {
     }
 
     /**
-     * Sets the page to the create deck
-     * page when coming from the main menu.
-     * @param runnable The code to be run when the back button is clicked
-     */
-    public void goToPage(Runnable runnable) {
-        super.goToPage();
-        this.createDeckPage = new CreateDeckPage();
-        this.masterView.getFrame().setPage(createDeckPage);
-        this.createDeckPage.setActionListener(this);
-        //for changing the option in the main menu when a deck is created
-        this.proceedRunnable = () -> {
-            masterController.getController("MainMenuController").goToPage();
-            runnable.run();
-        };
-    }
-
-    /**
      * Sets the page to the create deck page
      * when coming from the manage decks page.
      */
@@ -151,7 +133,5 @@ public class CreateDeckController extends AbstractController {
         this.createDeckPage = new CreateDeckPage();
         this.masterView.getFrame().setPage(createDeckPage);
         this.createDeckPage.setActionListener(this);
-
-        this.proceedRunnable = () -> masterController.getController("MainMenuController").goToPage();
     }
 }

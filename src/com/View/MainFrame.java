@@ -132,6 +132,9 @@ public class MainFrame extends JFrame{
      * @param listener the listener of the button
      */
     public void setBackButtonActionListener(ActionListener listener){
+        for(ActionListener a: backButton.getActionListeners()){
+            backButton.removeActionListener(a);
+        }
         backButton.addActionListener(listener);
     }
 }

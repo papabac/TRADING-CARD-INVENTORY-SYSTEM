@@ -16,7 +16,6 @@ import java.awt.event.ActionEvent;
  */
 public class CreateBinderController extends AbstractController {
     private CreateBinderPage createBinderPage;
-    private Runnable proceedRunnable;
 
     /**
      * Creates the create binder controller.
@@ -39,7 +38,7 @@ public class CreateBinderController extends AbstractController {
             if(this.masterModel.getBinderCollection().searchBinder(createBinderPage.getBinderName()) == -1){
                 if (isValidBinderType(createBinderPage.getBinderName(), createBinderPage.getBinderType())) {
                     showCreateBinderSuccessful(storeBinder());
-                    proceedRunnable.run();
+                    masterController.getController("MainMenuController").goToPage();
                 }
                 else {
                     JOptionPane.showMessageDialog(masterView.getFrame(),
@@ -127,23 +126,6 @@ public class CreateBinderController extends AbstractController {
     }
 
     /**
-     * Sets the page to the create binder
-     * page when coming from the main menu.
-     * @param runnable The code to be run when the back button is clicked
-     */
-    public void goToPage(Runnable runnable) {
-        super.goToPage();
-        this.createBinderPage = new CreateBinderPage();
-        this.masterView.getFrame().setPage(createBinderPage);
-        this.createBinderPage.setActionListener(this);
-        //for changing the option in the main menu when a binder is created
-        this.proceedRunnable = () -> {
-            masterController.getController("MainMenuController").goToPage();
-            runnable.run();
-        };
-    }
-
-    /**
      * Sets the page to the create binder page
      * when coming from the manage binders page.
      */
@@ -153,7 +135,5 @@ public class CreateBinderController extends AbstractController {
         this.createBinderPage = new CreateBinderPage();
         this.masterView.getFrame().setPage(createBinderPage);
         this.createBinderPage.setActionListener(this);
-
-        this.proceedRunnable = () -> masterController.getController("MainMenuController").goToPage();
     }
 }

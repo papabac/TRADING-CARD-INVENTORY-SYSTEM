@@ -18,7 +18,6 @@ import java.awt.event.ActionEvent;
  */
 public class AddCardController extends AbstractController {
     private AddCardsPage addCardsPage;
-    private Runnable proceedRunnable;
 
     /**
      * Stores the master components
@@ -44,7 +43,6 @@ public class AddCardController extends AbstractController {
                     if(cardIndex == -1) {
                         showAddCardSuccessful(storeCardInfo());
                         masterController.getController("MainMenuController").goToPage();
-                        proceedRunnable.run();
                     }
                     else{
                         int result = JOptionPane.showConfirmDialog(
@@ -59,7 +57,6 @@ public class AddCardController extends AbstractController {
                             card.increaseCount(1);
                             showAddCardSuccessful(card);
                             masterController.getController("MainMenuController").goToPage();
-                            proceedRunnable.run();
                         }
                     }
                 }else {
@@ -137,13 +134,11 @@ public class AddCardController extends AbstractController {
 
     /**
      * Sets the page to the add cards page.
-     * @param runnable The code to be run when the back button is clicked
      */
-    public void goToPage(Runnable runnable) {
+    public void goToPage() {
         super.goToPage();
         addCardsPage = new AddCardsPage();
         masterView.getFrame().setPage(addCardsPage);
-        this.addCardsPage.setActionListener(this);
-        this.proceedRunnable = runnable;
+        addCardsPage.setActionListener(this);
     }
 }

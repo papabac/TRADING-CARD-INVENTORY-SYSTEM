@@ -62,19 +62,33 @@ public class CollectionController extends AbstractController {
                         viewCardDetails = new ViewCardDetails();
                         viewCardDetails.displayCard(selectedCard);
                         masterView.getFrame().setPage(viewCardDetails);
+                        masterView.getFrame().setBackButtonActionListener(e1 -> {
+                            masterView.getFrame().setPage(viewCardsPage);
+                            masterView.getFrame().setBackButtonActionListener(e2 ->
+                                    this.goToPage());
+                        });
                     }
                 });
                 masterView.getFrame().setPage(viewCardsPage);
+                masterView.getFrame().setBackButtonActionListener(e1 ->
+                        this.goToPage());
             }
             case "Increase Card Count" -> {
                 viewCardsPage = new ViewCardsPage("Increase Card Count");
                 viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Select");
                 masterView.getFrame().setPage(viewCardsPage);
+                masterView.getFrame().setBackButtonActionListener(e1 ->
+                        this.goToPage());
                 viewCardsPage.setButtonActionListener(v -> {
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
                         increaseCardCountView = new IncreaseCardCountView();
                         masterView.getFrame().setPage(increaseCardCountView);
+                        masterView.getFrame().setBackButtonActionListener(v1 -> {
+                            masterView.getFrame().setPage(viewCardsPage);
+                            masterView.getFrame().setBackButtonActionListener(v2 ->
+                                    this.goToPage());
+                        });
                         increaseCardCountView.setActionListener(i -> {
                             if ("Done".equals(i.getActionCommand())) {
                                 int count = increaseCardCountView.getCount();
@@ -97,9 +111,11 @@ public class CollectionController extends AbstractController {
                                             "Successful",
                                             JOptionPane.INFORMATION_MESSAGE
                                     );
+                                    viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Select");
+                                    masterView.getFrame().setPage(viewCardsPage);
+                                    masterView.getFrame().setBackButtonActionListener(e1 ->
+                                            this.goToPage());
                                 }
-                                viewCardsPage.displayCards(masterModel.getCardCollection().getCards(), "Select");
-                                masterView.getFrame().setPage(viewCardsPage);
                             }
                         });
                     }
@@ -111,11 +127,18 @@ public class CollectionController extends AbstractController {
                 viewCardsPage = new ViewCardsPage("Decrease Card Count");
                 viewCardsPage.displayCards(availableCards, "Select");
                 masterView.getFrame().setPage(viewCardsPage);
+                masterView.getFrame().setBackButtonActionListener(e1 ->
+                        this.goToPage());
                 viewCardsPage.setButtonActionListener(a -> {
                     if (a.getSource() instanceof Card) {
                         Card selectedCard = (Card) a.getSource();
                         decreaseCardCountView = new DecreaseCardCountView();
                         masterView.getFrame().setPage(decreaseCardCountView);
+                        masterView.getFrame().setBackButtonActionListener(v1 -> {
+                            masterView.getFrame().setPage(viewCardsPage);
+                            masterView.getFrame().setBackButtonActionListener(v2 ->
+                                    this.goToPage());
+                        });
                         decreaseCardCountView.setActionListener(b -> {
                             if ("Done".equals(b.getActionCommand())) {
                                 int count = decreaseCardCountView.getCount();
@@ -146,10 +169,12 @@ public class CollectionController extends AbstractController {
                                             "Successful",
                                             JOptionPane.INFORMATION_MESSAGE
                                     );
+                                    ArrayList<Card> newAvailableCards = this.getAvailableCards();
+                                    viewCardsPage.displayCards(newAvailableCards, "Select");
+                                    masterView.getFrame().setPage(viewCardsPage);
+                                    masterView.getFrame().setBackButtonActionListener(e1 ->
+                                            this.goToPage());
                                 }
-                                ArrayList<Card> newAvailableCards = this.getAvailableCards();
-                                viewCardsPage.displayCards(newAvailableCards, "Select");
-                                masterView.getFrame().setPage(viewCardsPage);
                             }
                         });
                     }
@@ -160,6 +185,8 @@ public class CollectionController extends AbstractController {
                 viewCardsPage = new ViewCardsPage("Sell Cards");
                 viewCardsPage.displayCards(availableCards, "Sell");
                 masterView.getFrame().setPage(viewCardsPage);
+                masterView.getFrame().setBackButtonActionListener(e1 ->
+                        this.goToPage());
                 viewCardsPage.setButtonActionListener(v ->{
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
@@ -174,7 +201,7 @@ public class CollectionController extends AbstractController {
                         int result = JOptionPane.showConfirmDialog(
                                 masterView.getFrame(),
                                 message,
-                                "Confirm",
+                                "Confirm Sell Card",
                                 JOptionPane.YES_NO_OPTION
                         );
                         if(result == JOptionPane.YES_OPTION){
@@ -229,5 +256,7 @@ public class CollectionController extends AbstractController {
     public void goToPage() {
         super.goToPage();
         masterView.getFrame().setPage(manageCardsPage);
+        masterView.getFrame().setBackButtonActionListener(e ->
+                masterController.getController("MainMenuController").goToPage());
     }
 }

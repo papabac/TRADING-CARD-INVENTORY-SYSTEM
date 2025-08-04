@@ -44,30 +44,14 @@ public class MainMenuController extends AbstractController {
     public void actionPerformed(ActionEvent e) {
         switch (e.getActionCommand()) {
             case "Add Card" -> {
-                AddCardController controller = (AddCardController)this.masterController.getController("AddCardController");
-                controller.goToPage(()->{
-                    //Adds Manage Cards Menu Option after adding card
-                    if(mainMenu.getNumOptions() < 4 && masterModel.getCardCollection().getNumUniqueCards() > 0){
-                        mainMenu.addManageCardsOption();
-                        mainMenuPage.setButtons(mainMenu.getOptions());
-                        mainMenuPage.setActionListener(this);
-                        mainMenuPage.revalidate();
-                        mainMenuPage.repaint();
-                    }
-                });
+                this.masterController.getController("AddCardController").goToPage();
             }
             case "Manage Cards" -> {
                 this.masterController.getController("CollectionController").goToPage();
             }
 
             case "Create Binder" -> {
-                CreateBinderController controller = (CreateBinderController)this.masterController.getController("CreateBinderController");
-
-                controller.goToPage(()-> {
-                    if (masterModel.getBinderCollection().getNumBinders() > 0 &&
-                        mainMenu.getOptions().contains("Create Binder"))
-                        changeBinderOption();
-                });
+                this.masterController.getController("CreateBinderController").goToPage();
             }
             case "Manage Binders" -> {
                 BinderController controller = (BinderController)this.masterController.getController("BinderController");
@@ -79,12 +63,7 @@ public class MainMenuController extends AbstractController {
                 });
             }
             case "Create Deck" -> {
-                CreateDeckController controller = (CreateDeckController)this.masterController.getController("CreateDeckController");
-
-                controller.goToPage(() -> {
-                    if (masterModel.getDeckCollection().getNumDecks() > 0)
-                        changeDeckOption();
-                });
+                this.masterController.getController("CreateDeckController").goToPage();
             }
             case "Manage Decks" -> {
                 DeckController controller = (DeckController) this.masterController.getController("DeckController");
@@ -131,5 +110,21 @@ public class MainMenuController extends AbstractController {
     public void goToPage() {
         masterView.getFrame().setPage(mainMenuPage);
         masterView.getFrame().removeBackButton();
+
+        if(mainMenu.getNumOptions() < 4 && masterModel.getCardCollection().getNumUniqueCards() > 0){
+            mainMenu.addManageCardsOption();
+            mainMenuPage.setButtons(mainMenu.getOptions());
+            mainMenuPage.setActionListener(this);
+            mainMenuPage.revalidate();
+            mainMenuPage.repaint();
+        }
+        if(masterModel.getBinderCollection().getNumBinders() > 0 && mainMenu.getOptions().contains("Create Binder"))
+            changeBinderOption();
+        if(masterModel.getBinderCollection().getNumBinders() == 0 && mainMenu.getOptions().contains("Manage Binders"))
+            changeBinderOption();
+        if(masterModel.getDeckCollection().getNumDecks() > 0 && mainMenu.getOptions().contains("Create Deck"))
+            changeDeckOption();
+        if(masterModel.getDeckCollection().getNumDecks() == 0 && mainMenu.getOptions().contains("Manage Decks"))
+            changeDeckOption();
     }
 }
