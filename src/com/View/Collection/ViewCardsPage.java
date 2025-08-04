@@ -68,7 +68,7 @@ public class ViewCardsPage extends AbstractPage {
         cardNames = new ArrayList<>();
 
         for (int i = 0; i < cards.size(); i++){
-            cardNames.add(new JLabel(cards.get(i).getName()));
+            cardNames.add(new JLabel(cards.get(i).getName() + " | count: " + cards.get(i).getCount()));
         }
 
         //card panels
