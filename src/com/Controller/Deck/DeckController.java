@@ -138,17 +138,13 @@ public class DeckController extends AbstractController {
 
     /**
      * Sets the page to the manage deck menu page.
-     * @param runnable The code to be run when the back button is clicked
      */
-    public void goToPage(Runnable runnable) {
+    @Override
+    public void goToPage(/*Runnable runnable*/) {
         super.goToPage();
         masterView.getFrame().setPage(manageDecksPage);
-        ActionListener listener = e -> {
-            if(e.getActionCommand().equalsIgnoreCase("Back")){
-                masterController.getController("MainMenuController").goToPage();
-                runnable.run();
-            }
-        };
-        masterView.getFrame().setBackButtonActionListener(listener);
+        masterView.getFrame().setBackButtonActionListener(e ->
+                masterController.getController("MainMenuController").goToPage()
+        );
     }
 }

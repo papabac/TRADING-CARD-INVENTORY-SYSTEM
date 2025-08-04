@@ -54,25 +54,13 @@ public class MainMenuController extends AbstractController {
                 this.masterController.getController("CreateBinderController").goToPage();
             }
             case "Manage Binders" -> {
-                BinderController controller = (BinderController)this.masterController.getController("BinderController");
-
-                controller.goToPage(()->{
-                    if(masterModel.getBinderCollection().getNumBinders() == 0 &&
-                       mainMenu.getOptions().contains("Manage Binders"))
-                        changeBinderOption();
-                });
+                this.masterController.getController("BinderController").goToPage();
             }
             case "Create Deck" -> {
                 this.masterController.getController("CreateDeckController").goToPage();
             }
             case "Manage Decks" -> {
-                DeckController controller = (DeckController) this.masterController.getController("DeckController");
-
-                controller.goToPage(() -> {
-                    if (masterModel.getDeckCollection().getNumDecks() == 0 &&
-                        mainMenu.getOptions().contains("Manage Decks"))
-                        changeDeckOption();
-                });
+                this.masterController.getController("DeckController").goToPage();
             }
         }
     }
@@ -107,6 +95,7 @@ public class MainMenuController extends AbstractController {
     /**
      * Goes to the page set (main menu page)
      */
+    @Override
     public void goToPage() {
         masterView.getFrame().setPage(mainMenuPage);
         masterView.getFrame().removeBackButton();
