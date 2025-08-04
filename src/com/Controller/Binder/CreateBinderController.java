@@ -38,7 +38,11 @@ public class CreateBinderController extends AbstractController {
             if(this.masterModel.getBinderCollection().searchBinder(createBinderPage.getBinderName()) == -1){
                 if (isValidBinderType(createBinderPage.getBinderName(), createBinderPage.getBinderType())) {
                     showCreateBinderSuccessful(storeBinder());
-                    masterController.getController("MainMenuController").goToPage();
+                    if(masterModel.getBinderCollection().getNumBinders() == 1){
+                        this.masterController.getController("MainMenuController").goToPage();
+                    } else{
+                        this.masterController.getController("BinderController").goToPage();
+                    }
                 }
                 else {
                     JOptionPane.showMessageDialog(masterView.getFrame(),
@@ -55,7 +59,11 @@ public class CreateBinderController extends AbstractController {
             }
         }
         else if (e.getActionCommand().equals("Back")) {
-            this.masterController.getController("MainMenuController").goToPage();
+            if(masterModel.getBinderCollection().getNumBinders() == 0){
+                this.masterController.getController("MainMenuController").goToPage();
+            } else{
+                this.masterController.getController("BinderController").goToPage();
+            }
         }
     }
 

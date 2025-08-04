@@ -39,7 +39,11 @@ public class CreateDeckController extends AbstractController {
             if(this.masterModel.getDeckCollection().searchDeck(createDeckPage.getDeckName()) == -1){
                 if (isValidDeckType(createDeckPage.getDeckName(), createDeckPage.getDeckType())) {
                     showCreateDeckSuccessful(storeDeck());
-                    this.masterController.getController("MainMenuController").goToPage();
+                    if(masterModel.getDeckCollection().getNumDecks() == 1){
+                        this.masterController.getController("MainMenuController").goToPage();
+                    } else {
+                        this.masterController.getController("DeckController").goToPage();
+                    }
                 }
                 else {
                     JOptionPane.showMessageDialog(masterView.getFrame(),
@@ -56,7 +60,11 @@ public class CreateDeckController extends AbstractController {
             }
         }
         else if (e.getActionCommand().equals("Back")) {
-            this.masterController.getController("MainMenuController").goToPage();
+            if(masterModel.getDeckCollection().getNumDecks() == 0){
+                this.masterController.getController("MainMenuController").goToPage();
+            } else{
+                this.masterController.getController("DeckController").goToPage();
+            }
         }
     }
 
