@@ -59,6 +59,8 @@ public class BinderController extends AbstractController {
                     }
                 });
                 masterView.getFrame().setPage(viewBindersPage);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage());
             }
             case "Create Binder" -> {
                 masterController.getController("CreateBinderController").goToPage();

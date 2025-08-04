@@ -11,7 +11,6 @@ import com.View.MasterView;
 
 import javax.swing.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -56,6 +55,8 @@ public class DeckController extends AbstractController {
                     }
                 });
                 masterView.getFrame().setPage(viewDecksPage);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage());
             }
             case "Create Deck" -> {
                 masterController.getController("CreateDeckController").goToPage();

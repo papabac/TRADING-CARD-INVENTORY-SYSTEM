@@ -42,15 +42,15 @@ public class ViewBinderCardsController extends AbstractController {
      */
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getActionCommand().equals("Back")) {
-            masterView.getFrame().setPage(viewBinderCardsPage);
-        } else if (e.getActionCommand().equals("Add Card")) {
+        if (e.getActionCommand().equals("Add Card")) {
             if(binder.getNumTotalCards() < 20){
                 //get available cards
                 ArrayList<Card> cardsToAdd = getAvailableCards();
                 viewCardsPage = new ViewCardsPage("Add Cards to Binder");
                 viewCardsPage.displayCards(cardsToAdd, "Add");
                 masterView.getFrame().setPage(viewCardsPage);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage(binder));
                 viewCardsPage.setButtonActionListener(v -> {
                     //confirm adding to binder
                     if (v.getSource() instanceof Card) {
@@ -77,8 +77,7 @@ public class ViewBinderCardsController extends AbstractController {
                                         selectedCard.getName() + " added to binder!",
                                         "Success",
                                         JOptionPane.INFORMATION_MESSAGE);
-                                viewBinderCardsPage.displayCards(binder);
-                                masterView.getFrame().setPage(viewBinderCardsPage);
+                                this.goToPage(binder);
                             //cases for when an illegal card is added
                             } else if (binder instanceof LuxuryBinder) {
                                 JOptionPane.showMessageDialog(
@@ -153,7 +152,6 @@ public class ViewBinderCardsController extends AbstractController {
                                     JOptionPane.WARNING_MESSAGE);
                         }
                     } catch (Exception exception) {
-                        price = -1;
                         JOptionPane.showMessageDialog(masterView.getFrame(),
                                 "Your input is invalid.\n Please try again.",
                                 "Error",
@@ -202,7 +200,9 @@ public class ViewBinderCardsController extends AbstractController {
     public void tradeCard(Card outgoingCard){
         enterIncomingCardPage = new EnterIncomingCardPage();
         masterView.getFrame().setPage(enterIncomingCardPage);
-        enterIncomingCardPage.setActionListener(e -> {
+        masterView.getFrame().setBackButtonActionListener(_ ->
+                this.goToPage(binder));
+        enterIncomingCardPage.setActionListener(_ -> {
             int result = JOptionPane.YES_OPTION;
             int cardValid = validateCardInfo(enterIncomingCardPage.getSelectedRarity(),
                                              enterIncomingCardPage.getSelectedVariant(),
@@ -239,7 +239,7 @@ public class ViewBinderCardsController extends AbstractController {
                     binder.makeTrade(incomingCard, outgoingCard);
                     if(binder.getTrader().compareValue()) {
                         String message = "The difference of the values of the\n" +
-                                "two cards is greater than $1.\n" +
+                                "two cards is greater than or equal to $1.\n" +
                                 String.format("INCOMING CARD VALUE: $%.2f\n", binder.getTrader().getIncomingCard().getIncValue()) +
                                 String.format("OUTGOING CARD VALUE: $%.2f\n", binder.getTrader().getOutgoingCard().getIncValue()) +
                                 String.format("VALUE DIFFERENCE: $%.2f\n", binder.getTrader().getValueDifference()) +
@@ -279,8 +279,7 @@ public class ViewBinderCardsController extends AbstractController {
                         int cardInd = masterModel.getCardCollection().searchCard(incomingCard.getName());
                         masterModel.getCardCollection().getCards().get(cardInd).decreaseCount(1);
                     }
-                    masterView.getFrame().setPage(viewBinderCardsPage);
-                    viewBinderCardsPage.displayCards(binder);
+                    this.goToPage(binder);
                 }
             }else if(cardValid == 1) {
                 JOptionPane.showMessageDialog(masterView.getFrame(),
@@ -354,7 +353,6 @@ public class ViewBinderCardsController extends AbstractController {
         this.binder = binder;
         viewBinderCardsPage = new ViewBinderCardsPage(binder);
         viewBinderCardsPage.setBtnOptionActionListener(this);
-
         //viewing a card in the binder
         viewBinderCardsPage.setViewActionListener(e->{
             if (e.getSource() instanceof Card) {
@@ -362,6 +360,8 @@ public class ViewBinderCardsController extends AbstractController {
                 viewCardDetails = new ViewCardDetails();
                 viewCardDetails.displayCard(selectedCard);
                 masterView.getFrame().setPage(viewCardDetails);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage(binder));
             }
         });
 
@@ -380,12 +380,14 @@ public class ViewBinderCardsController extends AbstractController {
                 int cardIndexBin = binder.searchCard(selectedCard.getName());
                 binder.removeCard(cardIndexBin, masterModel.getCardCollection());
                 JOptionPane.showMessageDialog(masterView.getFrame(),
-                        "Card Removed!",
+                        "Card removed and added back to your collection!",
                         "Success",
                         JOptionPane.INFORMATION_MESSAGE);
                 viewBinderCardsPage.displayCards(binder);
             }
         });
         masterView.getFrame().setPage(viewBinderCardsPage);
+        masterView.getFrame().setBackButtonActionListener(_ ->
+                masterController.getController("BinderController").goToPage());
     }
 }

@@ -40,14 +40,15 @@ public class ViewDeckCardsController extends AbstractController {
      */
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getActionCommand().equals("Back")) {
-            masterView.getFrame().setPage(viewDeckCardsPage);
-        }else if (e.getActionCommand().equals("Add Card")) {
+        if (e.getActionCommand().equals("Add Card")) {
             if (deck.getNumTotalCards() < 10) {
-                viewCardsPage = new ViewCardsPage("Add Cards to Deck");
+                //get available cards
                 ArrayList<Card> cardsToAdd = getCardsToAdd();
+                viewCardsPage = new ViewCardsPage("Add Cards to Deck");
                 viewCardsPage.displayCards(cardsToAdd, "Add");
                 masterView.getFrame().setPage(viewCardsPage);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage(deck));
                 viewCardsPage.setButtonActionListener(v -> {
                     if (v.getSource() instanceof Card) {
                         Card selectedCard = (Card) v.getSource();
@@ -73,8 +74,7 @@ public class ViewDeckCardsController extends AbstractController {
                                         selectedCard.getName() + " added to deck!",
                                         "Success",
                                         JOptionPane.INFORMATION_MESSAGE);
-                                viewDeckCardsPage.displayCards(deck);
-                                masterView.getFrame().setPage(viewDeckCardsPage);
+                                this.goToPage(deck);
                             } else {
                                 JOptionPane.showMessageDialog(masterView.getFrame(),
                                         "This card is already in this deck.\nPlease select a different card.",
@@ -128,6 +128,7 @@ public class ViewDeckCardsController extends AbstractController {
         this.deck = deck;
         viewDeckCardsPage = new ViewDeckCardsPage(deck);
         viewDeckCardsPage.setBtnOptionActionListener(this);
+
         //action listener for viewing card from the deck
         viewDeckCardsPage.setViewActionListener(e->{
             if (e.getSource() instanceof Card) {
@@ -135,6 +136,8 @@ public class ViewDeckCardsController extends AbstractController {
                 viewCardDetails = new ViewCardDetails();
                 viewCardDetails.displayCard(selectedCard);
                 masterView.getFrame().setPage(viewCardDetails);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage(deck));
             }
         });
 
@@ -145,7 +148,7 @@ public class ViewDeckCardsController extends AbstractController {
                 int cardIndexDeck = deck.searchCard(selectedCard.getName());
                 deck.removeCard(cardIndexDeck, masterModel.getCardCollection());
                 JOptionPane.showMessageDialog(masterView.getFrame(),
-                        "Card Removed!",
+                        "Card removed and added back to your collection!",
                         "Success",
                         JOptionPane.INFORMATION_MESSAGE);
                 viewDeckCardsPage.displayCards(deck);
