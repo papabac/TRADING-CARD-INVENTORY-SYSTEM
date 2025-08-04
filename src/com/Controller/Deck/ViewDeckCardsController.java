@@ -155,5 +155,7 @@ public class ViewDeckCardsController extends AbstractController {
             }
         });
         masterView.getFrame().setPage(viewDeckCardsPage);
+        masterView.getFrame().setBackButtonActionListener(_ ->
+                masterController.getController("DeckController").goToPage());
     }
 }
