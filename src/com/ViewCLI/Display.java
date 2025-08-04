@@ -73,7 +73,7 @@ public class Display {
     public void displayCollection(CardCollection collection) {
         System.out.println("+-------------------------------------+");
         for(int i = 0; i < collection.getNumUniqueCards(); i++){
-            System.out.println("Card " + (i+1) + ": " + collection.getCards().get(i).getName());
+            System.out.println("Card " + (i+1) + ": " + collection.getCards().get(i).getName() + " | count: " + collection.getCards().get(i).getCount());
         }
         System.out.println("+-------------------------------------+");
     }
@@ -88,7 +88,7 @@ public class Display {
             int j = 1;
             for (int i = 0; i < collection.getNumUniqueCards(); i++) {
                 if (collection.getCards().get(i).getCount() > 0) {
-                    System.out.println("Card " + j + ": " + collection.getCards().get(i).getName());
+                    System.out.println("Card " + j + ": " + collection.getCards().get(i).getName() + " | count: " + collection.getCards().get(i).getCount());
                     j++;
                 }
             }
