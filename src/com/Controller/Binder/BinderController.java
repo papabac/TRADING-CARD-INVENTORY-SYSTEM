@@ -86,26 +86,39 @@ public class BinderController extends AbstractController {
                                     "Delete Successful",
                                     JOptionPane.INFORMATION_MESSAGE
                             );
-                            deleteBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "Delete");
+                            if(masterModel.getBinderCollection().getNumBinders() > 0){
+                                deleteBindersPage.displayBinders(masterModel.getBinderCollection().getBinders(), "Delete");
+                            }else {
+                                masterController.getController("MainMenuController").goToPage();
+                            }
                         }
                     }
                 });
                 masterView.getFrame().setPage(deleteBindersPage);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage()
+                );
             }
             case "Sell Binder" -> {
-                viewBindersPage = new ViewBindersPage("Sell Binder");
+                //getting sellable binders
                 ArrayList<Binder> sellableBinders = new ArrayList<>();
                 for(Binder binder: masterModel.getBinderCollection().getBinders()){
                     if(binder instanceof SellableBinder){
                         sellableBinders.add(binder);
                     }
                 }
+                viewBindersPage = new ViewBindersPage("Sell Binder");
                 viewBindersPage.displayBinders(sellableBinders, "Sell");
                 viewBindersPage.setViewActionListener(v -> {
                     if (v.getSource() instanceof SellableBinder) {
                         SellableBinder selectedBinder = (SellableBinder) v.getSource();
                         sellBinderPage = new SellBinderPage(selectedBinder);
                         masterView.getFrame().setPage(sellBinderPage);
+                        masterView.getFrame().setBackButtonActionListener(_ -> {
+                            masterView.getFrame().setPage(viewBindersPage);
+                            masterView.getFrame().setBackButtonActionListener(_ ->
+                                    this.goToPage());
+                        });
                         sellBinderPage.setSellActionListener(z -> {
                             if (Objects.equals(z.getActionCommand(), "Sell")) {
                                 double moneyReceived = Seller.sellBinder(masterModel.getBinderCollection(), selectedBinder);
@@ -122,15 +135,23 @@ public class BinderController extends AbstractController {
                                         "Binder Sold",
                                         JOptionPane.INFORMATION_MESSAGE
                                 );
-                                masterController.getController("MainMenuController").goToPage();
+                                if (masterModel.getBinderCollection().getNumBinders() > 0) {
+                                    this.goToPage();
+                                } else {
+                                    masterController.getController("MainMenuController").goToPage();
+                                }
                             }
                             else if (Objects.equals(z.getActionCommand(), "Cancel")) {
-                                masterController.getController("MainMenuController").goToPage();
+                                masterView.getFrame().setPage(viewBindersPage);
+                                masterView.getFrame().setBackButtonActionListener(_ ->
+                                        this.goToPage());
                             }
                         });
                     }
                 });
                 masterView.getFrame().setPage(viewBindersPage);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage());
             }
         }
     }

@@ -82,26 +82,39 @@ public class DeckController extends AbstractController {
                                     "Delete Successful",
                                     JOptionPane.INFORMATION_MESSAGE
                             );
-                            deleteDecksPage.displayDecks(masterModel.getDeckCollection().getDecks(), "Delete");
+                            if(masterModel.getDeckCollection().getNumDecks() > 0){
+                                deleteDecksPage.displayDecks(masterModel.getDeckCollection().getDecks(), "Delete");
+                            }else {
+                                masterController.getController("MainMenuController").goToPage();
+                            }
                         }
                     }
                 });
                 masterView.getFrame().setPage(deleteDecksPage);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage()
+                );
             }
             case "Sell Deck" -> {
-                viewDecksPage = new ViewDecksPage("Sell Deck");
+                //get sellable decks
                 ArrayList<Deck> sellableDecks = new ArrayList<>();
                 for(Deck deck: masterModel.getDeckCollection().getDecks()){
                     if(deck instanceof SellableDeck){
                         sellableDecks.add(deck);
                     }
                 }
+                viewDecksPage = new ViewDecksPage("Sell Deck");
                 viewDecksPage.displayDecks(sellableDecks, "Sell");
                 viewDecksPage.setViewActionListener(v -> {
                     if (v.getSource() instanceof SellableDeck) {
                         SellableDeck selectedDeck = (SellableDeck) v.getSource();
                         sellDeckPage = new SellDeckPage(selectedDeck);
                         masterView.getFrame().setPage(sellDeckPage);
+                        masterView.getFrame().setBackButtonActionListener(_ -> {
+                            masterView.getFrame().setPage(viewDecksPage);
+                            masterView.getFrame().setBackButtonActionListener(_ ->
+                                    this.goToPage());
+                        });
                         sellDeckPage.setSellActionListener(z -> {
                             if (Objects.equals(z.getActionCommand(), "Sell")) {
                                 double moneyReceived = Seller.sellDeck(masterModel.getDeckCollection(), selectedDeck);
@@ -115,15 +128,23 @@ public class DeckController extends AbstractController {
                                         "Deck Sold",
                                         JOptionPane.INFORMATION_MESSAGE
                                 );
-                                masterController.getController("MainMenuController").goToPage();
+                                if(masterModel.getDeckCollection().getNumDecks() > 0){
+                                    this.goToPage();
+                                } else {
+                                    masterController.getController("MainMenuController").goToPage();
+                                }
                             }
                             else if (Objects.equals(z.getActionCommand(), "Cancel")) {
-                                masterController.getController("MainMenuController").goToPage();
+                                masterView.getFrame().setPage(viewDecksPage);
+                                masterView.getFrame().setBackButtonActionListener(_ ->
+                                        this.goToPage());
                             }
                         });
                     }
                 });
                 masterView.getFrame().setPage(viewDecksPage);
+                masterView.getFrame().setBackButtonActionListener(_ ->
+                        this.goToPage());
             }
         }
     }
